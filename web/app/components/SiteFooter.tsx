@@ -31,7 +31,7 @@ export function SiteFooter() {
           <p className="foothead">Competitions</p>
           <a href="/">All competitions</a>
           <a href="/rules">Competition rules</a>
-          <a href="/organiser">Run a competition</a>
+          <a href="/organiser/apply">Run a competition</a>
         </nav>
 
         <nav aria-label="Verify">

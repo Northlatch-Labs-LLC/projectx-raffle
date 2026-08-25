@@ -18,7 +18,7 @@ import { useCapabilities } from '../chain/useCapabilities';
 const NAV = [
   { href: '/', label: 'Competitions' },
   { href: '/rules', label: 'Rules' },
-  { href: '/organiser', label: 'Organiser' },
+  { href: '/organiser/apply', label: 'Organiser' },
   { href: '/operator', label: 'Operator', needs: 'operator' },
   { href: '/admin', label: 'Admin', needs: 'admin' },
 ] as const;

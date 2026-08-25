@@ -368,6 +368,47 @@ export default function OrganiserPage() {
     );
   }
 
+  // While public creation is closed, `blocker` above refuses every caller on the flag alone, so
+  // the form below cannot be submitted by anyone who reaches it. Rendering all eighteen fields
+  // under an H1 reading "Create a competition", with a note in the middle saying creation is shut,
+  // reads as a mockup rather than a business — and it was the point organisers left from. The page
+  // states the position once and sends them to /organiser/apply, which does accept a submission.
+  //
+  // Placed after the admission branch above so a connected wallet keeps the refusal it gets today.
+  if (!publicCreationOpen) {
+    return (
+      <>
+        <SiteHeader action={<ConnectButton />} />
+        <main>
+          <section className="hero">
+            <p className="promoter">Organiser console</p>
+            <h1>New competitions are not open yet</h1>
+            <p className="lede">
+              Every competition on this service must name its organiser, declare how it is
+              structured, and record the organiser&rsquo;s acceptance of the{' '}
+              <a href="/legal/organiser-terms">Organiser Terms</a> before entries can be taken. Those
+              are checked by hand against a company register, so competitions are created by
+              approved organisers only and this console opens once an application is approved.
+            </p>
+          </section>
+
+          <section className="panel notice">
+            <h2>Apply to run competitions</h2>
+            <p className="muted">
+              Every competition here names its organiser as the promoter, so we verify each one
+              against a company register before their wallet can create anything. The application
+              takes a few minutes.
+            </p>
+            <p className="actions">
+              <a className="primary" href="/organiser/apply">Start an application</a>
+            </p>
+          </section>
+        </main>
+        <SiteFooter />
+      </>
+    );
+  }
+
   return (
     <>
       <SiteHeader action={<ConnectButton />} />
@@ -375,16 +416,6 @@ export default function OrganiserPage() {
         <section className="hero">
           <p className="promoter">Organiser console </p>
           <h1>Create a competition</h1>
-          {!publicCreationOpen ? (
-            <aside role="note" className="interim-note">
-              <b>New competitions are not open yet.</b> Every competition on this service must name
-              its organiser, declare how it is structured, and record the organiser&rsquo;s
-              acceptance of the{' '}
-              <a href="/legal/organiser-terms">Organiser Terms</a> before entries can be taken. That
-              onboarding step is being built. To register interest as an organiser, write to{' '}
-              <a href="mailto:legal@protocolx.io">legal@protocolx.io</a>.
-            </aside>
-          ) : null}
           <p className="lede">
             These values are written into the contract and cannot be changed afterwards. Entrants
             buy against exactly what you enter here.
