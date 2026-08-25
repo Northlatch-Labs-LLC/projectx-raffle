@@ -34,6 +34,22 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
+  /*
+    Out of search results, without robots.txt naming the path.
+
+    This replaces a `Disallow: /organiser` line, which covered this route and `/organiser/apply`
+    beneath it — as this does, being the segment layout. It overrides the root layout's
+    `{ index: true, follow: true }` here only.
+
+    It does not contradict the card above. `noindex` is an instruction to a search index; the
+    unfurl a link preview draws is a separate fetch and still gets the title and description
+    written for the organiser reading them. If anything the old `Disallow` was the greater risk to
+    that card, since a scraper honouring robots.txt would not have fetched the page at all.
+
+    `/organiser` is deliberately absent from `sitemap.ts` too, while public creation is closed.
+    These now agree rather than merely not conflicting.
+  */
+  robots: { index: false, follow: false },
 };
 
 export default function OrganiserLayout({ children }: { children: ReactNode }) {
