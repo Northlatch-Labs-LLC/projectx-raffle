@@ -177,6 +177,8 @@ export default function OrganiserPage() {
         throw new RaffleError('Sales must still be running at least a minute from now — otherwise the competition is closed before anyone can enter it.');
       if (!(dr >= c + MIN_DRAW_GAP_MS))
         throw new RaffleError('The draw must be at least a minute after sales close. Sealing the entrant list is a separate transaction, and somebody has to make it first.');
+      if (dr > c + MAX_DRAW_HORIZON_MS)
+        throw new RaffleError('The draw must be within a year of the close — check the year on the draw date.');
       const win = Math.max(0, Number(windowHours)) * HOUR;
       if (!(win >= MIN_OPERATOR_WINDOW_MS))
         throw new RaffleError('Your exclusive window to run the draw must be at least a minute.');
