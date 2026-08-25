@@ -1,0 +1,17 @@
+# Local environment — never commit; restore with `vercel env pull`
+.env*
+!.env.example
+
+# Vercel project linkage
+.vercel
+
+# Build output
+.next/
+build/
+node_modules/
+*.tsbuildinfo
+
+# Internal design docs — kept local, per b73eaab
+design/
+
+.DS_Store
