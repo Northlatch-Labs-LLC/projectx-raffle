@@ -27,6 +27,17 @@ jobs:
         with:
           node-version: '24'
 
+      # The gate, before anything is built or shipped. The application is `web/`, so its
+      # package.json — and therefore `check`, which is typecheck, tests and guardrails — lives
+      # there. A non-zero exit from any of them stops the job here and nothing reaches production.
+      - name: Install dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Check
+        working-directory: web
+        run: npm run check
+
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
