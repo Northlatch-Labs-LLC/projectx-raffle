@@ -20,7 +20,19 @@ re-derive the result afterwards from the digest.
 cd web && npm ci && npm run check
 ```
 
-`check` is typecheck, tests and guardrails. All three must pass before a push.
+`check` is typecheck, tests and guardrails. The pre-push hook runs it, so all three pass before
+anything reaches the remote — run `bash scripts/install-hooks.sh` once per clone, because hooks
+are not version controlled and a fresh clone has none.
+
+Two tools are deliberate rather than gated, because each rewrites source or touches the chain:
+
+| Command | What it does |
+|---|---|
+| `npm run mutation-test` | Breaks the wrong-network guard eight ways, runs the suite against each, restores the sources and checks they are byte-identical. A test that has never failed is not known to protect anything. |
+| `npm run dry-run-refund` | Dry-runs the refund path against mainnet. Free, and it catches most mistakes before a real send. |
+
+Neither belongs in `check`: a gate that rewrites your working tree on every push is a gate people
+disable.
 
 Guardrails is not optional tooling. It is the check that found three unauthenticated server
 actions in this codebase — one of which let anyone forge a row in an append-only acceptance

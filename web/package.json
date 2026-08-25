@@ -10,7 +10,9 @@
     "test": "node --conditions=react-server --test --test-timeout=30000 --test-force-exit --import tsx \"app/**/*.test.ts\"",
     "dev:alt": "next dev -p 3037",
     "guardrails": "python3 ../scripts/guardrails.py",
-    "check": "npm run typecheck && npm test && npm run guardrails"
+    "check": "npm run typecheck && npm test && npm run guardrails",
+    "mutation-test": "python3 scripts/mutation-test.py",
+    "dry-run-refund": "node scripts/dry-run-refund.mjs"
   },
   "dependencies": {
     "@google-cloud/cloud-sql-connector": "^1.11.3",
