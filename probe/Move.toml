@@ -1,0 +1,16 @@
+[package]
+name = "size_probe"
+license = "BUSL-1.1"
+edition = "2024.beta"
+
+# Phase 0 measurement only. Never deployed to mainnet, never depended on.
+# Answers one question: how many u128 entries fit in a shared object before the 256,000-byte
+# limit rejects the transaction. That number decides whether the raffle's Fenwick tree can live
+# in the object or has to move into dynamic fields.
+
+[dependencies]
+MoveStdlib = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/move-stdlib", rev = "framework/mainnet", override = true }
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/mainnet", override = true }
+
+[addresses]
+size_probe = "0x0"

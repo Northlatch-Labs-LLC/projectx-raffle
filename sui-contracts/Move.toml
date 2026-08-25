@@ -1,0 +1,30 @@
+[package]
+name = "projectx_raffle"
+edition = "2024.beta"
+version = "1.0.0"
+license = "BUSL-1.1"
+# Where the live code sits (version 2 of the lineage). Required for an upgrade: without it the
+# toolchain has no idea this package is already on chain and would try to publish a new one.
+published-at = "0xf7475c7c2161c1eadf364f9e0d2212476dc20a235736e14c0aab02128aca448f"
+
+# ProjectX Raffle — a verifiable draw service.
+#
+# Its own package, not a module inside projectx_protocol: the vault platform is complete and
+# undeployed, and sharing a package would mean the raffle cannot ship until the vaults do, while
+# every raffle upgrade dragged the vault version gate along with it. They share no state.
+#
+# Framework only. No oracle, no DEX, no bridge. This contract moves a payment coin between two
+# parties and asks the chain for one random number; a dependency it does not need is an attack
+# surface it does not have.
+
+[dependencies]
+# `rev` names a BRANCH, which moves. Move.lock pins the exact commit and is load-bearing — a
+# framework revision once changed coin_registry behaviour and broke a live deployment.
+MoveStdlib = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/move-stdlib", rev = "framework/mainnet", override = true }
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/mainnet", override = true }
+
+[addresses]
+projectx_raffle = "0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a"
+
+[dev-addresses]
+projectx_raffle = "0xC0FFEE"

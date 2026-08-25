@@ -1,0 +1,68 @@
+// Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
+// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+import type { MetadataRoute } from 'next';
+import { ORIGINAL_PACKAGE_ID, DEPLOYMENT, RPC } from './chain/deployments';
+import { SITE_ORIGIN } from './site';
+
+const SITE = SITE_ORIGIN;
+
+/** Rebuilt hourly: a competition created after the last build should still be findable. */
+export const revalidate = 3600;
+
+/**
+ * Every competition the contract has created, plus the pages that describe them.
+ *
+ * The competition list is read from chain rather than hardcoded, so it cannot fall behind the
+ * contract. A failure here must not fail the sitemap: an unreachable RPC should cost the
+ * per-competition URLs, not the whole file.
+ */
+async function raffleIds(): Promise<string[]> {
+  try {
+    const res = await fetch(RPC, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'suix_queryEvents',
+        params: [
+          { MoveEventType: `${ORIGINAL_PACKAGE_ID}::raffle_v1::RaffleCreated` },
+          null,
+          50,
+          true,
+        ],
+      }),
+      next: { revalidate: 3600 },
+    });
+    const json = (await res.json()) as { result?: { data?: { parsedJson?: { raffle?: string } }[] } };
+    return (json.result?.data ?? [])
+      .map((e) => e.parsedJson?.raffle)
+      .filter((id): id is string => typeof id === 'string');
+  } catch {
+    return [];
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
+  const pages: MetadataRoute.Sitemap = [
+    { url: SITE, lastModified: now, changeFrequency: 'hourly', priority: 1 },
+    { url: `${SITE}/rules`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    // Legal routes, added by the migration (Task R2). `/organiser` is deliberately absent while
+    // public creation is closed, and `/restricted` is a redirect target rather than a page.
+    { url: `${SITE}/legal/organiser-terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${SITE}/legal/participant-terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${SITE}/legal/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${SITE}/legal/excluded-jurisdictions`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
+  ];
+  const ids = await raffleIds();
+  return [
+    ...pages,
+    ...ids.map((id) => ({
+      url: `${SITE}/raffle/${id}`,
+      lastModified: now,
+      changeFrequency: 'hourly' as const,
+      priority: 0.8,
+    })),
+  ];
+}

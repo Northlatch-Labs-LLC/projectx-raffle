@@ -1,0 +1,1960 @@
+/* Copyright (c) 2026 Northlatch Labs LLC. All rights reserved. */
+/* Built-by: @projectx.sui /|\ · Co-authored-by: Claude */
+/*
+ * ProjectX Protocol visual language, ported from projectx-website.
+ *
+ * Tailwind v4 supplies the utilities; the 109 component classes below stay hand-written. They
+ * encode this product's own vocabulary — a competition card, a stat, a state band — and there is
+ * no utility spelling of those that would be shorter or clearer than the names themselves.
+ *
+ * Preflight is deliberately not imported. It is Tailwind's base reset, and dropping it onto a
+ * stylesheet that already sets its own margins, headings and lists would restyle every page for
+ * no gain. Importing the three layers by hand is the supported way to say that: `theme` gives the
+ * design tokens, `utilities` gives the classes, and `base` is left empty.
+ *
+ * Single-theme by design. The site commits to a dark visual world — aurora on near-black — and
+ * a light variant would be a different product, not the same one.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/*
+ * The brand tokens, declared to Tailwind rather than only to CSS.
+ *
+ * `@theme` both defines the custom properties and generates utilities from them, so --color-px-*
+ * yields bg-px-panel / text-px-muted / border-px-border, and every one of them resolves to the
+ * same hex the hand-written rules use. That is the point of moving them here: one definition, so
+ * a utility and a component class can no longer drift to different blues.
+ *
+ * The values are unchanged from the plain :root block this replaces, and identical to the
+ * website's own token set — "matches the brand" means matching numbers, not matching an
+ * impression.
+ */
+@theme {
+  --color-px-bg: #05080f;
+  --color-px-panel: #0d1424;
+  --color-px-elevated: #121b2e;
+  --color-px-border: #1c2740;
+
+  --color-px-accent: #4da2ff;
+  --color-px-accent-200: #a5d0ff;
+  --color-px-cyan: #3fd8f5;
+  --color-px-cyan-light: #8ef2ff;
+  --color-px-violet: #8b6bff;
+  --color-px-prize: #3ddc97;
+  --color-px-gold: #ffb020;
+  --color-px-danger: #ff5c5c;
+
+  --color-px-text: #eef3fa;
+  --color-px-muted: #9dabc4;
+  --color-px-faint: #6b7a95;
+
+  --ease-px: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --shadow-px-panel: 0 1px 0 0 rgb(var(--px-on) / 0.05) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.95);
+  --shadow-px-lift: 0 28px 70px -30px rgba(77, 162, 255, 0.55);
+  --shadow-px-neon: 0 0 24px -6px rgba(63, 216, 245, 0.55), 0 0 60px -20px rgba(139, 107, 255, 0.5);
+}
+
+/*
+ * The --px-* aliases the 996 lines below already reference.
+ *
+ * Kept as aliases of the @theme tokens rather than as a second set of literals, so there is still
+ * exactly one place a colour is defined. Deleting these would mean editing 109 component classes
+ * in the same commit that introduces the build change, and those are two separate risks.
+ */
+:root {
+  color-scheme: dark;
+
+  /* --- Surface scale ---------------------------------------------------------------------
+     Six different corner radii were in use across surfaces that sit next to each other — 24,
+     20, 17.6, 16 and 14.4px — which reads as drift rather than as a decision. Four steps, each
+     with a job, and a pill. Anything nested inside a surface takes the step below its parent,
+     which is what keeps a rounded thing inside another rounded thing from looking pinched.
+
+     `--edge` is the single border colour for every surface. Two systems were running: an opaque
+     navy on cards and a white alpha on panels, so identical materials read as different ones
+     depending on which component you happened to be looking at. */
+  --r-xl: 1.5rem;   /* page-level surfaces: panels, the hero card */
+  --r-lg: 1.25rem;  /* cards inside a surface */
+  --r-md: 1rem;     /* wells, list rows, nested blocks */
+  --r-sm: 0.75rem;  /* inputs, small controls */
+  --r-pill: 999px;
+
+  --edge: rgb(var(--px-on) / 0.07);
+
+  --px-bg: var(--color-px-bg);
+  --px-panel: var(--color-px-panel);
+  --px-elevated: var(--color-px-elevated);
+  --px-border: var(--color-px-border);
+
+  --px-accent: var(--color-px-accent);
+  --px-accent-200: var(--color-px-accent-200);
+  --px-cyan: var(--color-px-cyan);
+  --px-cyan-light: var(--color-px-cyan-light);
+  --px-violet: var(--color-px-violet);
+  --px-prize: var(--color-px-prize);
+  --px-gold: var(--color-px-gold);
+  --px-danger: var(--color-px-danger);
+
+  --px-text: var(--color-px-text);
+  --px-muted: var(--color-px-muted);
+  --px-faint: var(--color-px-faint);
+
+  --ease: var(--ease-px);
+  --shadow-panel: var(--shadow-px-panel);
+  --shadow-lift: var(--shadow-px-lift);
+  --shadow-neon: var(--shadow-px-neon);
+
+  /* --- The two tokens that make a second theme possible -----------------------------------
+     Every subtle surface, hairline and divider on this site was written as
+     `rgba(255, 255, 255, α)` — white at some alpha over a near-black ground. That is correct
+     for one theme and unreadable in the other, and there were 39 of them.
+
+     `--px-on` is the *channel* those alphas are applied to, so each rule keeps its own alpha
+     and only the ink flips: `rgb(var(--px-on) / 0.07)`. One definition inverts every tint,
+     border and divider at once, which is what makes the light theme a token change rather
+     than a rewrite of 109 component classes.
+
+     `--px-ink` is solid emphasis — headings, the strongest text, the first stop of the display
+     gradient. It is deliberately not `--px-text`: headings sit a step above body copy in both
+     themes, and collapsing the two flattens the type hierarchy. */
+  --px-on: 255 255 255;
+  --px-ink: #ffffff;
+  --px-ink-2: #eaf6ff;
+
+  /* The panel gradient was two hardcoded navies. It is the site's primary surface, so it stayed
+     dark on a light ground and looked like a rendering fault rather than a theme gap — found by
+     opening the page, not by the build, which was perfectly happy. */
+  --px-panel-top: rgba(18, 27, 46, 0.85);
+  --px-panel-bottom: rgba(13, 20, 36, 0.9);
+
+  /* Text as channels, for the handful of rules that need it at partial alpha. */
+  --px-text-rgb: 238 243 250;
+
+  /* Scrims sit *over* content, so they darken in both themes rather than inverting. */
+  --px-scrim: 0 0 0;
+  --px-field: rgba(0, 0, 0, 0.42);
+
+  /* The sticky header's frosted backing. */
+  --px-header-scrim: rgba(5, 8, 15, 0.72);
+
+  /* The hero illustration's two surfaces: the figure it sits in, and the medallion at the centre
+     of the wheel. Both were written as literal navies inside the SVG and the figure rule, so both
+     stayed dark on a light ground. The medallion was the worse of the two — `.da-core-num` reads
+     `--px-ink`, which correctly flips to near-black in light, and it was then painted onto a
+     near-black disc. The ticket count simply vanished, and no build or test can see that. */
+  --px-art-well: rgba(5, 8, 15, 0.4);
+  --px-art-core: rgba(9, 14, 26, 0.97);
+}
+
+/*
+ * Light theme.
+ *
+ * The site was built single-theme on purpose — the note at the top of this file said a light
+ * variant "would be a different product, not the same one", and for a marketing surface that was
+ * a defensible call. It stopped being one when the organiser console became a place people do
+ * work: an approver reading a review queue, an organiser filling a long application, both often
+ * in daylight on a laptop. A tool people work in owes them a legible ground.
+ *
+ * Only tokens are redefined here. No component rule is duplicated, so the two themes cannot drift
+ * apart — if a surface looks wrong in one, the fix is a token, and it lands in both.
+ *
+ * The accent hues are darkened rather than reused. #4da2ff on white is 2.4:1 and fails contrast
+ * for text; the same hue at #0b5fd0 clears AA while still reading as the same blue.
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --px-on: 12 20 34;
+  --px-ink: #070c16;
+  --px-ink-2: #1d3350;
+
+  --px-bg: #f4f7fb;
+  --px-panel: #ffffff;
+  --px-elevated: #eef3f9;
+  --px-border: #d3dce8;
+  --edge: rgb(var(--px-on) / 0.12);
+
+  --px-accent: #0b5fd0;
+  --px-accent-200: #1d6fdd;
+  --px-cyan: #0a7d94;
+  --px-cyan-light: #0d94af;
+  --px-violet: #5b3fd1;
+  --px-prize: #0d7a52;
+  --px-gold: #8a5a06;
+  --px-danger: #c22a2a;
+
+  --px-text: #16202f;
+  --px-muted: #4a5768;
+  --px-faint: #6b788b;
+  --px-text-rgb: 22 32 47;
+
+  /* Paper, with the faintest cool cast so a panel separates from the page ground without a
+     heavier border. Flat white on flat white loses the edge entirely. */
+  --px-panel-top: #ffffff;
+  --px-panel-bottom: #fbfcfe;
+  --px-header-scrim: rgba(255, 255, 255, 0.82);
+  --px-field: #ffffff;
+
+  /* The medallion goes to paper so `--px-ink` reads on it, rather than staying a dark disc with
+     near-black text on it. The well is the faintest cool recess — flat white inside the light
+     hero panel loses its edge entirely. */
+  --px-art-well: rgba(12, 20, 34, 0.05);
+  --px-art-core: #ffffff;
+
+  --shadow-panel: 0 1px 0 0 rgb(var(--px-on) / 0.03) inset, 0 18px 44px -32px rgb(var(--px-on) / 0.35);
+  --shadow-lift: 0 24px 60px -34px rgba(11, 95, 208, 0.4);
+  --shadow-neon: 0 0 20px -8px rgba(10, 125, 148, 0.35), 0 0 48px -22px rgba(91, 63, 209, 0.3);
+}
+
+/* The aurora is a dark-ground effect: three saturated ellipses that read as glow on near-black
+   and as smudges on paper. Light gets a quieter wash in the same hues instead of the same
+   gradients at a different opacity, which is the shortcut that makes a light theme look like a
+   dark one with the lights on. */
+:root[data-theme='light'] body {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(11, 95, 208, 0.07), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 92% 4%, rgba(10, 125, 148, 0.05), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 6% 30%, rgba(91, 63, 209, 0.045), transparent 70%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 6rem;
+  background-color: var(--px-bg);
+  /* The site's aurora, same three ellipses and the same opacities. */
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(77, 162, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 92% 4%, rgba(63, 216, 245, 0.09), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 6% 30%, rgba(139, 107, 255, 0.08), transparent 70%);
+  background-attachment: fixed;
+  color: var(--px-text);
+  font-family: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--px-ink);
+  text-wrap: balance;
+  margin: 0;
+}
+p { text-wrap: pretty; }
+
+code, kbd, .mono { font-family: var(--font-mono), ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+::selection { background: rgba(77, 162, 255, 0.3); color: var(--px-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--px-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* === Panels ============================================================= */
+
+.panel {
+  position: relative;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--edge);
+  background: linear-gradient(to bottom, var(--px-panel-top), var(--px-panel-bottom));
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(12px);
+  padding: 1.6rem;
+}
+
+/* Money owed back, which is neither a win nor an error — gold, the same signal the refunded
+   result card already uses, so the two read as the same event seen from different pages. */
+.panel.refund {
+  border-color: rgba(255, 176, 32, 0.28);
+  background: linear-gradient(to bottom, rgba(38, 30, 16, 0.82), rgba(16, 15, 12, 0.9));
+  display: grid;
+  gap: 0.75rem;
+}
+.panel.refund .label { color: var(--px-gold); }
+.panel.refund h2 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.panel.refund p { margin: 0; }
+.panel.refund .go { justify-self: start; margin-top: 0.35rem; }
+
+/* The site's gradient hairline along the top edge of every panel. */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgb(var(--px-on) / 0.14), transparent 38%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* === Header ============================================================= */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 2.75rem 0 0.5rem;
+}
+
+.brand { display: inline-flex; align-items: center; gap: 0.85rem; }
+.brand-badge {
+  position: relative;
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  border: 1px solid rgb(var(--px-on) / 0.09);
+  background: #0a1220;
+}
+.brand-badge::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: var(--r-md);
+  background: rgba(77, 162, 255, 0.25);
+  filter: blur(14px);
+  z-index: -1;
+}
+.wordmark { display: flex; flex-direction: column; line-height: 1; }
+.wordmark b {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.wordmark b i { font-style: normal; color: var(--px-accent); }
+.wordmark span {
+  margin-top: 0.3rem;
+  font-size: 0.5625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: var(--px-faint);
+}
+
+.controls { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+
+/* Network status, not a network choice. A first-time launcher cannot answer "which network",
+   and the answer they guess is the one that costs money. */
+.netpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: var(--r-pill);
+  border: 1px solid rgb(var(--px-on) / 0.1);
+  background: rgb(var(--px-scrim) / 0.4);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8125rem;
+  backdrop-filter: blur(4px);
+}
+.netpill b { font-family: var(--font-display), sans-serif; font-weight: 500; color: var(--px-text); }
+.netpill > span { color: var(--px-faint); }
+.netpill i { width: 0.5rem; height: 0.5rem; border-radius: var(--r-pill); background: var(--px-faint); flex-shrink: 0; position: relative; }
+
+/* The live ring is a pseudo-element so it can pulse on the compositor.
+   It used to be an animated box-shadow, which is a paint property: every frame repainted the dot,
+   the dot sits inside a pill carrying backdrop-filter, and that pill sits in a sticky header — so
+   each repaint forced the blur to re-sample whatever was scrolling underneath it, sixty times a
+   second, for as long as the page was open. transform and opacity never touch paint, so the
+   backdrop is left alone and the ring looks identical. */
+.netpill.live i::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--r-pill);
+  background: rgba(61, 220, 151, 0.16);
+}
+
+.netpill.live i { background: var(--px-prize); }
+.netpill.live > span { color: var(--px-prize); }
+.netpill.warn i { background: var(--px-gold); box-shadow: 0 0 0 4px rgba(255, 176, 32, 0.16); }
+.netpill.warn > span { color: var(--px-gold); }
+.netpill.bad i { background: var(--px-danger); box-shadow: 0 0 0 4px rgba(255, 92, 92, 0.16); }
+.netpill.bad > span { color: var(--px-danger); }
+.netpill.wait i { background: var(--px-accent); }
+.netpill.off i { background: var(--px-faint); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .netpill.live i::after { animation: px-pulse 2.6s ease-in-out infinite; will-change: transform, opacity; }
+}
+@keyframes px-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.75); opacity: 0.3; }
+}
+
+/* === Disclaimer ========================================================= */
+
+.disclaimer { display: grid; gap: 0.9rem; }
+.disclaimer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+.disclaimer li {
+  display: grid;
+  gap: 0.2rem;
+  border-left: 2px solid rgba(157, 171, 196, 0.28);
+  padding-left: 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--px-muted);
+}
+.disclaimer li strong { color: var(--px-text); font-weight: 600; }
+
+/* === Explorer links ===================================================== */
+
+.digest { text-decoration: none; display: inline-block; max-width: 100%; }
+.digest code { transition: border-color 0.3s var(--ease), color 0.3s var(--ease); }
+.digest:hover code { border-color: rgba(63, 216, 245, 0.5); color: var(--px-ink); }
+
+/* === Hero =============================================================== */
+
+.hero { display: grid; gap: 1rem; padding: 1rem 0 0.25rem; justify-items: center; text-align: center; }
+/* The same headline treatment the names and dev surfaces carry, so the three read as one brand.
+ *
+ * The fill runs white through cyan to accent blue and violet on a diagonal, cooling as it descends
+ * rather than fading to grey. The bloom is two drop-shadow passes: drop-shadow reads the element's
+ * rendered alpha, and for background-clipped text that alpha is the glyphs, so the glow traces the
+ * letterforms instead of boxing them. Static — one paint, never repeated. */
+.hero h1 {
+  font-size: clamp(2.1rem, 1.35rem + 3vw, 3.4rem);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  background-image: linear-gradient(
+    135deg,
+    var(--px-ink) 0%,
+    var(--px-ink-2) 26%,
+    var(--px-cyan-light) 52%,
+    var(--px-accent) 78%,
+    var(--px-violet) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 10px rgba(142, 242, 255, 0.28))
+    drop-shadow(0 0 44px rgba(77, 162, 255, 0.34));
+}
+.lede {
+  margin: 0 auto;
+  max-width: 48ch;
+  font-size: 1.1875rem;
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: -0.013em;
+  color: rgb(var(--px-text-rgb) / 0.9);
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: var(--r-pill);
+  border: 1px solid rgb(var(--px-on) / 0.1);
+  background: rgb(var(--px-on) / 0.03);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--px-muted);
+  backdrop-filter: blur(4px);
+}
+.badge.accent { border-color: rgba(77, 162, 255, 0.3); background: rgba(77, 162, 255, 0.08); color: var(--px-accent-200); }
+.badge.cyan { border-color: rgba(63, 216, 245, 0.28); background: rgba(63, 216, 245, 0.07); color: var(--px-cyan-light); }
+.badge.gold { border-color: rgba(255, 176, 32, 0.3); background: rgba(255, 176, 32, 0.08); color: var(--px-gold); }
+.badge.dot::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: var(--r-pill); background: currentColor; }
+
+/* === Section furniture ================================================== */
+
+.label {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--px-muted);
+  margin: 0;
+}
+.rule { display: flex; align-items: center; gap: 1rem; }
+.rule .hairline { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(150, 180, 230, 0.18), transparent); }
+
+/* === Permanence callout ================================================= */
+
+.warn { display: grid; gap: 0.9rem; }
+.warn ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+.warn li {
+  display: grid;
+  gap: 0.2rem;
+  border-left: 2px solid rgba(255, 176, 32, 0.55);
+  padding-left: 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--px-muted);
+}
+.warn li strong { color: var(--px-text); font-weight: 600; }
+
+/* === Form =============================================================== */
+
+.form {
+  display: grid;
+  gap: 1.1rem 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  align-items: start;
+}
+.form .wide { grid-column: 1 / -1; }
+
+label { display: grid; gap: 0.4rem; }
+label > span {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--px-muted);
+}
+input, select, textarea {
+  font: inherit;
+  color: var(--px-text);
+  /* Was `rgba(0, 0, 0, 0.42)` — a literal near-black, so every field stayed dark on the light
+     theme with dark text on top of it. `--px-field` is defined per theme. `select` and
+     `textarea` are included because the apply form uses both and they inherited nothing. */
+  background: var(--px-field);
+  border: 1px solid rgb(var(--px-on) / 0.09);
+  border-radius: var(--r-sm);
+  padding: 0.7rem 0.85rem;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+input:hover, select:hover, textarea:hover { border-color: rgb(var(--px-on) / 0.16); }
+input:focus, select:focus, textarea:focus { border-color: rgba(77, 162, 255, 0.55); box-shadow: 0 0 0 3px rgba(77, 162, 255, 0.14); outline: none; }
+small { font-size: 0.8125rem; color: var(--px-faint); }
+
+/* === Readouts =========================================================== */
+
+.readouts { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.readout {
+  display: grid;
+  gap: 0.4rem;
+  border-radius: var(--r-md);
+  border: 1px solid rgb(var(--px-on) / 0.07);
+  background: rgb(var(--px-on) / 0.025);
+  padding: 0.95rem 1.1rem;
+}
+.readout .k { font-family: var(--font-display), sans-serif; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--px-faint); }
+.readout .v { font-family: var(--font-mono), monospace; font-size: 0.9375rem; color: var(--px-text); word-break: break-all; }
+.readout .v.big { font-size: 1.35rem; letter-spacing: -0.02em; color: var(--px-ink); }
+
+code {
+  font-size: 0.8125rem;
+  word-break: break-all;
+  border-radius: var(--r-sm);
+  border: 1px solid rgb(var(--px-on) / 0.08);
+  background: rgb(var(--px-scrim) / 0.4);
+  padding: 0.2em 0.45em;
+  color: var(--px-cyan-light);
+}
+
+/* === Primary action ===================================================== */
+
+.go {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  font: inherit;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #02101f;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 1rem 1.4rem;
+  background-image: linear-gradient(120deg, #8ef2ff 0%, #4da2ff 45%, #6b8bff 100%);
+  box-shadow: 0 12px 34px -12px rgba(77, 162, 255, 0.9);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+/* `.go` is full-width by design, which is right inside a card and wrong for a pair of buttons
+   under a centred hero. The row lets them sit side by side and wrap on a phone rather than
+   stacking two full-width gradients on top of each other. */
+.herocta {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.7rem; margin-top: 1.6rem;
+}
+.herocta .go { width: auto; min-width: 0; }
+/* The same row, left-aligned, where it sits under a section heading rather than a centred hero. */
+.orgcta { justify-content: flex-start; }
+.band.organiser .bandhead { max-width: 60ch; }
+
+/* The secondary of the pair. `.ghost` and `.primary` were already being written in the markup with
+   no rule behind either, so every button rendered as the same gradient regardless of which it
+   claimed to be. `.primary` stays a no-op on purpose — `.go` is already that — and only the
+   quieter variant needs describing. */
+.go.ghost {
+  color: var(--px-text);
+  background-image: none;
+  background-color: rgb(var(--px-on) / 0.04);
+  border: 1px solid var(--edge);
+  box-shadow: none;
+}
+.go.ghost:hover:not(:disabled) {
+  border-color: rgba(77, 162, 255, 0.5);
+  box-shadow: none;
+  color: var(--px-ink);
+}
+
+.go::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(var(--px-on) / 0.6), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 700ms var(--ease);
+  pointer-events: none;
+}
+.go:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 18px 44px -12px rgba(77, 162, 255, 1); }
+.go:hover:not(:disabled)::after { transform: translateX(220%) skewX(-18deg); }
+.go:disabled {
+  cursor: not-allowed;
+  /* The `background-image: none` that stood here was overwritten on the next line: the
+     `background` shorthand resets `background-image` to `none` itself. */
+  background: rgb(var(--px-on) / 0.05);
+  border: 1px solid rgb(var(--px-on) / 0.1);
+  color: var(--px-faint);
+  box-shadow: none;
+}
+
+/* === Steps ============================================================== */
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.steps li {
+  display: grid;
+  gap: 0.35rem;
+  border-radius: var(--r-md);
+  border: 1px solid rgb(var(--px-on) / 0.07);
+  border-left: 3px solid rgb(var(--px-on) / 0.12);
+  background: rgb(var(--px-on) / 0.02);
+  padding: 0.95rem 1.15rem;
+  transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
+}
+.steps li.now { border-left-color: var(--px-accent); background: rgba(77, 162, 255, 0.06); }
+.steps li.ok { border-left-color: var(--px-prize); }
+.steps strong { font-family: var(--font-display), sans-serif; font-size: 0.9375rem; font-weight: 600; color: var(--px-text); }
+
+/* === Toolchain strip ==================================================== */
+
+.stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.stack a {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  height: 100%;
+  border-radius: var(--r-md);
+  border: 1px solid rgb(var(--px-on) / 0.07);
+  background: rgb(var(--px-on) / 0.025);
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.stack a:hover { transform: translateY(-3px); background: rgb(var(--px-on) / 0.06); box-shadow: var(--shadow-neon); }
+.stack .icon {
+  display: inline-flex;
+  height: 2.4rem;
+  width: 2.4rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  border: 1px solid rgb(var(--px-on) / 0.08);
+  background: rgb(var(--px-scrim) / 0.4);
+  transition: transform 0.5s var(--ease);
+}
+.stack a:hover .icon { transform: scale(1.1); }
+.stack .icon svg { height: 1.4rem; width: 1.4rem; }
+.stack .meta { display: flex; min-width: 0; flex-direction: column; }
+.stack .meta b { font-family: var(--font-display), sans-serif; font-size: 0.9375rem; font-weight: 500; color: var(--px-text); }
+.stack .meta span { font-size: 0.75rem; color: var(--px-faint); }
+
+/* === Result / error ===================================================== */
+
+.error, .done { display: grid; gap: 0.6rem; border-radius: var(--r-lg); padding: 1.15rem 1.3rem; }
+.error { border: 1px solid rgba(255, 92, 92, 0.3); background: rgba(255, 92, 92, 0.07); }
+.done { border: 1px solid rgba(61, 220, 151, 0.3); background: rgba(61, 220, 151, 0.07); }
+.error strong, .done strong { font-family: var(--font-display), sans-serif; font-size: 1rem; color: var(--px-ink); }
+.error p, .done p { margin: 0; font-size: 0.9375rem; color: var(--px-muted); }
+dl { margin: 0; display: grid; gap: 0.5rem; }
+dt { font-family: var(--font-display), sans-serif; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--px-faint); }
+dd { margin: 0; font-size: 0.9375rem; }
+
+/* === Footer ============================================================= */
+
+.foot { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; justify-content: space-between; padding-top: 0.5rem; }
+.foot p { margin: 0; font-size: 0.8125rem; color: var(--px-faint); }
+.foot a { color: var(--px-muted); text-decoration: none; border-bottom: 1px solid rgba(157, 171, 196, 0.3); }
+.foot a:hover { color: var(--px-cyan-light); border-bottom-color: var(--px-cyan); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition-duration: 0.01ms !important; }
+  .go:hover:not(:disabled), .stack a:hover { transform: none; }
+}
+
+/* === Raffle-specific ===================================================== */
+
+.ghost {
+  font-size: 0.8125rem; color: var(--px-muted); text-decoration: none;
+  border: 1px solid rgb(var(--px-on) / 0.1); border-radius: var(--r-pill);
+  padding: 0.5rem 0.9rem; background: rgba(0,0,0,0.4);
+  transition: border-color .3s var(--ease), color .3s var(--ease);
+}
+.ghost:hover { color: var(--px-ink); border-color: rgba(63,216,245,0.45); }
+
+.organiser { margin: 0; font-size: 0.9375rem; color: var(--px-faint); }
+.organiser strong { color: var(--px-muted); }
+.muted { margin: 0; color: var(--px-faint); font-size: 0.9375rem; }
+
+/* Stats + progress */
+.stats { display: grid; gap: 1.1rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.stat { display: grid; gap: 0.3rem; align-content: start; }
+.stat.wide { grid-column: 1 / -1; }
+.stat .k { font-family: var(--font-display), sans-serif; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--px-faint); }
+.stat .v { font-family: var(--font-mono), monospace; color: var(--px-text); }
+.stat .v.big { font-size: 1.5rem; letter-spacing: -0.02em; color: var(--px-ink); }
+
+.bar-track { height: 0.6rem; border-radius: var(--r-pill); background: rgb(var(--px-on) / 0.07); overflow: hidden; margin-top: 0.35rem; }
+.bar-fill { height: 100%; border-radius: var(--r-pill); background-image: linear-gradient(90deg,var(--px-cyan-light),var(--px-accent) 55%,var(--px-violet)); transition: width .6s var(--ease); }
+
+/* Question */
+.question { display: grid; gap: 1rem; }
+.question h2 { font-size: 1.35rem; letter-spacing: -0.02em; }
+.question.right { border-color: rgba(61,220,151,0.35); }
+.question.wrong { border-color: rgba(255,176,32,0.4); }
+
+.answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.answers button {
+  width: 100%; display: flex; align-items: center; gap: 0.8rem; text-align: left;
+  font: inherit; color: var(--px-text); cursor: pointer;
+  border: 1px solid rgb(var(--px-on) / 0.09); border-radius: var(--r-sm);
+  background: rgba(0,0,0,0.35); padding: 0.85rem 1rem;
+  transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
+}
+.answers button:hover:not(:disabled) { border-color: rgba(77,162,255,0.5); transform: translateY(-2px); }
+.answers button:disabled { cursor: default; }
+.answers button.chosen { border-color: rgba(77,162,255,0.7); background: rgba(77,162,255,0.1); }
+.answers button.is-right { border-color: rgba(61,220,151,0.75); background: rgba(61,220,151,0.12); }
+.answers button.is-wrong { border-color: rgba(255,92,92,0.7); background: rgba(255,92,92,0.1); }
+.answers .idx {
+  display: inline-flex; height: 1.6rem; width: 1.6rem; flex-shrink: 0;
+  align-items: center; justify-content: center; border-radius: var(--r-sm);
+  border: 1px solid rgb(var(--px-on) / 0.12); font-family: var(--font-mono), monospace; font-size: 0.75rem; color: var(--px-faint);
+}
+
+.verdict { margin: 0; font-size: 0.9375rem; border-left: 2px solid; padding-left: 0.9rem; }
+.verdict.good { color: var(--px-prize); border-color: var(--px-prize); }
+.verdict.bad { color: var(--px-gold); border-color: var(--px-gold); }
+.warnline { display: block; color: var(--px-faint); }
+
+/* Tickets */
+.tickets { display: grid; gap: 1rem; }
+.tickets.locked { opacity: 0.45; }
+.bulk { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.bulk button {
+  font: inherit; font-family: var(--font-display), sans-serif; font-weight: 500; cursor: pointer;
+  min-width: 4rem; color: var(--px-text); background: rgba(0,0,0,0.4);
+  border: 1px solid rgb(var(--px-on) / 0.1); border-radius: var(--r-sm); padding: 0.65rem 1rem;
+  transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
+}
+.bulk button:hover { transform: translateY(-2px); border-color: rgba(77,162,255,0.5); }
+.bulk button.on { border-color: rgba(77,162,255,0.8); background: rgba(77,162,255,0.14); color: var(--px-ink); }
+.custom { max-width: 22rem; }
+
+.totals { display: grid; gap: 0.4rem; margin: 0; border-top: 1px solid rgb(var(--px-on) / 0.07); padding-top: 0.9rem; }
+.totals > div { display: flex; justify-content: space-between; gap: 1rem; }
+.totals dt { font-family: var(--font-display), sans-serif; font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--px-faint); }
+.totals dd { margin: 0; font-family: var(--font-mono), monospace; color: var(--px-text); }
+.totals .grand dd { font-size: 1.25rem; color: var(--px-ink); }
+
+.done dl, .error dl { display: grid; gap: 0.4rem; }
+
+/* A competition that exists on chain but whose organiser record did not bind. Deliberately gold
+   inside the green panel rather than a second red box: the creation succeeded, and calling it a
+   failure would be false. Tinted off `--px-on` so it inverts with the theme like every other
+   translucent surface. */
+.done .unlinked {
+  margin: 0;
+  border-radius: var(--r-md);
+  border: 1px solid var(--px-gold);
+  background: rgb(var(--px-on) / 0.06);
+  padding: 0.8rem 0.95rem;
+  color: var(--px-ink);
+}
+.done .unlinked strong { color: var(--px-gold); }
+.done .unlinked a { color: var(--px-gold); }
+.done dl > div, .error dl > div { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* Mark-correct control in the organiser form */
+.mark {
+  font: inherit; font-size: 0.75rem; cursor: pointer; justify-self: start;
+  color: var(--px-faint); background: transparent;
+  border: 1px solid rgb(var(--px-on) / 0.1); border-radius: var(--r-pill); padding: 0.3rem 0.7rem;
+  transition: all .25s var(--ease);
+}
+.mark:hover { color: var(--px-text); border-color: rgb(var(--px-on) / 0.25); }
+.mark.on { color: var(--px-prize); border-color: rgba(61,220,151,0.5); background: rgba(61,220,151,0.1); }
+.form .label.wide { grid-column: 1 / -1; }
+
+/* === Site header (ported from projectxprotocol.dev) ====================== */
+
+.site-header { position: sticky; top: 0; z-index: 50; width: 100%; }
+.site-header::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: transparent; transition: background .5s var(--ease), backdrop-filter .5s var(--ease);
+}
+.site-header.lifted::before { background: var(--px-header-scrim); backdrop-filter: blur(18px) saturate(150%); }
+.site-header::after {
+  content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 1px; z-index: -1; opacity: 0;
+  transition: opacity .5s var(--ease);
+  background: linear-gradient(90deg, transparent, rgba(77,162,255,.45) 22%, rgba(140,190,255,.55) 50%, rgba(77,162,255,.45) 78%, transparent);
+}
+.site-header.lifted::after { opacity: 1; }
+
+.site-header-inner {
+  margin: 0 auto; max-width: 76rem; min-height: 4.5rem;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem;
+  padding: 0 1.25rem;
+}
+.site-header .brand { text-decoration: none; grid-column: 1; width: fit-content; }
+
+.navpill {
+  grid-column: 2; justify-self: center; display: none; align-items: center; gap: 0.125rem;
+  border-radius: var(--r-md); border: 1px solid rgb(var(--px-on) / 0.06);
+  background: rgb(var(--px-on) / 0.025); padding: 0.25rem; backdrop-filter: blur(4px);
+}
+@media (min-width: 62rem) { .navpill { display: flex; } }
+.navpill a {
+  border-radius: var(--r-sm); padding: 0.5rem 0.875rem; font-size: 0.9375rem;
+  letter-spacing: -0.01em; color: var(--px-muted); text-decoration: none;
+  transition: all .3s var(--ease);
+}
+.navpill a:hover { background: rgb(var(--px-on) / 0.06); color: var(--px-ink); }
+.navpill a.on { background: rgba(77,162,255,0.14); color: var(--px-ink); }
+
+.header-actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 0.6rem; }
+
+/* Grid children default to min-width:auto and so refuse to shrink below their content, which
+   pushed the header past the viewport and scrolled the whole page sideways. The countdown goes
+   rather than the state badge; the stats panel below carries the time in full either way. */
+@media (max-width: 40rem) {
+  .site-header-inner { padding: 0 0.9rem; gap: 0.5rem; }
+  .site-header-inner > * { min-width: 0; }
+  .netpill > span { display: none; }
+}
+
+/* Header is sticky, so the page no longer needs its own top padding. */
+main { padding-top: 1.5rem; }
+.bar { padding-top: 0; }
+
+/* === Promoter-forward hero ============================================== */
+
+.promoter { margin: 0; font-family: var(--font-display), sans-serif; font-size: 0.6875rem;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--px-cyan); }
+.promoter strong { color: var(--px-cyan-light); }
+
+/* === Free entry routes ================================================== */
+
+.routes { display: grid; gap: 0.9rem; }
+.routes h2 { font-size: 1.15rem; letter-spacing: -0.02em; }
+.routelist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.routelist li { border: 1px solid rgb(var(--px-on) / 0.07); border-radius: var(--r-md); background: rgb(var(--px-on) / 0.02); overflow: hidden; }
+.routehead {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  font: inherit; text-align: left; cursor: pointer; color: var(--px-text);
+  background: transparent; border: none; padding: 0.95rem 1.15rem;
+}
+.routehead:hover { background: rgb(var(--px-on) / 0.03); }
+.routehead b { display: block; font-family: var(--font-display), sans-serif; font-size: 0.9375rem; }
+.routehead small { display: block; color: var(--px-faint); font-size: 0.8125rem; }
+.routehead .chev { font-family: var(--font-mono), monospace; color: var(--px-faint); font-size: 1.1rem; }
+.routebody { margin: 0; padding: 0 1.15rem 1.05rem; color: var(--px-muted); font-size: 0.9375rem; border-top: 1px solid rgb(var(--px-on) / 0.05); padding-top: 0.9rem; }
+
+/* === The guarantee ====================================================== */
+
+.guarantee { display: grid; gap: 0.9rem; border-color: rgba(63,216,245,0.22); }
+.guarantee h2 { font-size: 1.3rem; letter-spacing: -0.022em; }
+.guarantees { list-style: none; margin: 0; padding: 0; counter-reset: g; display: grid; gap: 0.7rem; }
+.guarantees li {
+  counter-increment: g; position: relative; padding-left: 2.4rem;
+  font-size: 0.9375rem; color: var(--px-muted);
+}
+.guarantees li::before {
+  content: counter(g); position: absolute; left: 0; top: 0.05rem;
+  display: inline-flex; height: 1.6rem; width: 1.6rem; align-items: center; justify-content: center;
+  border-radius: var(--r-sm); border: 1px solid rgba(63,216,245,0.3); background: rgba(63,216,245,0.08);
+  font-family: var(--font-mono), monospace; font-size: 0.75rem; color: var(--px-cyan-light);
+}
+.guarantees li b { color: var(--px-text); font-weight: 600; }
+.muted.small { font-size: 0.8125rem; }
+
+/* === Rules page ========================================================= */
+
+.rules { display: grid; gap: 0.5rem; }
+.rules h2 { font-size: 1.05rem; margin-top: 1.4rem; }
+.rules h2:first-of-type { margin-top: 0; }
+.rules h3 { font-size: 0.9375rem; margin-top: 0.9rem; color: var(--px-cyan-light); }
+.rules p { margin: 0.4rem 0; color: var(--px-muted); font-size: 0.9375rem; max-width: 70ch; }
+.rules ul, .rules ol { margin: 0.4rem 0; padding-left: 1.2rem; color: var(--px-muted); font-size: 0.9375rem; display: grid; gap: 0.35rem; max-width: 70ch; }
+.rules strong { color: var(--px-text); }
+.ruleblock { border-left: 2px solid rgba(63,216,245,0.3); padding-left: 0.9rem; margin: 0.6rem 0; }
+
+/* === Toggles ============================================================ */
+
+.toggle { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; }
+.toggle input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--px-accent); flex-shrink: 0; }
+.toggle > span { display: grid; gap: 0.15rem; }
+.toggle b { font-family: var(--font-display), sans-serif; font-size: 0.9375rem; color: var(--px-text); }
+.toggle small { color: var(--px-faint); }
+
+/* Operator console: the three lifecycle actions sit side by side rather than stacked, because
+   they are alternatives at any given moment — only one is ever enabled. */
+.opgrid { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-bottom: 0.75rem; }
+.opgrid .go { width: 100%; font-size: 0.9375rem; padding: 0.85rem 1rem; }
+.panel select {
+  font: inherit; font-size: 0.9rem; color: var(--px-text); background: rgba(0,0,0,0.42);
+  border: 1px solid rgb(var(--px-on) / 0.09); border-radius: var(--r-sm); padding: 0.7rem 0.85rem;
+}
+
+.panel.entrants h2 { font-size: 1.15rem; line-height: 1.4; margin: 0 0 .5rem; }
+.tablewrap { overflow-x: auto; margin: 1rem 0 .6rem; }
+.entranttable { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.entranttable th {
+  text-align: left; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  font-size: .66rem; color: var(--px-faint); padding: 0 .7rem .5rem 0;
+  border-bottom: 1px solid var(--px-border); white-space: nowrap;
+}
+.entranttable td { padding: .58rem .7rem; border-bottom: 1px solid var(--px-border); vertical-align: middle; }
+.entranttable th:first-child, .entranttable td:first-child { padding-left: .7rem; }
+.entranttable .num { text-align: right; font-variant-numeric: tabular-nums; }
+.entranttable code { font-size: .8rem; color: var(--px-text); }
+.entranttable a { text-decoration: none; }
+.entranttable a:hover code { color: var(--px-accent); }
+.entranttable tr.mine td { background: rgba(77, 162, 255, 0.10); }
+.entranttable tr.won td { background: rgba(61, 220, 151, 0.13); }
+.entranttable .tag {
+  margin-left: .5rem; padding: .12rem .4rem; border-radius: 4px; font-size: .62rem;
+  letter-spacing: .07em; text-transform: uppercase; font-weight: 700; white-space: nowrap;
+  background: rgba(77, 162, 255, 0.18); color: var(--px-accent);
+}
+.entranttable .tag.win { background: var(--px-prize); color: #05080f; }
+
+/* === Home: hero art and the competition grid ============================ */
+
+.homehero { padding-bottom: 0.5rem; }
+.homeart { width: 100%; max-width: 40rem; height: auto; margin: 0.5rem auto 0; display: block; }
+
+.rgrid {
+  list-style: none; margin: 0 0 1.5rem; padding: 0;
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+}
+.rcard > a {
+  display: grid; gap: 0.55rem; height: 100%; padding: 1.15rem 1.2rem 1.05rem;
+  border-radius: var(--r-md); border: 1px solid var(--edge); background: var(--px-panel);
+  text-decoration: none; color: inherit; box-shadow: var(--shadow-panel);
+  transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.rcard > a:hover { border-color: rgba(77,162,255,0.45); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.rstate {
+  justify-self: start; display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.66rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700;
+  color: var(--px-faint); padding: 0.2rem 0.5rem; border-radius: var(--r-pill);
+  border: 1px solid var(--edge);
+}
+.rstate i { width: 0.42rem; height: 0.42rem; border-radius: var(--r-pill); background: var(--px-faint); }
+.rstate.live { color: var(--px-prize); border-color: rgba(61,220,151,0.35); }
+.rstate.live i { background: var(--px-prize); box-shadow: 0 0 8px var(--px-prize); }
+.rtitle { font-size: 1.08rem; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+.rpromoter { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--px-cyan); }
+.rprize { font-size: 0.875rem; color: var(--px-muted); line-height: 1.5; }
+.rbar { height: 4px; border-radius: var(--r-pill); background: rgba(150,180,230,0.14); overflow: hidden; }
+.rbar > span { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--px-accent), var(--px-cyan)); }
+.rmeta, .rfoot { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.8rem; color: var(--px-muted); }
+.rmeta b, .rfoot em { color: var(--px-text); font-style: normal; font-weight: 600; }
+.rfoot { border-top: 1px solid var(--px-border); padding-top: 0.6rem; margin-top: 0.15rem; }
+.rgo { font-size: 0.85rem; font-weight: 600; color: var(--px-accent); }
+.rcard > a:hover .rgo { color: var(--px-cyan-light); }
+
+.panel.empty { text-align: center; display: grid; gap: 0.6rem; justify-items: center; }
+.panel.empty .go { justify-self: center; width: auto; padding-inline: 1.4rem; text-decoration: none; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; word-break: break-all; }
+
+/* === Site footer ======================================================== */
+
+.sitefoot { margin-top: 3rem; border-top: 1px solid var(--px-border); padding-top: 2rem; }
+.sitefoot-top {
+  display: grid; gap: 1.75rem;
+  /* 10rem, not 11: at 11 the track count resolves to 4, the brand spans 2 of them, and the
+     third nav wraps onto a row of its own looking orphaned. */
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+.sitefoot-brand { grid-column: 1 / -1; display: flex; gap: 0.75rem; align-items: flex-start; }
+@media (min-width: 60rem) { .sitefoot-brand { grid-column: span 2; } }
+.sitefoot-brand b { display: block; font-size: 0.95rem; }
+.sitefoot-brand b i { color: var(--px-cyan); font-style: normal; }
+.sitefoot-brand p { margin: 0.4rem 0 0; font-size: 0.84rem; color: var(--px-muted); line-height: 1.6; max-width: 34ch; }
+.sitefoot nav { display: grid; gap: 0.45rem; align-content: start; }
+.foothead {
+  margin: 0 0 0.15rem; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--px-faint); font-weight: 700;
+}
+.sitefoot nav a { font-size: 0.85rem; color: var(--px-muted); text-decoration: none; transition: color .2s var(--ease); }
+.sitefoot nav a:hover { color: var(--px-cyan-light); }
+.sitefoot-bottom {
+  margin-top: 2rem; padding: 1.1rem 0 2rem; border-top: 1px solid var(--px-border);
+  display: grid; gap: 0.45rem; text-align: center;
+}
+.sitefoot-bottom p { margin: 0; font-size: 0.82rem; color: var(--px-muted); }
+.sitefoot-bottom .at { color: var(--px-cyan); font-weight: 600; }
+.sitefoot-bottom .fine { font-size: 0.78rem; color: var(--px-faint); max-width: 62ch; margin: 0 auto; }
+
+.ruleslink { margin: 0; text-align: center; }
+.ruleslink a { font-size: 0.9rem; color: var(--px-accent); text-decoration: none; }
+.ruleslink a:hover { color: var(--px-cyan-light); text-decoration: underline; }
+
+@media (max-width: 40rem) {
+  .header-actions .netpill b { display: none; }
+}
+
+/* At 375px the brand, burger and a non-shrinking wallet button together ran past the bar and
+   clipped the button off the right edge. The wallet button is the primary action and stays put;
+   the network pill moves into the sheet below the nav breakpoint. */
+@media (max-width: 61.99rem) {
+  .header-actions .netpill-slot { display: none; }
+}
+.mobilenav-status { display: flex; justify-content: center; margin-top: 0.75rem; }
+@media (min-width: 62rem) { .mobilenav-status { display: none; } }
+
+/* The header must be the same height on every page. Two status pills plus a wallet button
+   exceeded the actions column and wrapped to a second row, so the header grew 24px on the
+   competition page and jumped as you navigated. Nothing in here may wrap. */
+.site-header-inner { min-height: 4.5rem; }
+.header-actions { flex-wrap: nowrap; }
+.header-actions > * { flex-shrink: 0; }
+
+/* === Home: the draw, performed ========================================== */
+
+.home { gap: 2.5rem; }
+
+.homehero { padding-bottom: 0; }
+.eyebrow {
+  margin: 0; font-family: var(--font-display), sans-serif; font-size: 0.6875rem;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--px-cyan);
+}
+/* The accent word opts out of the gradient clip and keeps its own colour. -webkit-text-fill-color
+   is what actually wins against a clipped fill; `color` alone is ignored in that context. */
+.homehero h1 em {
+  font-style: normal;
+  color: var(--px-cyan-light);
+  -webkit-text-fill-color: var(--px-cyan-light);
+}
+.homeart { width: 100%; max-width: 38rem; height: auto; margin: 0.25rem auto 0; display: block; }
+
+/* Three beats in the order the contract runs them: entries settle, the seal closes, one is
+   picked. Each element carries its own delay so the sequence reads as cause and effect. */
+.da-ticket { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.da-seal { stroke-dasharray: 4 9; stroke-dashoffset: 754; opacity: 0; }
+.da-pick { stroke-dasharray: 90; stroke-dashoffset: 90; opacity: 0; }
+.da-core { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.da-core-disc { fill: var(--px-art-core); }
+.da-glow { opacity: 0; }
+.da-core-label {
+  fill: var(--px-cyan-light); font-size: 10px; letter-spacing: 2.4px;
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+}
+.da-core-num {
+  fill: var(--px-ink); font-size: 23px; font-weight: 600;
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .da-ticket { animation: da-settle 0.5s var(--ease) forwards; animation-delay: calc(var(--i) * 0.07s); }
+  .da-seal   { animation: da-seal 1.1s var(--ease) 0.7s forwards; }
+  .da-pick   { animation: da-pick 0.45s var(--ease) 1.85s forwards; }
+  .da-core   { animation: da-core 0.5s var(--ease) 2.0s forwards; }
+  .da-glow   { animation: da-glow 0.9s ease-out 2.1s forwards; }
+  .da-ticket-win rect:first-of-type { animation: da-lit 0.5s var(--ease) 2.1s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .da-ticket, .da-core { opacity: 1; }
+  .da-seal, .da-pick, .da-glow { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes da-settle { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes da-seal   { from { stroke-dashoffset: 754; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes da-pick   { from { stroke-dashoffset: 90; opacity: 0; } to { stroke-dashoffset: 0; opacity: 0.75; } }
+@keyframes da-core   { from { opacity: 0; transform: scale(0.82); } 70% { transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+@keyframes da-glow   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes da-lit    { from { filter: brightness(2.2); } to { filter: none; } }
+
+/* === Bands ============================================================== */
+
+.band { display: grid; gap: 1.1rem; }
+.bandhead { display: grid; gap: 0.2rem; }
+.bandhead h2 { font-size: 1.45rem; letter-spacing: -0.02em; }
+.bandhead p { margin: 0; color: var(--px-muted); font-size: 0.9375rem; }
+
+/* === Competition cards ================================================== */
+
+/* `auto-fill` with a `1fr` maximum kept every empty track at full width, so a single competition
+   rendered as a half-width card with dead space beside it and two competitions sat off-centre on
+   any viewport that did not divide evenly. `auto-fit` collapses the empty tracks, the 30rem cap
+   stops one card stretching across the whole 60rem column, and centring distributes what is left
+   evenly instead of pushing it all to the right. `min(21rem, 100%)` keeps the floor from
+   overflowing a narrow phone. */
+/* The cap belongs on the card, not on the track. A 30rem track maximum looks right until you do
+   the arithmetic: two of them plus the gap is 977px inside a 960px column, so the grid quietly
+   dropped to a single column and every card stacked. Flexible tracks decide the columns; the card
+   caps its own width and centres inside whatever track it gets. */
+.cgrid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
+}
+/* A lone competition would otherwise stretch the full 60rem and read as a banner rather than as
+   one of a set. */
+.ccard { width: 100%; max-width: 30rem; margin-inline: auto; }
+/* Flex rather than grid so the call to action can be pushed to the bottom. Under grid every row
+   sized to its own content, so a two-line title or a longer prize description pushed that card's
+   link below its neighbours' and the row read as ragged. */
+.ccard > a {
+  position: relative; display: flex; flex-direction: column; gap: 0.7rem; height: 100%;
+  padding: 1.35rem 1.4rem 1.2rem; border-radius: var(--r-lg);
+  border: 1px solid var(--edge); background: linear-gradient(to bottom, rgba(18,27,46,0.9), rgba(13,20,36,0.94));
+  text-decoration: none; color: inherit; box-shadow: var(--shadow-panel);
+  transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.ccard > a:hover { border-color: rgba(77,162,255,0.5); transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.ccard header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.cpromoter {
+  font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--px-cyan); font-weight: 600;
+}
+.cbadge {
+  display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0;
+  font-size: 0.62rem; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700;
+  padding: 0.2rem 0.55rem; border-radius: var(--r-pill);
+  border: 1px solid rgba(61,220,151,0.35); color: var(--px-prize);
+}
+.cbadge i { width: 0.4rem; height: 0.4rem; border-radius: var(--r-pill); background: currentColor; }
+.cbadge.soon { border-color: rgba(255,176,32,0.4); color: var(--px-gold); }
+.cbadge.done { border-color: var(--px-border); color: var(--px-faint); }
+
+.ctitle { font-size: 1.3rem; line-height: 1.22; letter-spacing: -0.022em; }
+.ctitle.small { font-size: 1rem; line-height: 1.35; color: var(--px-muted); font-weight: 500; }
+.cprize { margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--px-muted); }
+
+/* Four units rather than two, so the size comes down to keep them on one line. */
+.cclock { display: flex; align-items: baseline; gap: 0.3rem; margin-top: 0.15rem; flex-wrap: wrap; }
+.cclock .unit { display: inline-flex; align-items: baseline; gap: 0.08rem; }
+.cclock b {
+  font-family: var(--font-display), sans-serif; font-size: 1.45rem; font-weight: 600;
+  letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--px-ink);
+}
+.cclock em { font-style: normal; font-size: 0.72rem; color: var(--px-faint); margin-right: 0.22rem; }
+.clabel { font-size: 0.75rem; color: var(--px-faint); margin-left: auto; text-align: right; }
+.ccard.live .cbadge.soon ~ * .cclock b { color: var(--px-gold); }
+
+.cprogress { height: 5px; border-radius: var(--r-pill); background: rgba(150,180,230,0.12); overflow: hidden; }
+.cprogress > span { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--px-accent), var(--px-cyan)); }
+.cstats {
+  display: flex; justify-content: space-between; gap: 0.75rem;
+  font-size: 0.8rem; color: var(--px-muted);
+  border-top: 1px solid var(--px-border); padding-top: 0.7rem;
+}
+.cstats b { color: var(--px-text); font-weight: 600; }
+/* Pinned to the bottom of the card so the links line up across a row whatever the titles do.
+   `align-self: start` keeps the link's hit area to its own text rather than the full card width,
+   which an `inline-flex` inside a flex column would otherwise stretch. */
+.cgo {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.875rem; font-weight: 600; color: var(--px-accent);
+  margin-top: auto; align-self: start; padding-top: 0.1rem;
+}
+.cgo i { font-style: normal; transition: transform .3s var(--ease); }
+.ccard > a:hover .cgo { color: var(--px-cyan-light); }
+.ccard > a:hover .cgo i { transform: translateX(4px); }
+
+/* The result is the interesting thing this product makes, so it gets the weight. */
+.ccard.result > a { background: linear-gradient(to bottom, rgba(16,30,30,0.9), rgba(11,20,26,0.94)); }
+.ccard.result > a:hover { border-color: rgba(61,220,151,0.45); }
+.cwin { display: grid; gap: 0.1rem; justify-items: start; padding: 0.2rem 0 0.1rem; }
+.cwin-label { font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--px-faint); }
+.cwin-num {
+  font-family: var(--font-display), sans-serif; font-size: 3rem; font-weight: 600;
+  line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #8ef2ff, #3ddc97);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cwin-of { font-size: 0.8rem; color: var(--px-muted); }
+.cwinner { margin: 0; font-size: 0.85rem; color: var(--px-muted); }
+.cwinner code { color: var(--px-prize); }
+.ccard.refunded > a { background: linear-gradient(to bottom, rgba(30,24,18,0.86), rgba(16,14,12,0.92)); }
+.ccard.refunded .cbadge.done { border-color: rgba(255,176,32,0.4); color: var(--px-gold); }
+
+/* === How a draw works =================================================== */
+
+.steplist {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  counter-reset: step;
+}
+.steplist li {
+  display: grid; gap: 0.4rem; align-content: start;
+  padding: 1.25rem 1.3rem; border-radius: var(--r-md);
+  border: 1px solid var(--edge); background: rgba(13,20,36,0.62);
+}
+.stepnum {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.9rem; height: 1.9rem; border-radius: var(--r-pill);
+  border: 1px solid rgba(77,162,255,0.35); color: var(--px-accent);
+  font-family: var(--font-display), sans-serif; font-size: 0.85rem; font-weight: 600;
+}
+.steplist h3 { font-size: 1rem; letter-spacing: -0.012em; }
+.steplist p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--px-muted); }
+
+/* === Mobile navigation ================================================== */
+
+/* The nav pill is hidden below 62rem, which left the header with a logo, a status pill and a
+   wallet button and no way to reach any other page. This is that way. */
+.burger {
+  grid-column: 2; justify-self: end; display: inline-flex; flex-direction: column;
+  justify-content: center; gap: 5px; width: 2.5rem; height: 2.5rem; padding: 0 0.55rem;
+  border-radius: var(--r-sm); border: 1px solid var(--edge);
+  background: rgba(0,0,0,0.35); cursor: pointer;
+}
+.burger span {
+  display: block; height: 1.5px; width: 100%; border-radius: 2px; background: var(--px-text);
+  transition: transform .3s var(--ease), opacity .2s var(--ease);
+}
+.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+@media (min-width: 62rem) { .burger { display: none; } }
+
+.mobilenav {
+  position: fixed; inset: 4.5rem 0 0; z-index: 40;
+  background: rgba(5, 8, 15, 0.97); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--px-border);
+  padding: 1.25rem;
+  animation: mn-in .25s var(--ease);
+}
+@keyframes mn-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.mobilenav nav { display: grid; gap: 0.35rem; max-width: 30rem; margin: 0 auto; }
+.mobilenav a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.95rem 1.1rem; border-radius: var(--r-sm);
+  border: 1px solid var(--edge); background: rgba(13,20,36,0.7);
+  color: var(--px-text); text-decoration: none; font-size: 1.0625rem;
+}
+.mobilenav a.on { border-color: rgba(77,162,255,0.45); color: var(--px-ink); background: rgba(77,162,255,0.1); }
+@media (min-width: 62rem) { .mobilenav { display: none; } }
+
+/* === The wallet connect control =========================================
+ *
+ * dapp-kit ships its button in a light theme — near-white fill, dark text — which reads as a
+ * foreign control dropped onto a dark surface, and looks nothing like the other buttons beside it.
+ *
+ * Restyled in two layers, on purpose.
+ *
+ * The custom properties are dapp-kit's supported theming API and survive its upgrades, but they
+ * feed `background-color`, and a gradient is a `background-image` rather than a colour — so they
+ * can only carry a solid. They set the brand blue.
+ *
+ * The gradient is then painted on top by matching the button itself. Its real class is a hashed
+ * CSS-module name that changes with every dapp-kit release, so the match is on the stable
+ * `[data-dapp-kit]` attribute plus a substring of the variant name rather than on the hash. The
+ * selector is written twice because the control carries that attribute on itself rather than on an
+ * ancestor — a descendant combinator alone matches nothing, which is why the library writes every
+ * one of its own rules as the same pair. If a
+ * future release changes that name, the gradient stops applying and the button falls back to the
+ * solid brand blue above — degraded, not broken, and never back to white.
+ */
+[data-dapp-kit] {
+  --dapp-kit-backgroundColors-primaryButton: #4da2ff;
+  --dapp-kit-backgroundColors-primaryButtonHover: #6bb2ff;
+  --dapp-kit-colors-primaryButton: #02101f;
+}
+[data-dapp-kit] button[class*='variant_primary'],
+button[data-dapp-kit][class*='variant_primary'] {
+  background-image: linear-gradient(120deg, #8ef2ff 0%, #4da2ff 45%, #6b8bff 100%);
+  color: #02101f;
+  font-weight: 600;
+  box-shadow: 0 10px 28px -14px rgba(77, 162, 255, 0.9);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+[data-dapp-kit] button[class*='variant_primary']:hover,
+button[data-dapp-kit][class*='variant_primary']:hover {
+  box-shadow: 0 16px 40px -14px rgba(77, 162, 255, 1);
+}
+
+/* === The public verification page ========================================
+ *
+ * This page is read by two people: someone checking their entry counted, and someone who thinks
+ * the draw was rigged. The styling serves the second — every assertion sits next to the
+ * transaction that proves it, and the proof panel is the only thing on the page allowed to shout.
+ */
+
+/* The seal-before-draw answer. Green only when the order actually holds, because a panel that
+   looks reassuring regardless of what it found would be the exact failure this page exists to
+   prevent. */
+.panel.proof { display: grid; gap: 0.7rem; }
+.panel.proof.holds {
+  border-color: rgba(61, 220, 151, 0.32);
+  background: linear-gradient(to bottom, rgba(16, 34, 27, 0.8), rgba(13, 20, 36, 0.92));
+}
+.panel.proof h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; }
+.panel.proof .label { color: var(--px-prize); }
+.verdict-line { margin: 0; font-size: 1.05rem; color: var(--px-text); }
+.verdict-line b { color: var(--px-prize); }
+
+.prooflinks { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.3rem; }
+
+/* Oldest first, one row per transaction. On a phone the row stacks so a digest never squeezes the
+   description down to a column of single characters. */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tl {
+  display: grid;
+  grid-template-columns: 13rem 1fr auto;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--px-border);
+}
+.tl:last-child { border-bottom: 0; }
+@media (max-width: 46rem) {
+  .tl { grid-template-columns: 1fr; }
+  .tl-link { justify-self: start; }
+}
+.tl-when {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: var(--px-faint);
+  font-variant-numeric: tabular-nums;
+}
+.tl-what { font-size: 0.95rem; color: var(--px-text); }
+.tl-link { font-size: 0.78rem; }
+
+/* The two rows that carry the argument are marked; the entries stay quiet so the seal and the
+   draw are findable in a list that may run to hundreds of rows. */
+.tl.sealed .tl-what, .tl.drawn .tl-what { font-weight: 600; }
+.tl.sealed .tl-what { color: var(--px-cyan); }
+.tl.drawn .tl-what { color: var(--px-prize); }
+.tl.entry .tl-what { color: var(--px-muted); }
+
+/* The route into the verification page, on any finished competition.
+ *
+ * Selector carries `.ccard > a` deliberately. `.cverify` alone loses to the card's own anchor rule,
+ * which sets display:grid and height:100% — so this link inherited the full height of the card and
+ * rendered as a tall empty panel with one line of text stranded at the top. Matching the same
+ * structure the card rule matches is what lets it win, and every property that rule sets has to be
+ * undone explicitly rather than hoped away.
+ *
+ * Small on purpose. It is a footnote offering proof, not a second call to action competing with
+ * the card it sits under. */
+.ccard > a.cverify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: auto;
+  width: auto;
+  justify-self: start;
+  margin: 0 1.4rem 1.15rem;
+  padding: 0.34rem 0.7rem;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(61, 220, 151, 0.3);
+  background: rgba(61, 220, 151, 0.07);
+  box-shadow: none;
+  color: var(--px-prize);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.ccard > a.cverify:hover {
+  transform: none;
+  border-color: var(--px-prize);
+  background: rgba(61, 220, 151, 0.13);
+  box-shadow: none;
+}
+
+/* === Hero backdrop ======================================================== */
+
+/* Three equal orbs on a diagonal, drifting on offset cycles.
+ *
+ * The arrangement is taken from the Figma reference (file JG13D24…, node 20:2): three ellipses of
+ * identical size — 419px inside a 1920px frame, so 21.8% of the width — stepped diagonally with
+ * the middle one pushed right. Positions below are that geometry as percentages, so the figure
+ * holds its proportions at any viewport instead of only at the width it was drawn for.
+ *
+ * Only the geometry came from the file; a rate limit stopped any further reads. Colour is this
+ * site's own token set rather than the reference's, because the two sites share a palette
+ * deliberately and matching a community file's hues would break that. Blur, opacity and timing
+ * are chosen, not measured — they are the values that keep the orbs behind the text rather than
+ * competing with it.
+ */
+
+.homehero { position: relative; isolation: isolate; }
+
+/* `main` is capped at 60rem. A backdrop clipped to that stops at the text column and reads as a
+   panel behind the headline, which is the opposite of a ground — so it breaks out to the viewport
+   from the centre line. `overflow: hidden` then keeps the orbs from widening the page. */
+.herobackdrop {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.herobackdrop > span {
+  position: absolute;
+  display: block;
+  /* The reference's 21.8% is measured against a frame roughly as tall as it is wide. This band is
+     twice as wide as it is tall, so the same percentage leaves the orbs too small for their own
+     blur to reach across — they read as three faint dots rather than as overlapping colour. Scaled
+     to the band's height instead, which is what the figure is actually filling. */
+  width: 38vw;
+  height: 38vw;
+  /* The reference's orbs are wide relative to their frame. Floors and ceilings keep them from
+     collapsing to specks on a phone or swelling past the section on an ultrawide. */
+  min-width: 15rem; min-height: 15rem;
+  max-width: 46rem; max-height: 46rem;
+  border-radius: var(--r-pill);
+  will-change: transform;
+}
+
+/* Diagonal, per the reference: 53.5% / 73% / 53.5% across, stepping down 10% → 31% → 64%.
+   Pulled left of the source figure so the cluster sits behind the whole section rather than only
+   its right edge — the reference is a square-ish cover, this is a wide band. */
+/* Alpha is nominal, not what lands. A 90px blur spreads a 480px disc across roughly 660px, so
+   peak opacity on screen is a fraction of the value written here — the earlier 0.22 read as
+   almost nothing. These are tuned by what the composite looks like, not by what the number says. */
+.herobackdrop-a { left: -4%; top: -34%; background: rgba(77, 162, 255, 0.50);  filter: blur(90px); }
+.herobackdrop-b { left: 56%; top: -12%; background: rgba(139, 107, 255, 0.45); filter: blur(95px); }
+.herobackdrop-c { left: 22%; top: 38%;  background: rgba(61, 220, 151, 0.30);  filter: blur(100px); }
+
+/* The top glow stays: it is what lifts the headline off the page ground, and it is the one part
+   of this layer shared with projectxprotocol.dev by exact value. */
+.herobackdrop-glow {
+  left: 50%; top: -30%;
+  width: min(70rem, 100vw); height: 38rem;
+  max-width: none; max-height: none;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(77, 162, 255, 0.18), transparent 72%);
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Three offset cycles rather than one. Coprime-ish durations (26 / 34 / 41s) stop the orbs
+     returning to the same relative position on a short loop, which is what makes a drift read as
+     alive instead of as a repeating slideshow. */
+  .herobackdrop-a { animation: px-aurora 26s ease-in-out infinite; }
+  .herobackdrop-b { animation: px-aurora-slow 34s ease-in-out infinite; }
+  .herobackdrop-c { animation: px-aurora-drift 41s ease-in-out infinite; }
+}
+
+@keyframes px-aurora {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) scale(1); }
+  33%      { transform: translate3d(6%, 3%, 0) scale(1.12); }
+  66%      { transform: translate3d(-3%, 6%, 0) scale(0.94); }
+}
+@keyframes px-aurora-slow {
+  0%, 100% { transform: translate3d(4%, 5%, 0) scale(1.06); }
+  50%      { transform: translate3d(-5%, -6%, 0) scale(0.92); }
+}
+@keyframes px-aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.98); }
+  40%      { transform: translate3d(-7%, -5%, 0) scale(1.1); }
+  75%      { transform: translate3d(5%, 4%, 0) scale(1.02); }
+}
+
+/* === Home hero layout ===================================================== */
+
+/* `.hero` centres its children for the interior pages, where a single column is right. The home
+   hero carries two things at once — the claim, and the way in — so it opts out of that and runs
+   as a grid. Everything below overrides the shared rule rather than editing it, because the other
+   pages still want the centred version. */
+
+.homehero { text-align: left; justify-items: stretch; padding-block: 2.5rem 1rem; }
+
+.homehero-grid {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+  width: 100%;
+}
+
+.homehero-copy { display: grid; gap: 1rem; justify-items: start; }
+.homehero-copy .lede { max-width: 38ch; margin: 0; }
+
+/* The claim carries the page, so it is set larger and tighter here than the shared hero rule
+   allows, and clamped so it never outgrows its column on the way down to a phone. */
+.homehero-copy h1 {
+  font-size: clamp(2.5rem, 5.2vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+/* === The hero panel ======================================================= */
+
+/* Same construction as the panels on projectxprotocol.dev: a translucent gradient body, and a
+   1px lit edge drawn as a masked pseudo-element rather than a flat border — a plain border cannot
+   carry a gradient, and the edge is most of what makes the surface read as glass. */
+.homehero-panel {
+  /* Material — border, gradient, lit edge, blur — comes from `.panel`, which this now carries in
+     the markup. It previously restated all of it, so the hero was a bespoke surface that had to
+     be kept in step with every other panel by hand. Only layout is specific to it. */
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.6rem 1.5rem 1.5rem;
+  /* The aurora drifts behind this. Without the blur its orbs show through at full strength and
+     the caption loses contrast as they pass. */
+  backdrop-filter: blur(12px);
+}
+
+
+
+/* A well for the figure, so the illustration sits *in* the panel rather than floating on it.
+   The inset shadow is what separates the two planes; without it the art and the buttons read as
+   the same layer and the card looks like a list. */
+.homeart-figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.1rem 1.1rem;
+  border-radius: var(--r-md);
+  background: radial-gradient(60% 60% at 50% 42%, rgba(61, 220, 151, 0.07), transparent 70%),
+    var(--px-art-well);
+  box-shadow: inset 0 1px 0 0 rgb(var(--px-on) / 0.04);
+}
+
+.homehero-panel .homeart { width: 100%; max-width: 17rem; margin: 0; }
+
+/* The three beats, in the order the contract runs them. Numbered because they are a sequence and
+   the order is the whole point — not because numbering looks tidy. */
+.homeart-steps {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  font-size: 0.8125rem;
+  color: var(--px-muted);
+}
+.homeart-steps span { display: flex; align-items: baseline; gap: 0.55rem; }
+.homeart-steps b {
+  flex: none;
+  width: 1.15rem; height: 1.15rem;
+  display: inline-grid; place-items: center;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.625rem; font-weight: 700;
+  color: var(--px-cyan);
+  background: rgba(63, 216, 245, 0.1);
+  border: 1px solid rgba(63, 216, 245, 0.22);
+  transform: translateY(0.1rem);
+}
+
+/* Ruled off from the figure: what is above explains, what is below acts. */
+.homehero-panel .herocta {
+  width: 100%;
+  justify-content: stretch;
+  gap: 0.6rem;
+  padding-top: 0.15rem;
+}
+.homehero-panel .herocta .go { flex: 1 1 0; justify-content: center; }
+
+@media (min-width: 62rem) {
+  .homehero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 3rem; }
+  /* min-width: 0 is load-bearing. A grid item defaults to min-width:auto and refuses to shrink
+     below its own content, so the headline would hold this column wider than its track and push
+     the panel off the grid instead of wrapping. */
+  .homehero-copy, .homehero-panel { min-width: 0; }
+}
+
+@media (max-width: 32rem) {
+  .homehero-panel .herocta { flex-wrap: wrap; }
+  .homehero-panel .herocta .go { flex: 1 1 100%; }
+}
+
+/* === Motion =============================================================== */
+
+/* One entrance gesture, reused. Rising 10px while fading in reads as arriving rather than
+   appearing; the shared `--ease` is a strong expo-out, so the movement decelerates hard and the
+   element feels placed instead of slid. Everything here is additive — the global
+   `prefers-reduced-motion` rule near the top of this file already switches all of it off, and
+   `both` fill mode means a reduced-motion reader sees the final frame, never the from-state. */
+
+@keyframes px-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The hero opens in two beats. The panel follows the claim because the claim is what the page
+     is for, and 0.12s is far enough apart to read as sequence without feeling staged. Both finish
+     well before the illustration's own sequence reaches its draw at ~2s, so they do not compete. */
+  .homehero-copy  { animation: px-rise 0.55s var(--ease) 0.04s both; }
+  .homehero-panel { animation: px-rise 0.55s var(--ease) 0.16s both; }
+
+  /* Competitions arrive staggered, which is the one piece of motion here carrying information:
+     these were read from chain a moment ago, and there are N of them rather than a block. Capped
+     at six steps in the component so a long list never makes the last card wait. */
+  .ccard { animation: px-rise 0.45s var(--ease) both; animation-delay: calc(var(--i, 0) * 0.06s); }
+
+  /* The chain read resolving was the hardest cut on the page — a line of text replaced by content
+     with nothing in between. */
+  .panel.reading { animation: px-rise 0.4s var(--ease) both; }
+
+  /* Urgency, and only where it is true: the dot pulses on a competition inside its last 24 hours.
+     Reusing the mainnet pill's heartbeat rather than inventing a second rhythm. */
+  .cbadge.soon i { animation: px-pulse 2.2s ease-in-out infinite; }
+}
+
+/* === Seven-segment readout ================================================ */
+
+/* Used only for live measured values — currently the countdown. The idiom came from an instrument
+   reference; the palette did not. The reference's phosphor green is replaced with this site's own
+   accent, because a second unrelated green next to `--px-prize` would read as a status colour
+   meaning something, and it would mean nothing. */
+
+.segset { display: inline-flex; align-items: flex-end; gap: 0.11em; }
+
+.seg {
+  /* Height drives size, width follows the 24:46 viewBox, so the readout scales with the type
+     around it instead of needing its own breakpoints. */
+  height: 1.45rem;
+  width: calc(1.45rem * 24 / 46);
+  display: block;
+  overflow: visible;
+}
+
+/* Lit segments carry a faint bloom. Real displays are emissive and a flat fill looks printed. */
+.seg-on {
+  fill: var(--px-accent-200);
+  filter: drop-shadow(0 0 3px rgba(77, 162, 255, 0.55));
+}
+
+/* The dark segments of a real display are still physically present. Drawing them is what makes a
+   digit change by segments dimming in place rather than by a glyph being swapped — and it fixes
+   every digit's width, so the clock never reflows as it ticks. */
+.seg-off { fill: rgba(150, 180, 230, 0.10); }
+
+/* Inside its last 24 hours the readout moves to the warning colour. This is the same threshold
+   that sets the "Closing soon" badge, so the two cannot disagree. */
+.segset-urgent .seg-on {
+  fill: var(--px-gold);
+  filter: drop-shadow(0 0 3px rgba(255, 176, 32, 0.5));
+}
+.segset-urgent .seg-off { fill: rgba(255, 176, 32, 0.12); }
+
+/* The unit letter sits on the baseline of the digits rather than beside their box. */
+.cclock .unit { align-items: flex-end; gap: 0.22rem; }
+.cclock .unit em { transform: translateY(-0.15rem); }
+
+@media (max-width: 26rem) {
+  .seg { height: 1.2rem; width: calc(1.2rem * 24 / 46); }
+}
+
+/* Admission notice on the organiser console. Deliberately not styled as an error: the reader has
+   done nothing wrong, and a red panel would read as a fault they need to fix rather than a step
+   that is pending. */
+.panel.notice { border-color: rgba(255,176,32,0.28); display: grid; gap: 0.7rem; }
+.panel.notice h2 { font-size: 1.05rem; letter-spacing: -0.015em; color: var(--px-gold); }
+.panel.notice .addr { margin: 0; }
+.panel.notice code {
+  display: inline-block; word-break: break-all; font-size: 0.82rem;
+  padding: 0.5rem 0.7rem; border-radius: var(--r-sm);
+  background: rgba(0,0,0,0.35); border: 1px solid var(--edge); color: var(--px-cyan-light);
+}
+
+/* === Results rail ========================================================= */
+
+/* Results accumulate for the life of the protocol. A grid would push everything below it further
+   down the page every month; a rail stays one card tall no matter how many draws it holds.
+   `tabIndex` is set on the container in the markup so the rail is reachable and scrollable by
+   keyboard — a scroll region that only a trackpad can move is invisible to half its readers. */
+.crail {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  /* The negative margin lets cards run to the viewport edge while the padding keeps the first and
+     last from touching it — so the rail reads as continuing past the fold rather than as a box. */
+  margin-inline: -1rem;
+  padding: 0.25rem 1rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--px-border) transparent;
+}
+.crail:focus-visible { outline: 2px solid var(--px-accent); outline-offset: 4px; border-radius: var(--r-md); }
+
+.crail-track {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(21rem, 82vw);
+  gap: 1.1rem; align-items: stretch;
+}
+/* The rail's own cards opt out of the grid's centring cap, which would otherwise fight the track. */
+.crail-track .ccard { max-width: none; margin-inline: 0; }
+.crail-track .ccard { scroll-snap-align: start; }
+
+.crail::-webkit-scrollbar { height: 8px; }
+.crail::-webkit-scrollbar-thumb { background: var(--px-border); border-radius: var(--r-pill); }
+.crail::-webkit-scrollbar-thumb:hover { background: var(--px-rule-2, #39414f); }
+.crail::-webkit-scrollbar-track { background: transparent; }
+
+/* A withdrawn listing is a statement of fact, not an alarm. Gold rather than red: the reader has
+   done nothing wrong, the page still works, and their money is unaffected. */
+.panel.delisted { border-color: rgba(255,176,32,0.32); display: grid; gap: 0.7rem; }
+.panel.delisted h2 { font-size: 1.05rem; letter-spacing: -0.015em; color: var(--px-gold); }
+.panel.delisted p { margin: 0; color: var(--px-muted); font-size: 0.9375rem; }
+
+/* === Organiser pitch ====================================================== */
+
+/* Full width, above the results. The copy and the two actions sit on one row once there is room,
+   so the card reads as a single statement with its call to action rather than as a paragraph with
+   buttons stranded underneath it. Below that width they stack, which is the same order read
+   downwards. */
+.orgpitch {
+  display: grid;
+  gap: 1.4rem;
+  align-items: center;
+  padding: 1.6rem 1.5rem;
+}
+.orgpitch-copy { display: grid; gap: 0.45rem; min-width: 0; }
+.orgpitch-copy h2 { font-size: 1.35rem; letter-spacing: -0.022em; }
+.orgpitch-copy p { margin: 0; color: var(--px-muted); font-size: 0.9375rem; max-width: 62ch; }
+.orgpitch .orgcta { flex-wrap: wrap; }
+
+@media (min-width: 58rem) {
+  /* The actions take only the width they need; the argument gets the rest. */
+  .orgpitch { grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; }
+  .orgpitch .orgcta { justify-content: flex-end; }
+}
+
+/* Legal link row in the footer imprint. Wraps on narrow screens rather than overflowing —
+   these five links are longer than the nav above them and must stay tappable at 375px. */
+.footlegal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.75rem;
+}
+.footlegal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.75;
+}
+.footlegal a:hover {
+  opacity: 1;
+}
+
+/* Interim notice on the organiser console while onboarding (R3) is unbuilt. Amber rather than
+   red: nothing is broken, a step is simply not open yet. */
+.interim-note {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid rgb(245 158 11 / 0.28);
+  background: rgb(245 158 11 / 0.06);
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.interim-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* R4 promoter disclosure. Plain and legible rather than styled to blend in — a reader scanning
+   for "who is running this" must be able to find it without hunting. */
+.disclosure dl {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+}
+.disclosure dl > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 12rem) 1fr;
+  gap: 0.35rem 1rem;
+}
+@media (max-width: 34rem) {
+  .disclosure dl > div { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+.disclosure dt { font-size: 0.8125rem; letter-spacing: 0.02em; text-transform: uppercase; opacity: 0.6; }
+.disclosure dd { margin: 0; }
+.disclosure dd em { opacity: 0.6; font-style: italic; }
+.disclosure .fine { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 0.875rem; line-height: 1.6; opacity: 0.8; }
+.disclosure a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Onboarding gate (R3). Field-level errors sit under the control they belong to, in the
+   accent-danger colour, so a long form does not send the organiser hunting for what failed. */
+.err { display: block; margin-top: 0.3rem; font-style: normal; font-size: 0.8125rem; color: #f4a3a3; }
+label[aria-invalid] input, input[aria-invalid='true'], select[aria-invalid='true'] { border-color: rgb(244 163 163 / 0.5); }
+.accept .acceptrow { display: flex; gap: 0.65rem; align-items: flex-start; font-weight: 400; }
+.accept .acceptrow input { margin-top: 0.25rem; flex: none; width: 1rem; height: 1rem; }
+.accept .acceptrow span { font-size: 0.9375rem; line-height: 1.55; }
+.accept a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ============================================================================================
+   Day / night switch, and the organiser admission surfaces added 24 August 2026.
+   Every colour below is a token, so both themes are covered by the definitions above.
+   ============================================================================================ */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-pill);
+  background: rgb(var(--px-on) / 0.03);
+  color: var(--px-muted);
+  cursor: pointer;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.theme-toggle:hover { color: var(--px-text); border-color: rgb(var(--px-on) / 0.22); }
+.theme-toggle:focus-visible { outline: 2px solid var(--px-accent); outline-offset: 2px; }
+.theme-toggle .glyph { display: none; line-height: 0; }
+/* Dark showing → offer the sun. Light showing → offer the moon. The icon is the destination,
+   not the current state: a control that pictures where you already are tells you nothing. */
+.theme-toggle .sun { display: inline-flex; }   /* default: assume dark, offer the sun */
+.theme-toggle .moon { display: none; }
+:root[data-theme='light'] .theme-toggle .sun { display: none; }
+:root[data-theme='light'] .theme-toggle .moon { display: inline-flex; }
+/* The first version keyed BOTH glyphs off a `data-theme` value, so if the pre-paint script was
+   blocked — CSP, storage denied, JS off — the attribute was absent and the button rendered an
+   empty box. The dark case is now the unqualified default, which is also the theme the page
+   falls back to. */
+
+/* --- Admission: the applicant's side ------------------------------------------------------ */
+
+.panel.steps ol { margin: 0.75rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.6rem; }
+.panel.steps li { color: var(--px-muted); line-height: 1.55; }
+.panel.steps li strong { color: var(--px-text); }
+
+.panel.notice.admitted { border-left: 3px solid var(--px-prize); }
+
+label.check {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin-top: 0.9rem;
+  color: var(--px-muted);
+  line-height: 1.5;
+}
+label.check input { margin-top: 0.25rem; flex: 0 0 auto; }
+
+em.err {
+  display: block;
+  margin-top: 0.35rem;
+  font-style: normal;
+  font-size: 0.8125rem;
+  color: var(--px-danger);
+}
+p.err { color: var(--px-danger); font-size: 0.875rem; }
+
+p.addr code { word-break: break-all; }
+
+.panel.actions { display: grid; gap: 0.6rem; }
+a.primary, button.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(77, 162, 255, 0.55);
+  background: rgba(77, 162, 255, 0.14);
+  color: var(--px-text);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+a.primary:hover, button.primary:hover:not(:disabled) { border-color: var(--px-accent); }
+button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* --- Admission: the reviewer's side ------------------------------------------------------- */
+
+.queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.application {
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+  background: rgb(var(--px-on) / 0.025);
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.9rem;
+}
+.application header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.application h3 { font-size: 1.05rem; margin: 0; }
+.application dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 0.9rem;
+}
+.application dl > div { display: flex; gap: 0.5rem; align-items: baseline; }
+.application dt {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--px-faint);
+}
+.application dd { margin: 0; font-size: 0.875rem; color: var(--px-text); min-width: 0; }
+.application dd code.addr { word-break: break-all; font-size: 0.75rem; }
+
+/* The read-back is the only point at which a claimed identity is ever actually checked, so it is
+   given its own field and its own rule rather than being another input in a row. */
+.readback {
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+  padding: 0.85rem 0;
+  margin-bottom: 0.9rem;
+}
+
+.row-actions { display: grid; gap: 0.7rem; }
+.row-actions label.reject { display: flex; gap: 0.5rem; align-items: stretch; }
+.row-actions label.reject input { flex: 1 1 auto; min-width: 0; }
+
+.decided { margin-top: 1.25rem; }
+.decided summary { cursor: pointer; color: var(--px-muted); font-size: 0.875rem; }
+.decided-row { opacity: 0.85; margin-top: 0.75rem; }

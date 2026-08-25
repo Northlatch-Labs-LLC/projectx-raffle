@@ -1,0 +1,55 @@
+{
+  "network": "testnet",
+  "packageId": "0xda74e975726b6d4262a023fc5f06897845d1f9e899ac4f37e3739f9ef715d9bc",
+  "platformId": "0x77faa83910ef00fa298d5e17c3517a326a3d6a55f54a58d353d319c6ae5aaaeb",
+  "platformCapId": "0xe32a08ea5d6e64f596d46ab430f12bdcb9fbbc948fe931f28e9ddd69b796f420",
+  "publishDigest": "Fc86mUd65cMcw786hUkdPKNN9zUDUwKwtTWFvh8ZcUv1",
+  "deployedBy": "0x1965c86e56bdf2838e6fbe23cab5f23efb9eab5897ae3f832df83d5585f542ae",
+  "feeBps": 250,
+  "fullCycle": {
+    "raffleId": "0x4c9b0421e900828d6395677e11efae6b16f9030ae7cec4d3e8721926cf86a49e",
+    "operatorCapId": "0xebe17674406d058abf2fc4d48f67a0aac30f08a75c4c5235d8f7c59b5cb9d671",
+    "drawDigest": "GTJdz6zHoLMXQipEX3TLsuwMYowoeLkjG4ZXLp3jwWx1",
+    "ticketPriceMist": 1000000,
+    "observed": {
+      "initFailsClosed": "Platform came up fee_bps=0, paused=true straight from init \u2014 no raffle could have been created until both were deliberately set",
+      "paidTickets": 20,
+      "freeEntries": 5,
+      "soldTotal": 25,
+      "escrowAfterSales": 20000000,
+      "escrowNote": "Only the 20 paid tickets. The 5 free entries added draw weight and no money.",
+      "totalTicketsInDraw": 25,
+      "escrowAfterDraw": 20000000,
+      "drawNote": "Unchanged by the draw. The draw records a winner and moves nothing \u2014 the property that closes the abort-and-retry attack.",
+      "winner": "0x1965c86e56bdf2838e6fbe23cab5f23efb9eab5897ae3f832df83d5585f542ae",
+      "winningTicket": 0,
+      "operatorProceeds": 19500000,
+      "platformFee": 500000,
+      "escrowFinal": 0
+    }
+  },
+  "notVerified": [
+    "The refund path. No undersold raffle was closed into REFUNDING and no entrant claimed a refund on chain. Covered by unit tests only.",
+    "The permissionless draw. draw_permissionless was not called after the operator window; only the operator's draw ran.",
+    "Scale. 25 tickets across 2 entrants. The Fenwick tree's dynamic-field cost at thousands of entrants is untested on a real network.",
+    "Mainnet. Nothing is deployed there."
+  ],
+  "compositionDefence": {
+    "status": "VERIFIED on testnet, 8 Aug 2026",
+    "rule": "Commands following a command with Random can only be TransferObjects or MergeCoins",
+    "how": "A probe module with an entry fn consuming &Random and a public fn that always aborts. A PTB calling only the Random fn succeeded; the same PTB with the aborting call appended was refused at input validation, before execution.",
+    "probePackageTestnet": "0x1b89b30c42c1d71d3ac593d2e50e646fa8037428688ee03e56cc975535909d79",
+    "consequence": "The composed 'draw; abort if I lost' transaction cannot be submitted. The attacker gets a rejected transaction, not a reverted one to retry."
+  },
+  "openRaffle": {
+    "raffleId": "0x14ae2d26427817d05c6c55621a7bdf2102b204077be90b0d8eca5ef5f884f0a4",
+    "state": "OPEN",
+    "ticketPriceMist": 1000000,
+    "totalTickets": 1000,
+    "minTickets": 10,
+    "maxPerEntrant": 500,
+    "closesAt": "2026-08-14T22:24:28Z",
+    "purpose": "Created so a purchase can be signed through the browser UI. Left at 0 sold on purpose \u2014 the first entry is meant to come from a wallet through the interface, which is the one path that has never executed on any network.",
+    "buyTransactionDryRun": "success \u2014 splitCoins -> buy_tickets(25) -> mergeCoins, the exact shape buildBuyTransaction emits, dry-run from the CLI against this raffle"
+  }
+}
