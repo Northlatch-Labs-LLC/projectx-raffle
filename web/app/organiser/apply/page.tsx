@@ -182,6 +182,10 @@ export default function ApplyPage() {
               hear from us at <strong>{organiserEmail}</strong>.
             </p>
             <p className="muted">
+              Applications are reviewed by hand, not automatically, so a decision is not immediate;
+              we would rather not quote a turnaround we have not committed to keeping.
+            </p>
+            <p className="muted">
               Approval binds to this wallet: <code>{account?.address}</code>. When it is granted,
               the organiser console opens for this address with nothing further to do — you will
               not need to reconnect or re-enter anything.

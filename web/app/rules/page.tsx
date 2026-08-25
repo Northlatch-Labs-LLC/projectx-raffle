@@ -191,9 +191,16 @@ export default function RulesPage() {
         </section>
 
         <section className="panel disclaimer">
-          <p className="label">Not yet true of this page</p>
+          <p className="label">What these rules rest on</p>
           <ul>
-            <li><strong>Nothing here is connected to a blockchain yet.</strong> These rules describe the behaviour of <code>raffle_v1</code>, which has been specified and not yet written.</li>
+            <li>
+              <strong>These rules describe <code>raffle_v1</code> as deployed on Sui mainnet.</strong>{' '}
+              This competition is a public object on that chain, and the contract that runs the
+              draw is published there. Both can be read without this website:{' '}
+              <a className="digest" href={`https://suiscan.xyz/mainnet/object/${raffle.id}`} target="_blank" rel="noreferrer"><code>this competition</code></a>
+              {' · '}
+              <a className="digest" href={`https://suiscan.xyz/mainnet/object/${deployment.packageId}`} target="_blank" rel="noreferrer"><code>the contract</code></a>.
+            </li>
             <li><strong>These rules are not legal advice</strong> and have not been reviewed by a lawyer. A promoter must have their own counsel review them before running a real competition.</li>
           </ul>
         </section>

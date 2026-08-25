@@ -17,6 +17,7 @@ import {
   validateQuestion,
   validateSpec,
   TICKETS_PER_FREE_ENTRY,
+  MAX_DRAW_HORIZON_MS,
   type FreeEntryRoute,
   type RaffleSpec,
   type SkillQuestion,
@@ -73,6 +74,21 @@ test('the draw cannot precede the close', () => {
   // Otherwise entries are still arriving while the winner is being picked.
   assert.throws(() => validateSpec({ ...SPEC, drawAtMs: SPEC.closesAtMs - 1 }), RaffleError);
   assert.doesNotThrow(() => validateSpec({ ...SPEC, drawAtMs: SPEC.closesAtMs }));
+});
+
+test('the draw cannot be scheduled beyond a year after the close', () => {
+  // A draw far enough out is not a late draw, it is a locked escrow: close() is permissionless,
+  // and CLOSED has no exit that does not wait on the draw clock.
+  const edge = SPEC.closesAtMs + MAX_DRAW_HORIZON_MS;
+  assert.doesNotThrow(() => validateSpec({ ...SPEC, drawAtMs: edge }));
+  assert.throws(() => validateSpec({ ...SPEC, drawAtMs: edge + 1 }), RaffleError);
+});
+
+test('the year 20260 typo is refused', () => {
+  // The scenario this bound exists for: 20260 typed for 2026 in the draw field. It clears the
+  // close check, both contract assertions, and would sell tickets against an escrow nobody could
+  // ever reach.
+  assert.throws(() => validateSpec({ ...SPEC, drawAtMs: Date.UTC(20260, 0, 15) }), RaffleError);
 });
 
 test('sales must close after they open', () => {

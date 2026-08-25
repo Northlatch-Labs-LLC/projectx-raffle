@@ -78,6 +78,27 @@ export class RaffleError extends Error {}
 
 const MAX_TICKETS_CEILING = 1_000_000;
 
+/**
+ * How long after the close a draw may be scheduled.
+ *
+ * The mistake this refuses is a typo, not an attack: a year typed as 20260 rather than 2026 is
+ * eighteen thousand years out, and it satisfies every other rule here. The raffle then sells
+ * tickets normally, anyone may call the permissionless `close()`, and CLOSED is where the exits
+ * run out — `cancel()` needs OPEN, `claim_refund()` needs REFUNDING, and both draw paths wait on
+ * a clock nobody alive will see come round. The escrow is not slow to return; it is unreachable,
+ * by the entrants, the organiser and the platform alike.
+ *
+ * Measured from `closesAtMs`, like every other date rule in this function, and deliberately not
+ * from now: `now` here is the organiser's own machine, and anchoring to it would let a wrong
+ * system clock move the bound underneath a spec that was already valid.
+ *
+ * This is the client half and only the client half. `raffle_v1.move` still accepts any
+ * `draw_at_ms` at or after the close, so anyone calling the contract directly is refused nothing
+ * — this closes the path organisers actually use, at the surface they use it from. The contract's
+ * matching bound is queued under this same name; until it ships, do not read this as protection.
+ */
+export const MAX_DRAW_HORIZON_MS = 365 * 24 * 60 * 60 * 1000;
+
 // === Validation ==========================================================================
 
 /**
@@ -120,6 +141,9 @@ export function validateSpec(spec: RaffleSpec): void {
   }
   if (!(spec.drawAtMs >= spec.closesAtMs)) {
     throw new RaffleError('The draw cannot happen before sales close — entries would still be arriving.');
+  }
+  if (spec.drawAtMs > spec.closesAtMs + MAX_DRAW_HORIZON_MS) {
+    throw new RaffleError('The draw must be within a year of the close — check the year on the draw date.');
   }
 
   validateQuestion(spec.question);

@@ -27,7 +27,7 @@ export default function NotFound() {
             <Link className="go" href="/">
               See competitions
             </Link>
-            <Link className="go ghost" href="/organiser">
+            <Link className="go ghost" href="/organiser/apply">
               Run a competition
             </Link>
           </div>

@@ -1,214 +1,79 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
-'use client';
-
-import { useCallback, useEffect, useState } from 'react';
-import { ConnectButton, useSuiClient } from '@mysten/dapp-kit';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { StackStrip } from './components/StackStrip';
 import { DrawArt } from './components/DrawArt';
 import { HeroBackdrop } from './components/HeroBackdrop';
-import { SegmentReadout } from './components/SegmentDigits';
+import { LiveGrid, ResultRail } from './components/CompetitionGrid';
+import { WalletButton } from './components/WalletButton';
 import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from './chain/client';
+import { serverSuiClient } from './chain/server';
 import { DEPLOYMENT, STATE } from './chain/deployments';
-import { formatMinor, soldPercent } from './domain/raffle';
-
-const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
 /**
- * The entrance stagger, as an inline custom property the stylesheet multiplies by 60ms.
+ * The competition list, rendered on the server.
  *
- * Capped, because an uncapped stagger is a bug waiting for inventory: the fortieth competition
- * would sit invisible for two and a half seconds while the page looked finished, and a reader
- * scrolling straight down would meet blank space. Six steps is enough to read as a sequence and
- * short enough that the last card is never the reason the page feels slow.
- */
-/** Spoken forms for the countdown units, so the readout is legible to a screen reader. */
-const UNIT_WORD: Record<string, string> = { d: 'days', h: 'hours', m: 'minutes', s: 'seconds' };
-
-const STAGGER_CAP = 6;
-const step = (i: number) => ({ '--i': Math.min(i, STAGGER_CAP) }) as React.CSSProperties;
-
-/**
- * Time left, down to the second.
+ * It was rendered in the browser until 25 August 2026, from the same three reads below. Everything
+ * that arrived before JavaScript ran was a hero, the sentence "Reading competitions from chain…"
+ * and a footer — which is what a crawler, a link unfurler, an answer engine and a reader with
+ * JavaScript off saw, and all any of them ever saw. The reads have not changed and neither has a
+ * single figure on the page; only the side that makes them has.
  *
- * All four units, always. Showing only days and hours made a card that re-renders every second
- * change once an hour, so a live competition read as a static sticker beside a competition page
- * whose clock visibly ticks. The two now agree.
- */
-function timeLeft(toMs: number, now: number) {
-  const ms = toMs - now;
-  if (ms <= 0) return null;
-  const s = Math.floor(ms / 1000);
-  return [
-    [Math.floor(s / 86_400), 'd'],
-    [Math.floor((s % 86_400) / 3_600), 'h'],
-    [Math.floor((s % 3_600) / 60), 'm'],
-    [s % 60, 's'],
-  ] as const;
-}
-
-/**
- * A competition that has not finished, in any of the three phases before a result.
+ * # Caching
  *
- * The phase is passed in rather than re-derived here: the caller has already partitioned by it,
- * and deriving it twice is how the two halves come to disagree. It decides the badge, which clock
- * is counted down, and what the card invites you to do — a sealed competition that still says
- * "Open" above a countdown to a time that has passed is worse than not showing the card at all.
+ * Thirty seconds, and the number is the whole decision, so it is written here as a literal and the
+ * chain reads below are given the same window from the same constant.
+ *
+ * Longer is the obvious trap: a competition list is inventory. Cache it for an hour and the page
+ * offers entry to a competition that closed fifty minutes ago, shows a sold count that has moved,
+ * and — the one that costs money — omits a competition an organiser created and is already
+ * advertising. Not caching at all is the other trap: every crawler hit becomes four JSON-RPC calls
+ * against a public mirror the site does not own, and the first byte waits for all of them.
+ *
+ * Thirty seconds bounds the lie to less than a minute while capping the read rate at roughly two
+ * bursts a minute however much traffic arrives. It is also, for what it is worth, fresher than what
+ * this page used to show: the browser read once on load and never again, so a tab left open for an
+ * hour showed hour-old figures with no way to tell.
+ *
+ * Two consequences, stated rather than hidden. A card's countdown in the served HTML is as old as
+ * the cached page until hydration corrects it, and the band a competition sits in is decided by the
+ * clock at render time, so one whose sales closed during the window keeps its heading for the rest
+ * of it. Both self-correct within the window; neither invents a figure.
  */
-function LiveCard({
-  r, now, D, S, phase = 'open', i = 0,
-}: {
-  r: RaffleSummary; now: number; D: number; S: string;
-  phase?: 'open' | 'awaiting-seal' | 'sealed';
-  /** Stagger step for the entrance. Capped by `step()` so a long list does not crawl. */
-  i?: number;
-}) {
-  const pct = soldPercent(r.sold, r.totalTickets);
-  const countingTo = phase === 'sealed' ? r.drawAtMs : r.closesAtMs;
-  const left = timeLeft(countingTo, now);
-  const closingSoon = phase === 'open' && r.closesAtMs - now < 24 * 3_600_000;
-  const badge =
-    phase === 'sealed' ? 'Sealed' : phase === 'awaiting-seal' ? 'Sales closed' : closingSoon ? 'Closing soon' : 'Open';
-  const clockLabel =
-    phase === 'sealed' ? 'until the draw' : phase === 'awaiting-seal' ? 'sales have ended' : 'until sales close';
-  const spentLabel = phase === 'sealed' ? 'drawing now' : 'closed';
-  const cta =
-    phase === 'open' ? 'Enter this competition' : 'See where this stands';
+export const revalidate = 30;
 
-  return (
-    <li className="ccard live" style={step(i)}>
-      <a href={`/raffle/${r.id}`}>
-        <header>
-          <span className="cpromoter">{r.organiserLegalName}</span>
-          <span className={`cbadge ${closingSoon ? 'soon' : ''}`}>
-            <i aria-hidden="true" />
-            {badge}
-          </span>
-        </header>
-
-        <h3 className="ctitle">{r.title}</h3>
-        <p className="cprize">{r.prize}</p>
-
-        <div className="cclock">
-          {left ? (
-            // The readout is decorative markup around a real figure, so the accessible name lives
-            // on the wrapper and the segments are hidden. Otherwise a screen reader reads dozens
-            // of polygons instead of "04 hours".
-            left.map(([v, u]) => (
-              <span key={u} className="unit" aria-label={`${v} ${UNIT_WORD[u]}`}>
-                <SegmentReadout value={String(v).padStart(2, '0')} urgent={closingSoon} />
-                <em aria-hidden="true">{u}</em>
-              </span>
-            ))
-          ) : (
-            <span className="unit"><b>—</b><em>{spentLabel}</em></span>
-          )}
-          <span className="clabel">{clockLabel}</span>
-        </div>
-
-        <div className="cprogress" aria-hidden="true"><span style={{ width: `${pct}%` }} /></div>
-        <div className="cstats">
-          <span><b>{r.sold.toLocaleString()}</b> of {r.totalTickets.toLocaleString()} sold</span>
-          <span><b>{formatMinor(r.ticketPriceMinor, D, S)}</b> a ticket</span>
-        </div>
-
-        <span className="cgo">{cta}<i aria-hidden="true">→</i></span>
-      </a>
-    </li>
-  );
-}
-
-function ResultCard({ r, D, S, i = 0 }: { r: RaffleSummary; D: number; S: string; i?: number }) {
-  const refunded = r.state === STATE.REFUNDING;
-  return (
-    <li className={`ccard result ${refunded ? 'refunded' : ''}`} style={step(i)}>
-      <a href={`/raffle/${r.id}`}>
-        <header>
-          <span className="cpromoter">{r.organiserLegalName}</span>
-          <span className="cbadge done">{refunded ? 'Refunded' : 'Drawn'}</span>
-        </header>
-
-        {refunded ? (
-          <>
-            <h3 className="ctitle">{r.title}</h3>
-            <p className="cprize">
-              This competition did not reach its minimum of {r.minTickets.toLocaleString()}{' '}
-              tickets, so every entrant is refunded in full.
-            </p>
-          </>
-        ) : (
-          <>
-            <div className="cwin">
-              <span className="cwin-label">Winning ticket</span>
-              <span className="cwin-num">#{r.winningTicket ?? '—'}</span>
-              <span className="cwin-of">drawn from {r.sold.toLocaleString()}</span>
-            </div>
-            <h3 className="ctitle small">{r.title}</h3>
-            {r.winner && (
-              <p className="cwinner">Won by <code>{short(r.winner)}</code></p>
-            )}
-          </>
-        )}
-
-        <div className="cstats">
-          <span><b>{r.sold.toLocaleString()}</b> tickets</span>
-          <span><b>{formatMinor(r.ticketPriceMinor, D, S)}</b> each</span>
-        </div>
-        <span className="cgo">See the entrant list<i aria-hidden="true">→</i></span>
-      </a>
-      {/* Outside the card's own anchor, because a link inside a link is invalid markup and the
-          browser resolves it by discarding one of them.
-
-          This is the only route to the verification page. Without it that page could be reached
-          only by assembling its URL by hand from an address shown in shortened form — and a
-          shortened address is a label rather than an address, so the attempt fails and the page
-          looks broken when it is the link that was never built. */}
-      {!refunded && (
-        <a className="cverify" href={`/verify/${r.id}`}>
-          Verify this draw
-        </a>
-      )}
-    </li>
-  );
-}
-
-export default function HomePage() {
-  const client = useSuiClient();
+export default async function HomePage() {
+  const client = serverSuiClient(revalidate);
   const deployment = DEPLOYMENT;
+  /** The server's clock at render. Handed to the countdowns so hydration has nothing to disagree
+   *  with — see the note in `components/CompetitionGrid.tsx`. */
+  const renderedAtMs = Date.now();
 
-  const [list, setList] = useState<{ raffles: RaffleSummary[]; complete: boolean } | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  /** Raffles ProjectX no longer lists. Empty until read, so nothing is hidden while loading. */
-  const [delisted, setDelisted] = useState<ReadonlySet<string>>(() => new Set());
-  /** Competitions this platform has created. `null` until read — never shown as a placeholder. */
-  const [drawCount, setDrawCount] = useState<number | null>(null);
-  const [now, setNow] = useState(() => Date.now());
+  let list: { raffles: RaffleSummary[]; complete: boolean } | null = null;
+  let error: string | null = null;
+  /** Raffles ProjectX no longer lists. Empty unless read, so nothing is hidden by a failed read. */
+  let delisted: ReadonlySet<string> = new Set();
+  /** Competitions this platform has created. `null` unless read — never shown as a placeholder. */
+  let drawCount: number | null = null;
 
-  const load = useCallback(async () => {
-    try {
-      setError(null);
-      const [raffles, hidden, platform] = await Promise.all([
-        readAllRaffles(client, deployment),
-        delistedRaffleIds(client, deployment),
-        // A failed read leaves the illustration without a number rather than with a stale one.
-        readPlatform(client, deployment.platformId).catch(() => null),
-      ]);
-      setDelisted(hidden);
-      setDrawCount(platform ? platform.rafflesCreated : null);
-      setList(raffles);
-    } catch (e) {
-      setList(null);
-      setError(e instanceof Error ? e.message : String(e));
-    }
-  }, [client, deployment]);
-
-  useEffect(() => { void load(); }, [load]);
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
+  try {
+    const [raffles, hidden, platform] = await Promise.all([
+      readAllRaffles(client, deployment),
+      delistedRaffleIds(client, deployment),
+      // A failed read leaves the illustration without a number rather than with a stale one.
+      readPlatform(client, deployment.platformId).catch(() => null),
+    ]);
+    delisted = hidden;
+    drawCount = platform ? platform.rafflesCreated : null;
+    list = raffles;
+  } catch (e) {
+    // The whole list failed, so there is no list. The panel below says so in its own words and does
+    // not resemble an empty catalogue: a reader must never be unable to tell a broken read from a
+    // measured zero.
+    list = null;
+    error = e instanceof Error ? e.message : String(e);
+  }
 
   // Every competition lands in exactly one band, by partition rather than by independent filters.
   //
@@ -231,7 +96,7 @@ export default function HomePage() {
     if (delisted.has(r.id)) continue;
     if (r.state === STATE.DRAWN || r.state === STATE.REFUNDING) done.push(r);
     else if (r.state === STATE.CLOSED) sealed.push(r);
-    else if (r.state === STATE.OPEN) (now >= r.closesAtMs ? awaitingSeal : open).push(r);
+    else if (r.state === STATE.OPEN) (renderedAtMs >= r.closesAtMs ? awaitingSeal : open).push(r);
     else other.push(r);
   }
   const D = deployment.decimals;
@@ -239,7 +104,7 @@ export default function HomePage() {
 
   return (
     <>
-      <SiteHeader action={<ConnectButton />} />
+      <SiteHeader action={<WalletButton />} />
       <main className="home">
         {/* Two columns: the claim on one side, the mechanism and the way in on the other. Stacked,
             the sentence, the buttons and the illustration read as three unrelated blocks and the
@@ -297,8 +162,6 @@ export default function HomePage() {
             <strong>Could not reach the network</strong>
             <p>{error}</p>
           </section>
-        ) : list === null ? (
-          <section className="panel reading"><p className="muted">Reading competitions from chain…</p></section>
         ) : (
           <>
             {open.length > 0 ? (
@@ -307,9 +170,7 @@ export default function HomePage() {
                   <h2>Open now</h2>
                   <p>{open.length === 1 ? 'One competition is' : `${open.length} competitions are`} taking entries.</p>
                 </div>
-                <ul className="cgrid">
-                  {open.map((r, i) => <LiveCard key={r.id} r={r} now={now} D={D} S={S} i={i} />)}
-                </ul>
+                <LiveGrid raffles={open} decimals={D} symbol={S} renderedAtMs={renderedAtMs} />
               </section>
             ) : (
               <section className="panel empty">
@@ -356,9 +217,13 @@ export default function HomePage() {
                     may send it — it does not wait for the organiser.
                   </p>
                 </div>
-                <ul className="cgrid">
-                  {awaitingSeal.map((r, i) => <LiveCard key={r.id} r={r} now={now} D={D} S={S} phase="awaiting-seal" i={i} />)}
-                </ul>
+                <LiveGrid
+                  raffles={awaitingSeal}
+                  decimals={D}
+                  symbol={S}
+                  renderedAtMs={renderedAtMs}
+                  phase="awaiting-seal"
+                />
               </section>
             )}
 
@@ -372,9 +237,13 @@ export default function HomePage() {
                     discretion.
                   </p>
                 </div>
-                <ul className="cgrid">
-                  {sealed.map((r, i) => <LiveCard key={r.id} r={r} now={now} D={D} S={S} phase="sealed" i={i} />)}
-                </ul>
+                <LiveGrid
+                  raffles={sealed}
+                  decimals={D}
+                  symbol={S}
+                  renderedAtMs={renderedAtMs}
+                  phase="sealed"
+                />
               </section>
             )}
 
@@ -388,9 +257,7 @@ export default function HomePage() {
                     state straight from the contract.
                   </p>
                 </div>
-                <ul className="cgrid">
-                  {other.map((r, i) => <LiveCard key={r.id} r={r} now={now} D={D} S={S} i={i} />)}
-                </ul>
+                <LiveGrid raffles={other} decimals={D} symbol={S} renderedAtMs={renderedAtMs} />
               </section>
             )}
 
@@ -437,15 +304,7 @@ export default function HomePage() {
                 sealed before the draw ran.
               </p>
             </div>
-            {/* A rail rather than a grid: results accumulate for the life of the protocol, so a
-                grid pushes everything below it further down the page every month. Focusable, so it
-                scrolls by keyboard — a scroll region only a trackpad can move is invisible to half
-                its readers. */}
-            <div className="crail" role="region" aria-label="Completed draws" tabIndex={0}>
-              <ul className="crail-track">
-                {done.map((r, i) => <ResultCard key={r.id} r={r} D={D} S={S} i={i} />)}
-              </ul>
-            </div>
+            <ResultRail raffles={done} decimals={D} symbol={S} />
           </section>
         )}
 

@@ -25,7 +25,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { buildCreateRaffleTransaction, isOrganiserAllowed, readPlatform } from '../chain/client';
 import { DEPLOYMENT, SUI_CHAIN } from '../chain/deployments';
 import { isWrongChain, WRONG_CHAIN_MESSAGE } from '../chain/network';
-import { RaffleError, formatMinor } from '../domain/raffle';
+import { RaffleError, formatMinor, MAX_DRAW_HORIZON_MS } from '../domain/raffle';
 import { onboardingChallengeMessage, type WalletCredential } from '../lib/admin-challenge';
 
 const HOUR = 3_600_000;
@@ -37,6 +37,17 @@ function toLocalInput(ms: number): string {
 function fromLocalInput(v: string): number {
   const ms = new Date(v).getTime();
   return Number.isFinite(ms) ? ms : NaN;
+}
+/**
+ * The ceiling the draw field carries, from the same constant `validateSpec` bounds against — so a
+ * mistyped year is marked wrong in the field the organiser is looking at, next to the close it is
+ * measured from. The refusal that counts is still `validateSpec`; this is a browser hint on a form
+ * with no submit event, and it can be typed past. Undefined while the close is unreadable, because
+ * a max computed from NaN is not a date.
+ */
+function drawMaxInput(closesAt: string): string | undefined {
+  const c = fromLocalInput(closesAt);
+  return Number.isFinite(c) ? toLocalInput(c + MAX_DRAW_HORIZON_MS) : undefined;
 }
 /** Decimal text to exact minor units. No float touches a price. */
 function toMinor(text: string, decimals: number): bigint {
@@ -166,6 +177,8 @@ export default function OrganiserPage() {
         throw new RaffleError('Sales must still be running at least a minute from now — otherwise the competition is closed before anyone can enter it.');
       if (!(dr >= c + MIN_DRAW_GAP_MS))
         throw new RaffleError('The draw must be at least a minute after sales close. Sealing the entrant list is a separate transaction, and somebody has to make it first.');
+      if (dr > c + MAX_DRAW_HORIZON_MS)
+        throw new RaffleError('The draw must be within a year of the close — check the year on the draw date.');
       const win = Math.max(0, Number(windowHours)) * HOUR;
       if (!(win >= MIN_OPERATOR_WINDOW_MS))
         throw new RaffleError('Your exclusive window to run the draw must be at least a minute.');
@@ -355,6 +368,47 @@ export default function OrganiserPage() {
     );
   }
 
+  // While public creation is closed, `blocker` above refuses every caller on the flag alone, so
+  // the form below cannot be submitted by anyone who reaches it. Rendering all eighteen fields
+  // under an H1 reading "Create a competition", with a note in the middle saying creation is shut,
+  // reads as a mockup rather than a business — and it was the point organisers left from. The page
+  // states the position once and sends them to /organiser/apply, which does accept a submission.
+  //
+  // Placed after the admission branch above so a connected wallet keeps the refusal it gets today.
+  if (!publicCreationOpen) {
+    return (
+      <>
+        <SiteHeader action={<ConnectButton />} />
+        <main>
+          <section className="hero">
+            <p className="promoter">Organiser console</p>
+            <h1>New competitions are not open yet</h1>
+            <p className="lede">
+              Every competition on this service must name its organiser, declare how it is
+              structured, and record the organiser&rsquo;s acceptance of the{' '}
+              <a href="/legal/organiser-terms">Organiser Terms</a> before entries can be taken. Those
+              are checked by hand against a company register, so competitions are created by
+              approved organisers only and this console opens once an application is approved.
+            </p>
+          </section>
+
+          <section className="panel notice">
+            <h2>Apply to run competitions</h2>
+            <p className="muted">
+              Every competition here names its organiser as the promoter, so we verify each one
+              against a company register before their wallet can create anything. The application
+              takes a few minutes.
+            </p>
+            <p className="actions">
+              <a className="primary" href="/organiser/apply">Start an application</a>
+            </p>
+          </section>
+        </main>
+        <SiteFooter />
+      </>
+    );
+  }
+
   return (
     <>
       <SiteHeader action={<ConnectButton />} />
@@ -362,16 +416,6 @@ export default function OrganiserPage() {
         <section className="hero">
           <p className="promoter">Organiser console </p>
           <h1>Create a competition</h1>
-          {!publicCreationOpen ? (
-            <aside role="note" className="interim-note">
-              <b>New competitions are not open yet.</b> Every competition on this service must name
-              its organiser, declare how it is structured, and record the organiser&rsquo;s
-              acceptance of the{' '}
-              <a href="/legal/organiser-terms">Organiser Terms</a> before entries can be taken. That
-              onboarding step is being built. To register interest as an organiser, write to{' '}
-              <a href="mailto:legal@protocolx.io">legal@protocolx.io</a>.
-            </aside>
-          ) : null}
           <p className="lede">
             These values are written into the contract and cannot be changed afterwards. Entrants
             buy against exactly what you enter here.
@@ -584,7 +628,7 @@ export default function OrganiserPage() {
           </label>
           <label>
             <span>Draw</span>
-            <input type="datetime-local" value={drawAt} onChange={(e) => setDrawAt(e.target.value)} />
+            <input type="datetime-local" max={drawMaxInput(closesAt)} value={drawAt} onChange={(e) => setDrawAt(e.target.value)} />
           </label>
           <label>
             <span>Your exclusive draw window (hours)</span>
