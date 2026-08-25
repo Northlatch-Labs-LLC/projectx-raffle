@@ -25,7 +25,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { buildCreateRaffleTransaction, isOrganiserAllowed, readPlatform } from '../chain/client';
 import { DEPLOYMENT, SUI_CHAIN } from '../chain/deployments';
 import { isWrongChain, WRONG_CHAIN_MESSAGE } from '../chain/network';
-import { RaffleError, formatMinor } from '../domain/raffle';
+import { RaffleError, formatMinor, MAX_DRAW_HORIZON_MS } from '../domain/raffle';
 import { onboardingChallengeMessage, type WalletCredential } from '../lib/admin-challenge';
 
 const HOUR = 3_600_000;
@@ -37,6 +37,17 @@ function toLocalInput(ms: number): string {
 function fromLocalInput(v: string): number {
   const ms = new Date(v).getTime();
   return Number.isFinite(ms) ? ms : NaN;
+}
+/**
+ * The ceiling the draw field carries, from the same constant `validateSpec` bounds against — so a
+ * mistyped year is marked wrong in the field the organiser is looking at, next to the close it is
+ * measured from. The refusal that counts is still `validateSpec`; this is a browser hint on a form
+ * with no submit event, and it can be typed past. Undefined while the close is unreadable, because
+ * a max computed from NaN is not a date.
+ */
+function drawMaxInput(closesAt: string): string | undefined {
+  const c = fromLocalInput(closesAt);
+  return Number.isFinite(c) ? toLocalInput(c + MAX_DRAW_HORIZON_MS) : undefined;
 }
 /** Decimal text to exact minor units. No float touches a price. */
 function toMinor(text: string, decimals: number): bigint {
@@ -584,7 +595,7 @@ export default function OrganiserPage() {
           </label>
           <label>
             <span>Draw</span>
-            <input type="datetime-local" value={drawAt} onChange={(e) => setDrawAt(e.target.value)} />
+            <input type="datetime-local" max={drawMaxInput(closesAt)} value={drawAt} onChange={(e) => setDrawAt(e.target.value)} />
           </label>
           <label>
             <span>Your exclusive draw window (hours)</span>
