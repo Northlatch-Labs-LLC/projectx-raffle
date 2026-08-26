@@ -48,12 +48,18 @@ export interface RafflePresentation {
  * lost operator cap can no longer strand the escrow; and a sold-out raffle can no longer be
  * cancelled after its entrant list is public. Calls must target the id below to get any of it —
  * an old package id keeps executing the old code and reports success while doing it.
+ *
+ * Upgraded 26 Aug 2026 (digest D2zXQHXmi2Lwbm4i1XsDEJch8p4aorzJsCsLQES82us9): `deposit_to_treasury`
+ * makes `withdraw_platform` reachable at last — nothing had ever joined the treasury, so it aborted
+ * for any non-zero amount while `platform_treasury` reported zero. And `cancel_before_close` is
+ * `cancel` with the clock consulted; `cancel` is public and could not take a `&Clock` without
+ * breaking organiser integrations, so point organiser tooling at the new one.
  */
 export const ORIGINAL_PACKAGE_ID =
   '0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a';
 
 export const DEPLOYMENT: Deployment = {
-  packageId: '0xa2a7df934bdb2f8dfe56fe35cd084b71fbc07057b36b74e1a7617fa8042a96e7',
+  packageId: '0xb475146208b53d16c3498c9757d623386c17fc197df544386ed496a74e79f8ee',
   platformId: '0x34acee63ae42f4d1e644375703ea65c041c6469e8921c55a5c44abb899ba5a09',
   coinType: '0x2::sui::SUI',
   decimals: 9,
