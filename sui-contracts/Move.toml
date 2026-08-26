@@ -3,9 +3,9 @@ name = "projectx_raffle"
 edition = "2024.beta"
 version = "1.0.0"
 license = "BUSL-1.1"
-# Where the live code sits (version 2 of the lineage). Required for an upgrade: without it the
+# Where the live code sits (version 5 of the lineage). Required for an upgrade: without it the
 # toolchain has no idea this package is already on chain and would try to publish a new one.
-published-at = "0xf7475c7c2161c1eadf364f9e0d2212476dc20a235736e14c0aab02128aca448f"
+published-at = "0xa2a7df934bdb2f8dfe56fe35cd084b71fbc07057b36b74e1a7617fa8042a96e7"
 
 # ProjectX Raffle — a verifiable draw service.
 #
