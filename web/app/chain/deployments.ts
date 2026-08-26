@@ -41,12 +41,19 @@ export interface RafflePresentation {
  * Upgraded 11 Aug 2026 (digest BDce2g9J6aMYfpu8JKbsW5bFrhZ9EJJfZD62dwvFoVvW): `create_raffle`
  * now aborts and `create_raffle_v2` replaces it, taking a Clock so the schedule can be checked
  * against wall time rather than only for internal ordering.
+ *
+ * Upgraded 25 Aug 2026 (digest BwSct853C6Xg4iTSjGgisXDsqEx9tpD9tjBeT1KsgegH): three audit fixes.
+ * `close` now judges the minimum on tickets somebody paid for rather than on `sold`, which counts
+ * entries the organiser granted; the platform fee no longer waits on the organiser's claim, so a
+ * lost operator cap can no longer strand the escrow; and a sold-out raffle can no longer be
+ * cancelled after its entrant list is public. Calls must target the id below to get any of it —
+ * an old package id keeps executing the old code and reports success while doing it.
  */
 export const ORIGINAL_PACKAGE_ID =
   '0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a';
 
 export const DEPLOYMENT: Deployment = {
-  packageId: '0xf7475c7c2161c1eadf364f9e0d2212476dc20a235736e14c0aab02128aca448f',
+  packageId: '0xa2a7df934bdb2f8dfe56fe35cd084b71fbc07057b36b74e1a7617fa8042a96e7',
   platformId: '0x34acee63ae42f4d1e644375703ea65c041c6469e8921c55a5c44abb899ba5a09',
   coinType: '0x2::sui::SUI',
   decimals: 9,
