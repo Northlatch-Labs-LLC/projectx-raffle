@@ -69,7 +69,7 @@ export default function OpengraphImage() {
               letterSpacing: 4,
             }}
           >
-            <span>ESCROWED ✓</span>
+            <span>ESCROWED</span>
           </div>
         </div>
 
