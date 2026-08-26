@@ -270,8 +270,8 @@ body {
     linear-gradient(
       to right,
       transparent 88px,
-      rgb(36 81 179 / 0.08) 88px,
-      rgb(36 81 179 / 0.08) 89px,
+      rgb(var(--px-accent-rgb) / 0.08) 88px,
+      rgb(var(--px-accent-rgb) / 0.08) 89px,
       transparent 89px
     );
   color: var(--px-text);
@@ -292,7 +292,7 @@ p { text-wrap: pretty; }
 
 code, kbd, .mono { font-family: var(--font-mono), ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; }
 
-::selection { background: rgb(36 81 179 / 0.3); color: var(--px-ink); }
+::selection { background: rgb(var(--px-accent-rgb) / 0.3); color: var(--px-ink); }
 
 :focus-visible {
   outline: 2px solid var(--px-accent);
@@ -415,14 +415,14 @@ main {
   position: absolute;
   inset: -4px;
   border-radius: var(--r-pill);
-  background: rgb(36 81 179 / 0.16);
+  background: rgb(var(--px-accent-rgb) / 0.16);
 }
 
 .netpill.live i { background: var(--px-accent); }
 .netpill.live > span { color: var(--px-accent); }
-.netpill.warn i { background: var(--px-gold); box-shadow: 0 0 0 4px rgb(199 125 31 / 0.16); }
+.netpill.warn i { background: var(--px-gold); box-shadow: 0 0 0 4px rgb(var(--px-gold-rgb) / 0.16); }
 .netpill.warn > span { color: var(--px-gold); }
-.netpill.bad i { background: var(--px-danger); box-shadow: 0 0 0 4px rgb(179 38 30 / 0.16); }
+.netpill.bad i { background: var(--px-danger); box-shadow: 0 0 0 4px rgb(var(--px-danger-rgb) / 0.16); }
 .netpill.bad > span { color: var(--px-danger); }
 .netpill.wait i { background: var(--px-accent); }
 .netpill.off i { background: var(--px-faint); }
@@ -453,7 +453,7 @@ main {
 
 .digest { text-decoration: none; display: inline-block; max-width: 100%; }
 .digest code { transition: border-color 0.3s var(--ease), color 0.3s var(--ease); }
-.digest:hover code { border-color: rgb(36 81 179 / 0.5); color: var(--px-ink); }
+.digest:hover code { border-color: rgb(var(--px-accent-rgb) / 0.5); color: var(--px-ink); }
 
 /* === Hero =============================================================== */
 
@@ -495,9 +495,9 @@ main {
   color: var(--px-muted);
   backdrop-filter: blur(4px);
 }
-.badge.accent { border-color: rgb(36 81 179 / 0.3); background: rgb(36 81 179 / 0.08); color: var(--px-accent-200); }
-.badge.cyan { border-color: rgb(36 81 179 / 0.28); background: rgb(36 81 179 / 0.07); color: var(--px-cyan-light); }
-.badge.gold { border-color: rgb(199 125 31 / 0.3); background: rgb(199 125 31 / 0.08); color: var(--px-gold); }
+.badge.accent { border-color: rgb(var(--px-accent-rgb) / 0.3); background: rgb(var(--px-accent-rgb) / 0.08); color: var(--px-accent-200); }
+.badge.cyan { border-color: rgb(var(--px-accent-rgb) / 0.28); background: rgb(var(--px-accent-rgb) / 0.07); color: var(--px-cyan-light); }
+.badge.gold { border-color: rgb(var(--px-gold-rgb) / 0.3); background: rgb(var(--px-gold-rgb) / 0.08); color: var(--px-gold); }
 .badge.dot::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: var(--r-pill); background: currentColor; }
 
 /* === Section furniture ================================================== */
@@ -560,7 +560,7 @@ input, select, textarea {
   transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
 }
 input:hover, select:hover, textarea:hover { border-color: rgb(var(--px-on) / 0.16); }
-input:focus, select:focus, textarea:focus { border-color: var(--px-accent); box-shadow: 0 0 0 3px rgb(36 81 179 / 0.25); outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--px-accent); box-shadow: 0 0 0 3px rgb(var(--px-accent-rgb) / 0.25); outline: none; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--px-accent); outline-offset: 2px; }
 small { font-size: 0.8125rem; color: var(--px-faint); }
 
@@ -670,15 +670,15 @@ code {
   padding: 0.95rem 1.15rem;
   transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
 }
-.steps li.now { border-left-color: var(--px-accent); background: rgb(36 81 179 / 0.06); }
+.steps li.now { border-left-color: var(--px-accent); background: rgb(var(--px-accent-rgb) / 0.06); }
 .steps li.ok { border-left-color: var(--px-prize); }
 .steps strong { font-family: var(--font-display), sans-serif; font-size: 0.9375rem; font-weight: 600; color: var(--px-text); }
 
 /* === Result / error ===================================================== */
 
 .error, .done { display: grid; gap: 0.6rem; border-radius: var(--r-lg); padding: 1.15rem 1.3rem; }
-.error { border: 1px solid rgb(179 38 30 / 0.3); background: rgb(179 38 30 / 0.07); }
-.done { border: 1px solid rgb(23 114 69 / 0.3); background: rgb(23 114 69 / 0.07); }
+.error { border: 1px solid rgb(var(--px-danger-rgb) / 0.3); background: rgb(var(--px-danger-rgb) / 0.07); }
+.done { border: 1px solid rgb(var(--px-prize-rgb) / 0.3); background: rgb(var(--px-prize-rgb) / 0.07); }
 .error strong, .done strong { font-family: var(--font-display), sans-serif; font-size: 1rem; color: var(--px-ink); }
 .error p, .done p { margin: 0; font-size: 0.9375rem; color: var(--px-muted); }
 dl { margin: 0; display: grid; gap: 0.5rem; }
@@ -705,7 +705,7 @@ dd { margin: 0; font-size: 0.9375rem; }
   padding: 0.5rem 0.9rem; background: var(--px-field);
   transition: border-color .3s var(--ease), color .3s var(--ease);
 }
-.ghost:hover { color: var(--px-ink); border-color: rgb(36 81 179 / 0.45); }
+.ghost:hover { color: var(--px-ink); border-color: rgb(var(--px-accent-rgb) / 0.45); }
 
 .organiser { margin: 0; font-size: 0.9375rem; color: var(--px-faint); }
 .organiser strong { color: var(--px-muted); }
@@ -736,11 +736,11 @@ dd { margin: 0; font-size: 0.9375rem; }
   background: var(--px-field); padding: 0.85rem 1rem;
   transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
 }
-.answers button:hover:not(:disabled) { border-color: rgb(36 81 179 / 0.5); transform: translateY(-2px); }
+.answers button:hover:not(:disabled) { border-color: rgb(var(--px-accent-rgb) / 0.5); transform: translateY(-2px); }
 .answers button:disabled { cursor: default; }
-.answers button.chosen { border-color: rgb(36 81 179 / 0.7); background: rgb(36 81 179 / 0.1); }
-.answers button.is-right { border-color: var(--px-accent); background: rgb(36 81 179 / 0.12); }
-.answers button.is-wrong { border-color: var(--px-danger); background: rgb(179 38 30 / 0.1); }
+.answers button.chosen { border-color: rgb(var(--px-accent-rgb) / 0.7); background: rgb(var(--px-accent-rgb) / 0.1); }
+.answers button.is-right { border-color: var(--px-accent); background: rgb(var(--px-accent-rgb) / 0.12); }
+.answers button.is-wrong { border-color: var(--px-danger); background: rgb(var(--px-danger-rgb) / 0.1); }
 .answers .idx {
   display: inline-flex; height: 1.6rem; width: 1.6rem; flex-shrink: 0;
   align-items: center; justify-content: center; border-radius: var(--r-sm);
@@ -763,8 +763,8 @@ dd { margin: 0; font-size: 0.9375rem; }
   border: 1px solid rgb(var(--px-on) / 0.1); border-radius: var(--r-sm); padding: 0.65rem 1rem;
   transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
 }
-.bulk button:hover { transform: translateY(-2px); border-color: rgb(36 81 179 / 0.5); }
-.bulk button.on { border-color: rgb(36 81 179 / 0.8); background: rgb(36 81 179 / 0.14); color: var(--px-ink); }
+.bulk button:hover { transform: translateY(-2px); border-color: rgb(var(--px-accent-rgb) / 0.5); }
+.bulk button.on { border-color: rgb(var(--px-accent-rgb) / 0.8); background: rgb(var(--px-accent-rgb) / 0.14); color: var(--px-ink); }
 .custom { max-width: 22rem; }
 
 .totals { display: grid; gap: 0.4rem; margin: 0; border-top: 1px solid rgb(var(--px-on) / 0.07); padding-top: 0.9rem; }
@@ -799,7 +799,7 @@ dd { margin: 0; font-size: 0.9375rem; }
   transition: all .25s var(--ease);
 }
 .mark:hover { color: var(--px-text); border-color: rgb(var(--px-on) / 0.25); }
-.mark.on { color: var(--px-accent); border-color: rgb(36 81 179 / 0.5); background: rgb(36 81 179 / 0.1); }
+.mark.on { color: var(--px-accent); border-color: rgb(var(--px-accent-rgb) / 0.5); background: rgb(var(--px-accent-rgb) / 0.1); }
 .form .label.wide { grid-column: 1 / -1; }
 
 /* === Site header (ported from projectxprotocol.dev) ====================== */
@@ -836,7 +836,7 @@ dd { margin: 0; font-size: 0.9375rem; }
   transition: all .3s var(--ease);
 }
 .navpill a:hover { background: rgb(var(--px-on) / 0.06); color: var(--px-ink); }
-.navpill a.on { background: rgb(36 81 179 / 0.14); color: var(--px-ink); }
+.navpill a.on { background: rgb(var(--px-accent-rgb) / 0.14); color: var(--px-ink); }
 
 .header-actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 0.6rem; }
 
@@ -878,7 +878,7 @@ main { padding-top: 1.5rem; }
 
 /* === The guarantee ====================================================== */
 
-.guarantee { display: grid; gap: 0.9rem; border-color: rgb(36 81 179 / 0.22); }
+.guarantee { display: grid; gap: 0.9rem; border-color: rgb(var(--px-accent-rgb) / 0.22); }
 .guarantee h2 { font-size: 1.3rem; letter-spacing: -0.022em; }
 .guarantees { list-style: none; margin: 0; padding: 0; counter-reset: g; display: grid; gap: 0.7rem; }
 .guarantees li {
@@ -888,7 +888,7 @@ main { padding-top: 1.5rem; }
 .guarantees li::before {
   content: counter(g); position: absolute; left: 0; top: 0.05rem;
   display: inline-flex; height: 1.6rem; width: 1.6rem; align-items: center; justify-content: center;
-  border-radius: var(--r-sm); border: 1px solid rgb(36 81 179 / 0.3); background: rgb(36 81 179 / 0.08);
+  border-radius: var(--r-sm); border: 1px solid rgb(var(--px-accent-rgb) / 0.3); background: rgb(var(--px-accent-rgb) / 0.08);
   font-family: var(--font-mono), monospace; font-size: 0.75rem; color: var(--px-cyan-light);
 }
 .guarantees li b { color: var(--px-text); font-weight: 600; }
@@ -903,7 +903,7 @@ main { padding-top: 1.5rem; }
 .rules p { margin: 0.4rem 0; color: var(--px-muted); font-size: 0.9375rem; max-width: 70ch; }
 .rules ul, .rules ol { margin: 0.4rem 0; padding-left: 1.2rem; color: var(--px-muted); font-size: 0.9375rem; display: grid; gap: 0.35rem; max-width: 70ch; }
 .rules strong { color: var(--px-text); }
-.ruleblock { border-left: 2px solid rgb(36 81 179 / 0.3); padding-left: 0.9rem; margin: 0.6rem 0; }
+.ruleblock { border-left: 2px solid rgb(var(--px-accent-rgb) / 0.3); padding-left: 0.9rem; margin: 0.6rem 0; }
 
 /* === Toggles ============================================================ */
 
@@ -936,12 +936,12 @@ main { padding-top: 1.5rem; }
 .entranttable code { font-size: .8rem; color: var(--px-text); }
 .entranttable a { text-decoration: none; }
 .entranttable a:hover code { color: var(--px-accent); }
-.entranttable tr.mine td { background: rgb(36 81 179 / 0.10); }
-.entranttable tr.won td { background: rgb(23 114 69 / 0.13); }
+.entranttable tr.mine td { background: rgb(var(--px-accent-rgb) / 0.10); }
+.entranttable tr.won td { background: rgb(var(--px-prize-rgb) / 0.13); }
 .entranttable .tag {
   margin-left: .5rem; padding: .12rem .4rem; border-radius: var(--r-sm); font-size: .62rem;
   letter-spacing: .07em; text-transform: uppercase; font-weight: 700; white-space: nowrap;
-  background: rgb(36 81 179 / 0.18); color: var(--px-accent);
+  background: rgb(var(--px-accent-rgb) / 0.18); color: var(--px-accent);
 }
 .entranttable .tag.win { background: var(--px-prize); color: #ffffff; }
 
@@ -1116,7 +1116,7 @@ main { padding-top: 1.5rem; }
   text-decoration: none; color: inherit; box-shadow: var(--shadow-panel);
   transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
-.ccard > a:hover { border-color: rgb(36 81 179 / 0.5); transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.ccard > a:hover { border-color: rgb(var(--px-accent-rgb) / 0.5); transform: translateY(-3px); box-shadow: var(--shadow-lift); }
 .ccard header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .cpromoter {
   font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase;
@@ -1168,7 +1168,7 @@ main { padding-top: 1.5rem; }
 
 /* The result is the interesting thing this product makes, so it gets the weight. */
 .ccard.result > a { background: var(--px-panel); }
-.ccard.result > a:hover { border-color: rgb(23 114 69 / 0.45); }
+.ccard.result > a:hover { border-color: rgb(var(--px-prize-rgb) / 0.45); }
 .cwin { display: grid; gap: 0.1rem; justify-items: start; padding: 0.2rem 0 0.1rem; }
 .cwin-label { font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--px-faint); }
 .cwin-num {
@@ -1197,7 +1197,7 @@ main { padding-top: 1.5rem; }
 .stepnum {
   display: inline-flex; align-items: center; justify-content: center;
   width: 1.9rem; height: 1.9rem; border-radius: var(--r-pill);
-  border: 1px solid rgb(36 81 179 / 0.35); color: var(--px-accent);
+  border: 1px solid rgb(var(--px-accent-rgb) / 0.35); color: var(--px-accent);
   font-family: var(--font-display), sans-serif; font-size: 0.85rem; font-weight: 600;
 }
 .steplist h3 { font-size: 1rem; letter-spacing: -0.012em; }
@@ -1237,7 +1237,7 @@ main { padding-top: 1.5rem; }
   border: 1px solid var(--px-border); background: rgb(var(--px-on) / 0.03);
   color: var(--px-text); text-decoration: none; font-size: 1.0625rem;
 }
-.mobilenav a.on { border-color: rgb(36 81 179 / 0.45); color: var(--px-ink); background: rgb(36 81 179 / 0.1); }
+.mobilenav a.on { border-color: rgb(var(--px-accent-rgb) / 0.45); color: var(--px-ink); background: rgb(var(--px-accent-rgb) / 0.1); }
 @media (min-width: 62rem) { .mobilenav { display: none; } }
 
 /* === The wallet connect control =========================================
@@ -1286,7 +1286,7 @@ button[data-dapp-kit][class*='variant_primary'] {
    prevent. */
 .panel.proof { display: grid; gap: 0.7rem; }
 .panel.proof.holds {
-  border-color: rgb(23 114 69 / 0.32);
+  border-color: rgb(var(--px-prize-rgb) / 0.32);
   background: var(--px-panel);
 }
 .panel.proof h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; }
@@ -1348,8 +1348,8 @@ button[data-dapp-kit][class*='variant_primary'] {
   margin: 0 1.4rem 1.15rem;
   padding: 0.34rem 0.7rem;
   border-radius: var(--r-pill);
-  border: 1px solid rgb(23 114 69 / 0.3);
-  background: rgb(23 114 69 / 0.07);
+  border: 1px solid rgb(var(--px-prize-rgb) / 0.3);
+  background: rgb(var(--px-prize-rgb) / 0.07);
   box-shadow: none;
   color: var(--px-prize);
   font-family: var(--font-display), sans-serif;
@@ -1362,7 +1362,7 @@ button[data-dapp-kit][class*='variant_primary'] {
 .ccard > a.cverify:hover {
   transform: none;
   border-color: var(--px-prize);
-  background: rgb(23 114 69 / 0.13);
+  background: rgb(var(--px-prize-rgb) / 0.13);
   box-shadow: none;
 }
 
@@ -1501,7 +1501,7 @@ button[data-dapp-kit][class*='variant_primary'] {
 .segset-urgent .seg-on {
   fill: var(--px-accent);
 }
-.segset-urgent .seg-off { fill: rgb(199 125 31 / 0.12); }
+.segset-urgent .seg-off { fill: rgb(var(--px-gold-rgb) / 0.12); }
 
 /* The unit letter sits on the baseline of the digits rather than beside their box. */
 .cclock .unit { align-items: flex-end; gap: 0.22rem; }
@@ -1514,7 +1514,7 @@ button[data-dapp-kit][class*='variant_primary'] {
 /* Admission notice on the organiser console. Deliberately not styled as an error: the reader has
    done nothing wrong, and a red panel would read as a fault they need to fix rather than a step
    that is pending. */
-.panel.notice { border-color: rgb(199 125 31 / 0.28); display: grid; gap: 0.7rem; }
+.panel.notice { border-color: rgb(var(--px-gold-rgb) / 0.28); display: grid; gap: 0.7rem; }
 .panel.notice h2 { font-size: 1.05rem; letter-spacing: -0.015em; color: var(--px-gold); }
 .panel.notice .addr { margin: 0; }
 .panel.notice code {
@@ -1715,8 +1715,8 @@ a.primary, button.primary {
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
   border-radius: var(--r-sm);
-  border: 1px solid rgb(36 81 179 / 0.55);
-  background: rgb(36 81 179 / 0.14);
+  border: 1px solid rgb(var(--px-accent-rgb) / 0.55);
+  background: rgb(var(--px-accent-rgb) / 0.14);
   color: var(--px-text);
   font-weight: 500;
   text-decoration: none;
@@ -1861,7 +1861,7 @@ button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
   letter-spacing: 0.01em;
 }
 .go.ghost { border: 1px solid var(--px-accent); color: var(--px-accent); background: transparent; }
-.go.ghost:hover:not(:disabled) { background: rgb(36 81 179 / 0.07); border-color: var(--px-accent); color: var(--px-accent); }
+.go.ghost:hover:not(:disabled) { background: rgb(var(--px-accent-rgb) / 0.07); border-color: var(--px-accent); color: var(--px-accent); }
 
 /* -- Panels as ruled cells ------------------------------------------------------------ */
 .panel { border: 1px solid var(--px-border); }

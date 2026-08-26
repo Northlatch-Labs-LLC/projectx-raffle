@@ -2,17 +2,18 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Archivo, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { Providers } from './providers';
 import { SITE_ORIGIN } from './site';
 import './globals.css';
+import './weir-skin.css';
 
 // The Settlement Layer type stack. The CSS variable names predate the identity and are referenced
 // 34 times in globals.css, so the families change under the names rather than the names changing:
 // --font-roboto carries the body face, --font-display the headings, --font-mono every figure.
-const roboto = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-roboto', display: 'swap' });
-const display = Archivo({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+const roboto = Geist({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-roboto', display: 'swap' });
+const display = Geist({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
+const mono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const SITE = SITE_ORIGIN;
 const TITLE = 'ProtocolX — the draw happens in public';
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F4F6F8',
+  themeColor: '#04161d',
   colorScheme: 'dark light',
 };
 
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var c=localStorage.getItem('px-theme');var d = c === 'dark';document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}`,
+            __html: `try{var c=localStorage.getItem('px-theme');var d = c !== 'light';document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','dark')}`,
           }}
         />
       </head>

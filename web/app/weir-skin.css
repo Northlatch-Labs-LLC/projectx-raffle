@@ -1,0 +1,209 @@
+/* Copyright (c) 2026 Northlatch Labs LLC. All rights reserved. */
+/* Built-by: @projectx.sui /|\ · Co-authored-by: Claude */
+
+/*
+  THE WEIR SKIN — the estate's most modern design language, ported onto the raffle.
+
+  Loaded after globals.css, this file re-points the raffle's --px-* tokens at Weir's
+  palette and layers Weir's surface treatments (panel gradients, crest glows, 10px radii,
+  pill badges, the waterline rule, the aurora ground) over the existing components.
+  The settlement-layer *content* motifs — ledger rows, seals, mono facts, receipts —
+  keep their structure and simply change worlds.
+
+  Two themes, exactly as weir.social defines them:
+    · night  (data-theme='dark', the default): deep teal #04161d, crest mint #8be3c6,
+      sand gold, alert coral. Depth is light — crest glows — never black murk.
+    · daylight (data-theme='light'): accents DARKEN rather than invert (#0a6a55 crest),
+      grounds go to warm-grey-green paper. Weir's own daylight values, verbatim.
+
+  Channel triples (--px-*-rgb) exist so every tint is rgba(var(--x-rgb), a) and one rule
+  serves both themes — the same discipline weir.css documents at its lines 72–78.
+*/
+
+/* ---------- DAYLIGHT (light theme = weir daylight) ---------- */
+:root {
+  --r-xl: 14px;
+  --r-lg: 12px;
+  --r-md: 10px;
+  --r-sm: 8px;
+  --r-pill: 99px;
+
+  --px-bg: #eff4f2;
+  --px-panel: #fafcfb;
+  --px-elevated: #e5ecea;
+  --px-border: #cfdcd8;
+
+  --px-accent: #0a6a55;
+  --px-accent-200: #075545;
+  --px-cyan: #0f6f7b;
+  --px-cyan-light: #0f6f7b;
+  --px-violet: #0f6f7b;
+  --px-prize: #0a6a55;
+  --px-gold: #7c6528;
+  --px-danger: #ad4038;
+
+  --px-text: #0a1f26;
+  --px-muted: #41605d;
+  --px-faint: #5a7570;
+
+  --px-on: 10 31 38;
+  --px-accent-rgb: 10 106 85;
+  --px-prize-rgb: 10 106 85;
+  --px-gold-rgb: 124 101 40;
+  --px-danger-rgb: 173 64 56;
+  --shade-rgb: 42 74 74;
+  --pa-rgb: 255 255 255;
+  --pb-rgb: 238 245 242;
+  --pd-rgb: 233 241 238;
+
+  --px-field: #ffffff;
+  --px-panel-top: #ffffff;
+  --px-panel-bottom: #f2f7f5;
+  --px-header-scrim: rgb(250 252 251 / 0.85);
+
+  --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 18px 40px -34px rgb(var(--shade-rgb) / 0.85);
+  --shadow-lift: 0 22px 44px -30px rgb(var(--px-accent-rgb) / 0.35);
+  --shadow-neon: 0 0 22px -6px rgb(var(--px-accent-rgb) / 0.5);
+}
+
+/* ---------- NIGHT (dark theme = weir night, the default) ---------- */
+:root[data-theme='dark'] {
+  --px-bg: #04161d;
+  --px-panel: #0b2530;
+  --px-elevated: #1a424e;
+  --px-border: #1c3d47;
+
+  --px-accent: #8be3c6;
+  --px-accent-200: #a5ecd4;
+  --px-cyan: #7fd8dd;
+  --px-cyan-light: #a5ecd4;
+  --px-violet: #7fd8dd;
+  --px-prize: #8be3c6;
+  --px-gold: #d9c9a3;
+  --px-danger: #f2a29b;
+
+  --px-text: #dce9e6;
+  --px-muted: #a3bcb8;
+  --px-faint: #7d979e;
+
+  --px-on: 220 233 230;
+  --px-accent-rgb: 139 227 198;
+  --px-prize-rgb: 139 227 198;
+  --px-gold-rgb: 217 201 163;
+  --px-danger-rgb: 242 162 155;
+  --shade-rgb: 0 0 0;
+  --pa-rgb: 20 52 62;
+  --pb-rgb: 9 32 42;
+  --pd-rgb: 11 37 48;
+
+  --px-field: #0a222c;
+  --px-panel-top: #14343e;
+  --px-panel-bottom: #09202a;
+  --px-header-scrim: rgb(9 32 42 / 0.9);
+
+  --shadow-panel: inset 0 1px 0 rgb(var(--px-on) / 0.06), 0 18px 40px -34px rgb(var(--shade-rgb) / 0.85);
+  --shadow-lift: 0 22px 44px -30px rgb(var(--px-accent-rgb) / 0.35);
+  --shadow-neon: 0 0 22px -6px rgb(var(--px-accent-rgb) / 0.5);
+}
+
+/* ---------- THE GROUND: aurora ambience replaces ledger paper ---------- */
+body {
+  background-color: var(--px-bg);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 84% -4%, rgb(var(--px-accent-rgb) / 0.09), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 8% 4%, rgb(74 158 196 / 0.1), transparent 70%);
+  background-attachment: fixed;
+  background-size: auto;
+}
+
+::selection {
+  background: rgb(var(--px-accent-rgb) / 0.3);
+}
+
+/* ---------- HEADER: glass over the water ---------- */
+.site-header {
+  background: linear-gradient(180deg, rgb(var(--pb-rgb) / 0.9), rgb(var(--pd-rgb) / 0.78));
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: 1px solid rgb(var(--px-accent-rgb) / 0.16);
+  box-shadow: 0 1px 0 rgb(var(--px-on) / 0.04), 0 18px 40px -36px rgb(var(--shade-rgb) / 0.9);
+}
+
+.brand-badge {
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgb(var(--pa-rgb) / 0.9), rgb(var(--pb-rgb) / 0.95));
+  border: 1px solid rgb(var(--px-accent-rgb) / 0.28);
+  box-shadow: inset 0 1px 0 rgb(var(--px-on) / 0.1), 0 0 22px -8px rgb(var(--px-accent-rgb) / 0.75);
+}
+
+/* ---------- SURFACES: panels are layered water, not paper ---------- */
+.panel,
+.ccard > a,
+.receipt,
+.application {
+  background: linear-gradient(180deg, rgb(var(--pa-rgb) / 0.55), rgb(var(--pb-rgb) / 0.75));
+  border: 1px solid rgb(var(--px-accent-rgb) / 0.12);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-panel);
+}
+
+.ccard > a:hover {
+  border-color: rgb(var(--px-accent-rgb) / 0.35);
+  box-shadow: inset 0 1px 0 rgb(var(--px-on) / 0.08), var(--shadow-lift);
+  transform: translateY(-3px);
+}
+
+/* ---------- CONTROLS ---------- */
+.go {
+  border-radius: var(--r-md);
+  font-weight: 600;
+  box-shadow: var(--shadow-neon);
+}
+.go:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 34px -4px rgb(var(--px-accent-rgb) / 0.8);
+}
+.go.ghost {
+  border: 1px solid rgb(var(--px-accent-rgb) / 0.45);
+  background: rgb(var(--px-accent-rgb) / 0.06);
+  box-shadow: none;
+}
+.go.ghost:hover:not(:disabled) {
+  border-color: var(--px-accent);
+  color: var(--px-accent);
+  background: rgb(var(--px-accent-rgb) / 0.06);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgb(var(--px-accent-rgb) / 0.6);
+  box-shadow: 0 0 0 3px rgb(var(--px-accent-rgb) / 0.18);
+}
+
+/* ---------- PILLS: status wears 99px, with weir's quiet borders ---------- */
+.cbadge,
+.netpill,
+.entranttable .tag,
+.badge {
+  border-radius: var(--r-pill);
+}
+
+/* ---------- THE WATERLINE: every hairline rule carries the crest's first 24px ---------- */
+.rule .hairline,
+hr.hairline {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(to right, var(--px-accent) 0 24px, var(--px-border) 24px);
+}
+
+/* Footer keeps its accent edge but in weir's fade recipe. */
+.sitefoot {
+  border-bottom: 0;
+}
+.sitefoot::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(to right, transparent, rgb(var(--px-accent-rgb) / 0.85) 22%, rgb(var(--px-gold-rgb) / 0.7) 62%, transparent);
+}
