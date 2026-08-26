@@ -2,6 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import { cache } from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import {
@@ -153,14 +154,14 @@ export async function generateMetadata(): Promise<Metadata> {
       // A search engine must not keep a copy of a page describing an outage.
       robots: { index: false, follow: true },
       openGraph: {
-        siteName: 'ProjectX Raffle',
+        siteName: 'ProtocolX',
         locale: 'en_US',
-        title: 'Every draw this platform has run — ProjectX Raffle',
+        title: 'Every draw this platform has run — ProtocolX',
         description,
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Every draw this platform has run — ProjectX Raffle',
+        title: 'Every draw this platform has run — ProtocolX',
         description,
       },
     };
@@ -178,7 +179,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    openGraph: { siteName: 'ProjectX Raffle', locale: 'en_US', type: 'website', title, description },
+    openGraph: { siteName: 'ProtocolX', locale: 'en_US', type: 'website', title, description },
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -370,7 +371,7 @@ export default async function ResultsPage() {
               <span className="v big">{running.toLocaleString()}</span>
               <small>
                 Created and still running. They appear here when they draw — see the{' '}
-                <a href="/">open competitions</a>.
+                <Link href="/">open competitions</Link>.
               </small>
             </div>
           )}
@@ -409,7 +410,7 @@ export default async function ResultsPage() {
                 are untouched, and still reachable by direct link.
               </p>
             )}
-            <a className="go" href="/">See the open competitions</a>
+            <Link className="go" href="/">See the open competitions</Link>
           </section>
         ) : (
           <section className="band">

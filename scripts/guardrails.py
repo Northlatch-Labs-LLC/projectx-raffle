@@ -284,7 +284,60 @@ def check_colours() -> list[Violation]:
 
 
 # ══════════════════════════════════════════════════════════════════════════════════════════════
-# Rule 5 — a network client is bounded
+# Rule 5 — the two chain-state hues mean chain state, nowhere else
+# ══════════════════════════════════════════════════════════════════════════════════════════════
+R_STATE = Rule(
+    id="state-colour-scope",
+    scar=(
+        "26 Aug 2026. The Settlement Layer identity reserves two hues: confirmed green may mark "
+        "only what the chain has settled, pending amber only what is in flight. The reservation "
+        "is the brand — the first decorative use ships and green stops meaning 'settled' "
+        "everywhere on the site. Enforced from the commit that introduced the tokens, while the "
+        "reference count was zero: a discipline adopted at zero is a gate; adopted later it is "
+        "an amnesty."
+    ),
+    detail="--state-* token referenced outside a chain-state selector",
+)
+
+STATE_REF = re.compile(r"var\(\s*--state-")
+# Selectors that render chain state: the netpill, seal badges, tx/draw status surfaces. A new
+# legitimate surface earns its name a place here in the same PR that styles it.
+STATE_SELECTOR_OK = re.compile(r"(netpill|seal|badge|status|state|stamp|escrow|tx-)", re.I)
+
+
+def check_state_scope() -> list[Violation]:
+    out: list[Violation] = []
+    for p in sources((".css",)):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        stack: list[str] = []
+        buf = ""
+        for n, raw in enumerate(text.splitlines(), start=1):
+            line = raw.split("/*")[0]
+            if STATE_REF.search(line) and not any(STATE_SELECTOR_OK.search(s) for s in stack):
+                out.append(
+                    Violation(
+                        R_STATE.id,
+                        rel(p),
+                        n,
+                        f"--state-* outside a chain-state selector: {line.strip()[:70]}",
+                    )
+                )
+            for ch in line:
+                if ch == "{":
+                    stack.append(buf.strip())
+                    buf = ""
+                elif ch == "}":
+                    if stack:
+                        stack.pop()
+                    buf = ""
+                else:
+                    buf += ch
+            buf = ""
+    return out
+
+
+# ══════════════════════════════════════════════════════════════════════════════════════════════
+# Rule 6 — a network client is bounded
 # ══════════════════════════════════════════════════════════════════════════════════════════════
 R_TIMEOUT = Rule(
     id="bounded-network-client",
@@ -361,12 +414,13 @@ def tally(found: list[Violation]) -> dict[str, dict[str, int]]:
     return out
 
 
-RULES = [R_SERVER_AUTH, R_CHAIN, R_TXN, R_COLOUR, R_TIMEOUT]
+RULES = [R_SERVER_AUTH, R_CHAIN, R_TXN, R_COLOUR, R_STATE, R_TIMEOUT]
 CHECKS = {
     R_SERVER_AUTH.id: check_server_actions,
     R_CHAIN.id: check_sign_chain,
     R_TXN.id: check_transactions,
     R_COLOUR.id: check_colours,
+    R_STATE.id: check_state_scope,
     R_TIMEOUT.id: check_timeouts,
 }
 

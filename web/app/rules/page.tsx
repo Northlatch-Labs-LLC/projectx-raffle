@@ -2,6 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useSuiClient } from '@mysten/dapp-kit';
 import { SiteHeader } from '../components/SiteHeader';
@@ -50,7 +51,7 @@ export default function RulesPage() {
               its rules are generated from that competition’s own settings rather than stated once
               here. Open a competition and follow its rules link.
             </p>
-            <a className="go" href="/">See the competitions</a>
+            <Link className="go" href="/">See the competitions</Link>
           </section>
           <section className="panel guarantee">
             <p className="label">What is the same for every competition</p>

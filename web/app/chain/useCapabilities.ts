@@ -4,7 +4,7 @@
 
 import { useEffect, useState } from 'react';
 import { useCurrentAccount, useSuiClient } from '@mysten/dapp-kit';
-import { ORIGINAL_PACKAGE_ID, DEPLOYMENT } from './deployments';
+import { ORIGINAL_PACKAGE_ID } from './deployments';
 
 /**
  * What the connected wallet is allowed to do, read from the capabilities it actually holds.

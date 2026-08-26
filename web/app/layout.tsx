@@ -2,19 +2,22 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Roboto, Roboto_Mono, Space_Grotesk } from 'next/font/google';
+import { Archivo, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import { Providers } from './providers';
 import { SITE_ORIGIN } from './site';
 import './globals.css';
 
-const roboto = Roboto({ subsets: ['latin'], weight: ['300', '400', '500', '700'], variable: '--font-roboto', display: 'swap' });
-const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
-const mono = Roboto_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+// The Settlement Layer type stack. The CSS variable names predate the identity and are referenced
+// 34 times in globals.css, so the families change under the names rather than the names changing:
+// --font-roboto carries the body face, --font-display the headings, --font-mono every figure.
+const roboto = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-roboto', display: 'swap' });
+const display = Archivo({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const SITE = SITE_ORIGIN;
-const TITLE = 'ProjectX Raffle — the draw happens in public';
+const TITLE = 'ProtocolX — the draw happens in public';
 const DESCRIPTION =
-  'Prize competitions whose draw can be re-derived from the blockchain by anyone. Entries are sealed when sales close and the winning number comes from Sui itself — no trust in the organiser or in ProjectX required.';
+  'On-chain raffles on Sui: the contract holds every ticket in escrow, seals the list, draws the number, and pays the winner in public — every step yours to check, tonight or in ten years.';
 
 /**
  * `metadataBase` is what makes the relative OG image resolve to an absolute URL. Without it
@@ -23,16 +26,16 @@ const DESCRIPTION =
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Raffle — ProjectX Protocol', template: '%s — ProjectX Raffle' },
+  title: { default: 'ProtocolX — the raffle that runs in public', template: '%s — ProtocolX' },
   description: DESCRIPTION,
-  applicationName: 'ProjectX Raffle',
+  applicationName: 'ProtocolX',
   // './' resolves against each page's own path. A literal '/' here is inherited by every route,
   // which told search engines /rules and /organiser were duplicates of the home page.
   alternates: { canonical: './' },
   authors: [{ name: 'Northlatch Labs LLC' }],
   openGraph: {
     type: 'website',
-    siteName: 'ProjectX Raffle',
+    siteName: 'ProtocolX',
     url: SITE,
     title: TITLE,
     description: DESCRIPTION,
@@ -47,8 +50,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#05080f',
-  colorScheme: 'dark',
+  themeColor: '#0e1726',
+  colorScheme: 'dark light',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -75,7 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var c=localStorage.getItem('px-theme');var d=c?c==='dark':!window.matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','dark')}`,
+            __html: `try{var c=localStorage.getItem('px-theme');var d=c?c==='dark':true;document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','dark')}`,
           }}
         />
       </head>

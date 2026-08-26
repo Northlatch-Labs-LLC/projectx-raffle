@@ -190,7 +190,9 @@ export default function OrganiserPage() {
     }
   }, [deployment, price, D, totalTickets, minTickets, maxPerEntrant, legalName, title, prize, opensAt, closesAt, drawAt, windowHours]);
 
-  const onboarding: OnboardingInput = {
+  // Memoised because `create` and `signOnboarding` list it as a dependency — a fresh object every
+  // render would rebuild both callbacks every render.
+  const onboarding: OnboardingInput = useMemo(() => ({
     organiserLegalName: legalName,
     organiserCountry: orgCountry,
     organiserState: orgState,
@@ -202,7 +204,7 @@ export default function OrganiserPage() {
     organiserTermsText: '',
     acceptedTerms: accepted,
     acceptedByAddress: account?.address ?? '',
-  };
+  }), [legalName, orgCountry, orgState, orgEmail, compType, prize, prizeUsd, orgTermsUrl, accepted, account?.address]);
   // Same rules the server runs. This copy is feedback; the server's copy is the gate.
   const onboardingProblems = validateOnboarding(onboarding);
 
@@ -284,7 +286,7 @@ export default function OrganiserPage() {
       setTxError(d || 'The wallet returned an error with no message.');
       console.error('raffle: create failed', e);
     } finally { setBusy(false); }
-  }, [built, deployment, account, legalName, title, prize, windowHours, signAndExecute, onboarding]);
+  }, [built, deployment, account, legalName, title, prize, windowHours, signAndExecute, signOnboarding, onboarding]);
 
   /*
     Task R7 — interim mode.

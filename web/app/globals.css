@@ -32,29 +32,37 @@
  * impression.
  */
 @theme {
-  --color-px-bg: #05080f;
-  --color-px-panel: #0d1424;
-  --color-px-elevated: #121b2e;
-  --color-px-border: #1c2740;
+  /* The Settlement Layer, dark ("ink") theme — a clearing house at night, not a casino.
+     The old palette's four decorative hues (cyan, cyan-light, violet, and a separate 200-step
+     accent) collapse into the custody blue family: the identity allows one accent, and green
+     and amber below are reserved for chain state. The token names stay because 109 component
+     rules reference them; the *values* converge, which is how a palette narrows without a
+     rewrite. */
+  --color-px-bg: #0e1726;
+  --color-px-panel: #141f31;
+  --color-px-elevated: #1c2837;
+  --color-px-border: #26334a;
 
-  --color-px-accent: #4da2ff;
-  --color-px-accent-200: #a5d0ff;
-  --color-px-cyan: #3fd8f5;
-  --color-px-cyan-light: #8ef2ff;
-  --color-px-violet: #8b6bff;
-  --color-px-prize: #3ddc97;
-  --color-px-gold: #ffb020;
-  --color-px-danger: #ff5c5c;
+  --color-px-accent: #7ea2ec;
+  --color-px-accent-200: #a5c0f2;
+  --color-px-cyan: #7ea2ec;
+  --color-px-cyan-light: #a5c0f2;
+  --color-px-violet: #7ea2ec;
+  --color-px-prize: #4cbb8a;
+  --color-px-gold: #e0a455;
+  --color-px-danger: #e5776f;
 
-  --color-px-text: #eef3fa;
-  --color-px-muted: #9dabc4;
-  --color-px-faint: #6b7a95;
+  --color-px-text: #e9eef4;
+  --color-px-muted: #8fa0b5;
+  --color-px-faint: #6e7e92;
 
   --ease-px: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --shadow-px-panel: 0 1px 0 0 rgb(var(--px-on) / 0.05) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.95);
-  --shadow-px-lift: 0 28px 70px -30px rgba(77, 162, 255, 0.55);
-  --shadow-px-neon: 0 0 24px -6px rgba(63, 216, 245, 0.55), 0 0 60px -20px rgba(139, 107, 255, 0.5);
+  /* The identity has no shadows: depth is drawn with hairlines, not cast with light. The three
+     shadow tokens stay defined so no rule dangles, and all three now paint nothing. */
+  --shadow-px-panel: none;
+  --shadow-px-lift: none;
+  --shadow-px-neon: none;
 }
 
 /*
@@ -76,11 +84,13 @@
      `--edge` is the single border colour for every surface. Two systems were running: an opaque
      navy on cards and a white alpha on panels, so identical materials read as different ones
      depending on which component you happened to be looking at. */
-  --r-xl: 1.5rem;   /* page-level surfaces: panels, the hero card */
-  --r-lg: 1.25rem;  /* cards inside a surface */
-  --r-md: 1rem;     /* wells, list rows, nested blocks */
-  --r-sm: 0.75rem;  /* inputs, small controls */
-  --r-pill: 999px;
+  /* Settlement Layer: 2px is the ceiling. Ruled cells, not soft cards — the radius scale
+     survives as names so no rule dangles, but every step now lands on the same edge. */
+  --r-xl: 2px;   /* page-level surfaces: panels, the hero card */
+  --r-lg: 2px;   /* cards inside a surface */
+  --r-md: 2px;   /* wells, list rows, nested blocks */
+  --r-sm: 2px;   /* inputs, small controls */
+  --r-pill: 2px; /* seal badges are rectangles with softened corners, not pills */
 
   --edge: rgb(var(--px-on) / 0.07);
 
@@ -120,33 +130,67 @@
      `--px-ink` is solid emphasis — headings, the strongest text, the first stop of the display
      gradient. It is deliberately not `--px-text`: headings sit a step above body copy in both
      themes, and collapsing the two flattens the type hierarchy. */
-  --px-on: 255 255 255;
-  --px-ink: #ffffff;
-  --px-ink-2: #eaf6ff;
+  --px-on: 233 238 244;
+  --px-ink: #e9eef4;
+  --px-ink-2: #d5deea;
 
   /* The panel gradient was two hardcoded navies. It is the site's primary surface, so it stayed
      dark on a light ground and looked like a rendering fault rather than a theme gap — found by
      opening the page, not by the build, which was perfectly happy. */
-  --px-panel-top: rgba(18, 27, 46, 0.85);
-  --px-panel-bottom: rgba(13, 20, 36, 0.9);
+  /* Both sheet stops carry one value: the panel "gradient" collapses to a flat surface
+     without touching the rule that paints it. */
+  --px-panel-top: #141f31;
+  --px-panel-bottom: #141f31;
 
   /* Text as channels, for the handful of rules that need it at partial alpha. */
   --px-text-rgb: 238 243 250;
 
   /* Scrims sit *over* content, so they darken in both themes rather than inverting. */
   --px-scrim: 0 0 0;
-  --px-field: rgba(0, 0, 0, 0.42);
+  --px-field: #0a111d;
 
   /* The sticky header's frosted backing. */
-  --px-header-scrim: rgba(5, 8, 15, 0.72);
+  --px-header-scrim: rgba(14, 23, 38, 0.85);
 
   /* The hero illustration's two surfaces: the figure it sits in, and the medallion at the centre
      of the wheel. Both were written as literal navies inside the SVG and the figure rule, so both
      stayed dark on a light ground. The medallion was the worse of the two — `.da-core-num` reads
      `--px-ink`, which correctly flips to near-black in light, and it was then painted onto a
      near-black disc. The ticket count simply vanished, and no build or test can see that. */
-  --px-art-well: rgba(5, 8, 15, 0.4);
-  --px-art-core: rgba(9, 14, 26, 0.97);
+  --px-art-well: rgba(10, 17, 29, 0.6);
+  --px-art-core: #0e1726;
+
+  /* --- Settlement Layer semantic tokens (re-theme, PR 1 of 3) ----------------------------
+     The identity migration lands in three deploys: this alias layer, then the value flip,
+     then the art. These names are the *interface* the re-themed components will reference;
+     today every one of them aliases the --px-* token carrying the current value, so this
+     block changes nothing a user can see — it exists so the flip is a value edit here rather
+     than a sweep of component rules, and so the state names below can be policed from day one.
+
+     `--state-*` is the pair of hues with reserved meaning in the new identity: confirmed
+     green may mark only what the chain has settled, pending amber only what is in flight.
+     Nothing else — no decorative greens, no warning ambers. The `state-colour-scope`
+     guardrail enforces the scope, and it starts enforcing now, while the count is zero,
+     rather than after a decorative use ships and becomes a baseline entry.
+
+     Aliases of aliases is deliberate: these resolve through --px-*, so the light block below
+     re-themes them without a second definition, and the two themes cannot drift here either. */
+  --surface: var(--px-bg);
+  --surface-raised: var(--px-panel);
+  --surface-sunken: var(--px-elevated);
+  --text: var(--px-text);
+  --text-muted: var(--px-muted);
+  --text-faint: var(--px-faint);
+  --accent: var(--px-accent);
+  --accent-hover: var(--px-accent-200);
+  --accent-contrast: var(--px-bg);
+  --state-confirmed: var(--px-prize);
+  --state-pending: var(--px-gold);
+  --state-failed: var(--px-danger);
+  --rule: var(--edge);
+  --rule-strong: var(--px-border);
+  --focus-ring: var(--px-accent);
+  --header-scrim: var(--px-header-scrim);
 }
 
 /*
@@ -167,35 +211,35 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --px-on: 12 20 34;
-  --px-ink: #070c16;
-  --px-ink-2: #1d3350;
+  --px-on: 14 23 38;
+  --px-ink: #0e1726;
+  --px-ink-2: #22314a;
 
-  --px-bg: #f4f7fb;
+  --px-bg: #f4f6f8;
   --px-panel: #ffffff;
-  --px-elevated: #eef3f9;
-  --px-border: #d3dce8;
+  --px-elevated: #ecf0f3;
+  --px-border: #d6dde4;
   --edge: rgb(var(--px-on) / 0.12);
 
-  --px-accent: #0b5fd0;
-  --px-accent-200: #1d6fdd;
-  --px-cyan: #0a7d94;
-  --px-cyan-light: #0d94af;
-  --px-violet: #5b3fd1;
-  --px-prize: #0d7a52;
-  --px-gold: #8a5a06;
-  --px-danger: #c22a2a;
+  --px-accent: #2451b3;
+  --px-accent-200: #3b66c4;
+  --px-cyan: #2451b3;
+  --px-cyan-light: #3b66c4;
+  --px-violet: #2451b3;
+  --px-prize: #177245;
+  --px-gold: #c77d1f;
+  --px-danger: #b3261e;
 
-  --px-text: #16202f;
-  --px-muted: #4a5768;
-  --px-faint: #6b788b;
-  --px-text-rgb: 22 32 47;
+  --px-text: #0e1726;
+  --px-muted: #4a5a70;
+  --px-faint: #6b7a95;
+  --px-text-rgb: 14 23 38;
 
   /* Paper, with the faintest cool cast so a panel separates from the page ground without a
      heavier border. Flat white on flat white loses the edge entirely. */
   --px-panel-top: #ffffff;
-  --px-panel-bottom: #fbfcfe;
-  --px-header-scrim: rgba(255, 255, 255, 0.82);
+  --px-panel-bottom: #ffffff;
+  --px-header-scrim: rgba(255, 255, 255, 0.88);
   --px-field: #ffffff;
 
   /* The medallion goes to paper so `--px-ink` reads on it, rather than staying a dark disc with
@@ -209,16 +253,8 @@
   --shadow-neon: 0 0 20px -8px rgba(10, 125, 148, 0.35), 0 0 48px -22px rgba(91, 63, 209, 0.3);
 }
 
-/* The aurora is a dark-ground effect: three saturated ellipses that read as glow on near-black
-   and as smudges on paper. Light gets a quieter wash in the same hues instead of the same
-   gradients at a different opacity, which is the shortcut that makes a light theme look like a
-   dark one with the lights on. */
-:root[data-theme='light'] body {
-  background-image:
-    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(11, 95, 208, 0.07), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 92% 4%, rgba(10, 125, 148, 0.05), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 6% 30%, rgba(91, 63, 209, 0.045), transparent 70%);
-}
+/* Ruled ledger paper reads on both grounds at its own strength: the rules are the ink channel
+   at a whisper, so one definition serves both themes and the light one needs no override. */
 
 * { box-sizing: border-box; }
 
@@ -226,12 +262,23 @@ body {
   margin: 0;
   padding: 0 1.25rem 6rem;
   background-color: var(--px-bg);
-  /* The site's aurora, same three ellipses and the same opacities. */
+  /* The Settlement Layer ground: ruled ledger paper. Horizontal hairlines every 56px in the
+     ink channel at 4%, and one vertical margin rule in the accent at 8%, 88px from the left —
+     the classic ledger red-line, drawn in custody blue. These repeating-linear-gradients paint
+     1px rules, not colour washes; the identity's gradient ban is on painted colour. */
   background-image:
-    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(77, 162, 255, 0.18), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 92% 4%, rgba(63, 216, 245, 0.09), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 6% 30%, rgba(139, 107, 255, 0.08), transparent 70%);
-  background-attachment: fixed;
+    repeating-linear-gradient(
+      to bottom,
+      rgb(var(--px-on) / 0.04) 0 1px,
+      transparent 1px 56px
+    ),
+    linear-gradient(
+      to right,
+      transparent 88px,
+      rgb(36 81 179 / 0.08) 88px,
+      rgb(36 81 179 / 0.08) 89px,
+      transparent 89px
+    );
   color: var(--px-text);
   font-family: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
@@ -281,7 +328,7 @@ main {
    result card already uses, so the two read as the same event seen from different pages. */
 .panel.refund {
   border-color: rgba(255, 176, 32, 0.28);
-  background: linear-gradient(to bottom, rgba(38, 30, 16, 0.82), rgba(16, 15, 12, 0.9));
+  background: var(--px-elevated);
   display: grid;
   gap: 0.75rem;
 }
@@ -297,7 +344,7 @@ main {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(160deg, rgb(var(--px-on) / 0.14), transparent 38%);
+  background: rgb(var(--px-on) / 0.1);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -363,7 +410,7 @@ main {
   gap: 0.55rem;
   border-radius: var(--r-pill);
   border: 1px solid rgb(var(--px-on) / 0.1);
-  background: rgb(var(--px-scrim) / 0.4);
+  background: var(--px-elevated);
   padding: 0.5rem 0.9rem;
   font-size: 0.8125rem;
   backdrop-filter: blur(4px);
@@ -437,26 +484,13 @@ main {
   line-height: 1.07;
   letter-spacing: -0.03em;
   text-wrap: balance;
-  background-image: linear-gradient(
-    135deg,
-    var(--px-ink) 0%,
-    var(--px-ink-2) 26%,
-    var(--px-cyan-light) 52%,
-    var(--px-accent) 78%,
-    var(--px-violet) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter:
-    drop-shadow(0 0 10px rgba(142, 242, 255, 0.28))
-    drop-shadow(0 0 44px rgba(77, 162, 255, 0.34));
+  color: var(--px-ink);
 }
 .lede {
   margin: 0 auto;
   max-width: 48ch;
   font-size: 1.1875rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   letter-spacing: -0.013em;
   color: rgb(var(--px-text-rgb) / 0.9);
@@ -493,7 +527,7 @@ main {
   margin: 0;
 }
 .rule { display: flex; align-items: center; gap: 1rem; }
-.rule .hairline { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(150, 180, 230, 0.18), transparent); }
+.rule .hairline { flex: 1; height: 1px; background: rgb(var(--px-on) / 0.14); }
 
 /* === Permanence callout ================================================= */
 
@@ -564,7 +598,7 @@ code {
   word-break: break-all;
   border-radius: var(--r-sm);
   border: 1px solid rgb(var(--px-on) / 0.08);
-  background: rgb(var(--px-scrim) / 0.4);
+  background: var(--px-elevated);
   padding: 0.2em 0.45em;
   color: var(--px-cyan-light);
 }
@@ -583,13 +617,13 @@ code {
   font-family: var(--font-display), sans-serif;
   font-size: 1rem;
   font-weight: 600;
-  color: #02101f;
+  color: var(--px-bg);
   cursor: pointer;
   border: none;
   border-radius: var(--r-sm);
   padding: 1rem 1.4rem;
-  background-image: linear-gradient(120deg, #8ef2ff 0%, #4da2ff 45%, #6b8bff 100%);
-  box-shadow: 0 12px 34px -12px rgba(77, 162, 255, 0.9);
+  background: var(--px-accent);
+  box-shadow: none;
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 /* `.go` is full-width by design, which is right inside a card and wrong for a pair of buttons
@@ -625,7 +659,7 @@ code {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgb(var(--px-on) / 0.6), transparent);
+  background: none;
   transform: translateX(-120%) skewX(-18deg);
   transition: transform 700ms var(--ease);
   pointer-events: none;
@@ -684,7 +718,7 @@ code {
   justify-content: center;
   border-radius: var(--r-sm);
   border: 1px solid rgb(var(--px-on) / 0.08);
-  background: rgb(var(--px-scrim) / 0.4);
+  background: var(--px-elevated);
   transition: transform 0.5s var(--ease);
 }
 .stack a:hover .icon { transform: scale(1.1); }
@@ -739,7 +773,7 @@ dd { margin: 0; font-size: 0.9375rem; }
 .stat .v.big { font-size: 1.5rem; letter-spacing: -0.02em; color: var(--px-ink); }
 
 .bar-track { height: 0.6rem; border-radius: var(--r-pill); background: rgb(var(--px-on) / 0.07); overflow: hidden; margin-top: 0.35rem; }
-.bar-fill { height: 100%; border-radius: var(--r-pill); background-image: linear-gradient(90deg,var(--px-cyan-light),var(--px-accent) 55%,var(--px-violet)); transition: width .6s var(--ease); }
+.bar-fill { height: 100%; border-radius: var(--r-pill); background-image: none; background-color: var(--px-accent); transition: width .6s var(--ease); }
 
 /* Question */
 .question { display: grid; gap: 1rem; }
@@ -831,7 +865,7 @@ dd { margin: 0; font-size: 0.9375rem; }
 .site-header::after {
   content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 1px; z-index: -1; opacity: 0;
   transition: opacity .5s var(--ease);
-  background: linear-gradient(90deg, transparent, rgba(77,162,255,.45) 22%, rgba(140,190,255,.55) 50%, rgba(77,162,255,.45) 78%, transparent);
+  background: rgb(var(--px-on) / 0.25);
 }
 .site-header.lifted::after { opacity: 1; }
 
@@ -992,7 +1026,7 @@ main { padding-top: 1.5rem; }
 .rpromoter { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--px-cyan); }
 .rprize { font-size: 0.875rem; color: var(--px-muted); line-height: 1.5; }
 .rbar { height: 4px; border-radius: var(--r-pill); background: rgba(150,180,230,0.14); overflow: hidden; }
-.rbar > span { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--px-accent), var(--px-cyan)); }
+.rbar > span { display: block; height: 100%; border-radius: var(--r-pill); background: var(--px-accent); }
 .rmeta, .rfoot { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.8rem; color: var(--px-muted); }
 .rmeta b, .rfoot em { color: var(--px-text); font-style: normal; font-weight: 600; }
 .rfoot { border-top: 1px solid var(--px-border); padding-top: 0.6rem; margin-top: 0.15rem; }
@@ -1074,42 +1108,61 @@ main { padding-top: 1.5rem; }
 }
 .homeart { width: 100%; max-width: 38rem; height: auto; margin: 0.25rem auto 0; display: block; }
 
-/* Three beats in the order the contract runs them: entries settle, the seal closes, one is
-   picked. Each element carries its own delay so the sequence reads as cause and effect. */
-.da-ticket { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.da-seal { stroke-dasharray: 4 9; stroke-dashoffset: 754; opacity: 0; }
-.da-pick { stroke-dasharray: 90; stroke-dashoffset: 90; opacity: 0; }
-.da-core { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.da-core-disc { fill: var(--px-art-core); }
-.da-glow { opacity: 0; }
-.da-core-label {
-  fill: var(--px-cyan-light); font-size: 10px; letter-spacing: 2.4px;
+/* The Manifest's three beats, in the order the contract runs them: rows post, the sheet
+   seals, the beacon stops and one row is receipted. Each element carries its own delay so the
+   sequence reads as cause and effect; reduced motion gets the final frame, which is the state
+   that carries the meaning. */
+.dm-row { opacity: 0; }
+.dm-border { stroke-dasharray: 968; stroke-dashoffset: 968; }
+.dm-sealtab { opacity: 0; }
+.dm-gauge { opacity: 0; }
+.dm-tick { opacity: 0; }
+.dm-leader { opacity: 0; }
+.dm-winfill { opacity: 0; }
+.dm-stamp { opacity: 0; }
+.dm-badge { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.dm-index {
+  fill: var(--px-faint); font-size: 11px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+.dm-tab-text {
+  fill: var(--px-muted); font-size: 7px; letter-spacing: 1.6px;
   font-family: var(--font-display), ui-sans-serif, sans-serif;
 }
-.da-core-num {
-  fill: var(--px-ink); font-size: 23px; font-weight: 600;
+.dm-badge-label {
+  fill: var(--px-faint); font-size: 8px; letter-spacing: 2px;
   font-family: var(--font-display), ui-sans-serif, sans-serif;
+}
+.dm-badge-num {
+  fill: var(--px-ink); font-size: 18px; font-weight: 500;
+  font-family: var(--font-mono), ui-monospace, monospace;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .da-ticket { animation: da-settle 0.5s var(--ease) forwards; animation-delay: calc(var(--i) * 0.07s); }
-  .da-seal   { animation: da-seal 1.1s var(--ease) 0.7s forwards; }
-  .da-pick   { animation: da-pick 0.45s var(--ease) 1.85s forwards; }
-  .da-core   { animation: da-core 0.5s var(--ease) 2.0s forwards; }
-  .da-glow   { animation: da-glow 0.9s ease-out 2.1s forwards; }
-  .da-ticket-win rect:first-of-type { animation: da-lit 0.5s var(--ease) 2.1s both; }
+  .dm-row     { animation: dm-post 0.4s var(--ease) forwards; animation-delay: calc(var(--i) * 0.06s); }
+  .dm-border  { animation: dm-drawn 0.6s var(--ease) 0.9s forwards; }
+  .dm-sealtab { animation: dm-appear 0.3s var(--ease) 1.3s forwards; }
+  .dm-gauge   { animation: dm-appear 0.4s var(--ease) 0.2s forwards; }
+  .dm-tick    { animation: dm-appear 0.3s var(--ease) 0.3s forwards, dm-travel 0.7s var(--ease) 1.5s forwards; }
+  .dm-leader  { animation: dm-appear 0.35s var(--ease) 2.0s forwards; }
+  .dm-winfill { animation: dm-appear 0.3s var(--ease) 2.2s forwards; }
+  .dm-stamp   { animation: dm-appear 0.25s var(--ease) 2.3s forwards; }
+  .dm-winindex { animation: dm-green 0.3s var(--ease) 2.2s forwards; }
+  .dm-badge   { animation: dm-core 0.5s var(--ease) 1.9s forwards; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .da-ticket, .da-core { opacity: 1; }
-  .da-seal, .da-pick, .da-glow { opacity: 1; stroke-dashoffset: 0; }
+  .dm-row, .dm-sealtab, .dm-gauge, .dm-tick, .dm-leader, .dm-winfill, .dm-stamp, .dm-badge { opacity: 1; }
+  .dm-border { stroke-dashoffset: 0; }
+  .dm-tick { transform: translateY(132px); }
+  .dm-winindex { fill: var(--px-prize); }
 }
 
-@keyframes da-settle { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
-@keyframes da-seal   { from { stroke-dashoffset: 754; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
-@keyframes da-pick   { from { stroke-dashoffset: 90; opacity: 0; } to { stroke-dashoffset: 0; opacity: 0.75; } }
-@keyframes da-core   { from { opacity: 0; transform: scale(0.82); } 70% { transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
-@keyframes da-glow   { from { opacity: 0; } to { opacity: 1; } }
-@keyframes da-lit    { from { filter: brightness(2.2); } to { filter: none; } }
+@keyframes dm-post   { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes dm-drawn  { to { stroke-dashoffset: 0; } }
+@keyframes dm-appear { to { opacity: 1; } }
+@keyframes dm-travel { to { transform: translateY(132px); } }
+@keyframes dm-green  { to { fill: var(--px-prize); } }
+@keyframes dm-core   { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
 
 /* === Bands ============================================================== */
 
@@ -1144,7 +1197,7 @@ main { padding-top: 1.5rem; }
 .ccard > a {
   position: relative; display: flex; flex-direction: column; gap: 0.7rem; height: 100%;
   padding: 1.35rem 1.4rem 1.2rem; border-radius: var(--r-lg);
-  border: 1px solid var(--edge); background: linear-gradient(to bottom, rgba(18,27,46,0.9), rgba(13,20,36,0.94));
+  border: 1px solid var(--edge); background: var(--px-panel);
   text-decoration: none; color: inherit; box-shadow: var(--shadow-panel);
   transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
@@ -1180,7 +1233,7 @@ main { padding-top: 1.5rem; }
 .ccard.live .cbadge.soon ~ * .cclock b { color: var(--px-gold); }
 
 .cprogress { height: 5px; border-radius: var(--r-pill); background: rgba(150,180,230,0.12); overflow: hidden; }
-.cprogress > span { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--px-accent), var(--px-cyan)); }
+.cprogress > span { display: block; height: 100%; border-radius: var(--r-pill); background: var(--px-accent); }
 .cstats {
   display: flex; justify-content: space-between; gap: 0.75rem;
   font-size: 0.8rem; color: var(--px-muted);
@@ -1200,20 +1253,19 @@ main { padding-top: 1.5rem; }
 .ccard > a:hover .cgo i { transform: translateX(4px); }
 
 /* The result is the interesting thing this product makes, so it gets the weight. */
-.ccard.result > a { background: linear-gradient(to bottom, rgba(16,30,30,0.9), rgba(11,20,26,0.94)); }
+.ccard.result > a { background: var(--px-panel); }
 .ccard.result > a:hover { border-color: rgba(61,220,151,0.45); }
 .cwin { display: grid; gap: 0.1rem; justify-items: start; padding: 0.2rem 0 0.1rem; }
 .cwin-label { font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--px-faint); }
 .cwin-num {
   font-family: var(--font-display), sans-serif; font-size: 3rem; font-weight: 600;
   line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #8ef2ff, #3ddc97);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--px-prize);
 }
 .cwin-of { font-size: 0.8rem; color: var(--px-muted); }
 .cwinner { margin: 0; font-size: 0.85rem; color: var(--px-muted); }
 .cwinner code { color: var(--px-prize); }
-.ccard.refunded > a { background: linear-gradient(to bottom, rgba(30,24,18,0.86), rgba(16,14,12,0.92)); }
+.ccard.refunded > a { background: var(--px-panel); }
 .ccard.refunded .cbadge.done { border-color: rgba(255,176,32,0.4); color: var(--px-gold); }
 
 /* === How a draw works =================================================== */
@@ -1226,7 +1278,7 @@ main { padding-top: 1.5rem; }
 .steplist li {
   display: grid; gap: 0.4rem; align-content: start;
   padding: 1.25rem 1.3rem; border-radius: var(--r-md);
-  border: 1px solid var(--edge); background: rgba(13,20,36,0.62);
+  border: 1px solid var(--edge); background: var(--px-panel);
 }
 .stepnum {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1301,10 +1353,10 @@ main { padding-top: 1.5rem; }
 }
 [data-dapp-kit] button[class*='variant_primary'],
 button[data-dapp-kit][class*='variant_primary'] {
-  background-image: linear-gradient(120deg, #8ef2ff 0%, #4da2ff 45%, #6b8bff 100%);
-  color: #02101f;
+  background: var(--px-accent);
+  color: var(--px-bg);
   font-weight: 600;
-  box-shadow: 0 10px 28px -14px rgba(77, 162, 255, 0.9);
+  box-shadow: none;
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 [data-dapp-kit] button[class*='variant_primary']:hover,
@@ -1325,7 +1377,7 @@ button[data-dapp-kit][class*='variant_primary']:hover {
 .panel.proof { display: grid; gap: 0.7rem; }
 .panel.proof.holds {
   border-color: rgba(61, 220, 151, 0.32);
-  background: linear-gradient(to bottom, rgba(16, 34, 27, 0.8), rgba(13, 20, 36, 0.92));
+  background: var(--px-panel);
 }
 .panel.proof h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; }
 .panel.proof .label { color: var(--px-prize); }
@@ -1460,9 +1512,9 @@ button[data-dapp-kit][class*='variant_primary']:hover {
 /* Alpha is nominal, not what lands. A 90px blur spreads a 480px disc across roughly 660px, so
    peak opacity on screen is a fraction of the value written here — the earlier 0.22 read as
    almost nothing. These are tuned by what the composite looks like, not by what the number says. */
-.herobackdrop-a { left: -4%; top: -34%; background: rgba(77, 162, 255, 0.50);  filter: blur(90px); }
-.herobackdrop-b { left: 56%; top: -12%; background: rgba(139, 107, 255, 0.45); filter: blur(95px); }
-.herobackdrop-c { left: 22%; top: 38%;  background: rgba(61, 220, 151, 0.30);  filter: blur(100px); }
+.herobackdrop-a { left: -4%; top: -34%; background: rgb(var(--px-on) / 0.05); filter: blur(90px); }
+.herobackdrop-b { left: 56%; top: -12%; background: rgb(36 81 179 / 0.10); filter: blur(95px); }
+.herobackdrop-c { display: none; }
 
 /* The top glow stays: it is what lifts the headline off the page ground, and it is the one part
    of this layer shared with projectxprotocol.dev by exact value. */
@@ -1471,7 +1523,7 @@ button[data-dapp-kit][class*='variant_primary']:hover {
   width: min(70rem, 100vw); height: 38rem;
   max-width: none; max-height: none;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(77, 162, 255, 0.18), transparent 72%);
+  background: none;
   border-radius: 0;
 }
 
@@ -1555,8 +1607,7 @@ button[data-dapp-kit][class*='variant_primary']:hover {
   gap: 1rem;
   padding: 1.25rem 1.1rem 1.1rem;
   border-radius: var(--r-md);
-  background: radial-gradient(60% 60% at 50% 42%, rgba(61, 220, 151, 0.07), transparent 70%),
-    var(--px-art-well);
+  background: var(--px-art-well);
   box-shadow: inset 0 1px 0 0 rgb(var(--px-on) / 0.04);
 }
 
@@ -1958,3 +2009,467 @@ button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
 .decided { margin-top: 1.25rem; }
 .decided summary { cursor: pointer; color: var(--px-muted); font-size: 0.875rem; }
 .decided-row { opacity: 0.85; margin-top: 0.75rem; }
+
+/* === The Settlement Layer craft pass ==================================================
+   The flip changed values; this block adds the furniture that makes the identity read as
+   designed rather than merely un-glowed: the escrow rail, the contract bar, seal-style
+   labels, dotted-leader stat rows, and a type scale with more conviction. It sits at the
+   end of the file so its overrides win by order, not by specificity contests. */
+
+/* -- Type conviction ------------------------------------------------------------------ */
+.hero h1, .homehero h1 { font-weight: 700; letter-spacing: -0.035em; }
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--px-accent);
+}
+.bandhead h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.025em; }
+.panel .label, .label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--px-muted);
+}
+
+/* -- The contract bar ----------------------------------------------------------------- */
+.contractbar {
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  padding: 0.3rem 1rem;
+  border-top: 1px solid var(--edge);
+  background: var(--px-elevated);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; letter-spacing: 0.04em;
+}
+.cb-seal {
+  color: var(--px-prize);
+  border: 1px solid var(--px-prize);
+  border-radius: var(--r-pill);
+  padding: 0 0.45rem;
+  text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.62rem;
+  line-height: 1.5;
+}
+.cb-addr { color: var(--px-muted); text-decoration: none; }
+.cb-addr:hover { color: var(--px-accent); }
+@media (max-width: 640px) { .contractbar { display: none; } }
+
+/* -- The escrow rail ------------------------------------------------------------------ */
+.rail { display: flex; align-items: stretch; margin-top: 1.4rem; max-width: 33rem; }
+.rail-node {
+  display: grid; align-content: center; justify-items: center; gap: 0.1rem;
+  border: 1px solid var(--px-border); border-radius: var(--r-sm);
+  background: var(--px-panel);
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--px-text); text-align: center; white-space: nowrap;
+}
+.rail-node small {
+  font-size: 0.58rem; letter-spacing: 0.08em; color: var(--px-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+.rail-contract { border: 1.5px solid var(--px-accent); padding: 0.65rem 1.1rem; }
+.rail-contract small { color: var(--px-prize); font-weight: 500; }
+.rail-link { flex: 1 1 2rem; min-width: 1.2rem; position: relative; }
+.rail-link::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%;
+  border-top: 1px dashed var(--px-muted);
+}
+.rail-link::after {
+  content: ''; position: absolute; right: 0; top: 50%;
+  width: 5px; height: 5px; transform: translateY(-50%) rotate(45deg);
+  border-top: 1.5px solid var(--px-muted); border-right: 1.5px solid var(--px-muted);
+}
+@media (max-width: 400px) { .rail-node { padding: 0.5rem 0.55rem; font-size: 0.64rem; } }
+
+/* -- Buttons with conviction ---------------------------------------------------------- */
+.go {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+  letter-spacing: 0.01em;
+}
+.go.ghost { border: 1px solid var(--px-accent); color: var(--px-accent); background: transparent; }
+.go.ghost:hover { background: rgba(36, 81, 179, 0.07); }
+
+/* -- Panels as ruled cells ------------------------------------------------------------ */
+.panel { border: 1px solid var(--px-border); }
+.panel.empty {
+  border: 1px dashed var(--px-border);
+  background: transparent;
+}
+.panel.empty h2 {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-muted); font-weight: 500;
+}
+
+/* -- Stats as ledger lines ------------------------------------------------------------ */
+.stat { position: relative; }
+.stat .k {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-muted);
+}
+.stat .v {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* -- Wordmark device ------------------------------------------------------------------ */
+/* The rule ends where the variable begins: a hairline under "Project", stopping dead at the X,
+   which keeps the custody accent. */
+.wordmark b { position: relative; }
+.wordmark b i, .wordmark i { color: var(--px-accent); font-style: normal; }
+.wordmark b::after {
+  content: ''; position: absolute; left: 0; right: 0.72em; bottom: -2px;
+  border-bottom: 1px solid var(--px-border);
+}
+
+/* -- Header: solid ground, ruled edge ------------------------------------------------- */
+.site-header.lifted { border-bottom: 1px solid var(--edge); }
+
+/* -- The proof strip and the dictionary voice ----------------------------------------- */
+/* Figures with sources, in the register weir.social set for the estate: a large mono value
+   over a small label that names where the number came from. */
+.proofstrip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1px; margin: 1.6rem 0 0; padding: 0;
+  background: var(--px-border);
+  border: 1px solid var(--px-border);
+  max-width: 40rem;
+}
+.proof { display: grid; gap: 0.3rem; margin: 0; padding: 1rem 1.1rem; background: var(--px-panel); }
+.proof dd {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 2rem; font-weight: 500; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--px-ink);
+}
+.proof dt {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--px-muted); line-height: 1.5;
+}
+
+.defn {
+  max-width: 34rem; margin: 0 auto; padding: 0.4rem 0 0.2rem;
+  border-left: 2px solid var(--px-accent);
+  padding-left: 1.2rem;
+}
+.defn-word {
+  margin: 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.05rem; color: var(--px-ink); letter-spacing: 0.02em;
+}
+.defn-word i { color: var(--px-muted); font-style: italic; }
+.defn-body { margin: 0.3rem 0 0; color: var(--px-muted); font-size: 0.95rem; line-height: 1.65; max-width: 55ch; }
+
+/* === The lower-half pass: strata, ledger rows, receipts, manifest ====================
+   The scroll alternates ground instead of repeating panels: bare ledger ground, then a
+   full-bleed inverted band, bare again, a panel band for receipts, one compressed manifest
+   breath, and the footer rules the page off. Direction: design/settlement lower-half spec. */
+
+:root { --px-sect: 6rem; --px-band: 5rem; }
+.home { gap: var(--px-sect); }
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--px-muted);
+}
+.closer {
+  margin: 1.6rem 0 0; text-align: right;
+  font-size: 0.95rem; color: var(--px-text);
+}
+
+/* -- 1. The open ledger line ---------------------------------------------------------- */
+.openledger { display: grid; gap: 1.1rem; }
+.ol-row { display: flex; align-items: baseline; gap: 0.8rem; }
+.ol-k, .ol-v {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.05rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.ol-k { color: var(--px-ink); }
+.ol-v { color: var(--px-muted); }
+.ol-dots { flex: 1; border-bottom: 1px dotted var(--px-border); transform: translateY(-0.3em); min-width: 3rem; }
+.ol-note { margin: 0; max-width: 52ch; }
+.ol-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.ol-last { display: grid; gap: 0.25rem; text-decoration: none; }
+.ol-last-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 2.4rem; line-height: 1; color: var(--px-prize);
+  font-variant-numeric: tabular-nums;
+}
+.ol-last-src {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--px-faint);
+}
+.ol-last:hover .ol-last-src { color: var(--px-accent); }
+.ol-foot .go { width: auto; }
+
+/* -- 2. Steps: three nodes on one rail ------------------------------------------------ */
+.steplist { position: relative; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding-top: 0.2rem; }
+.steplist::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 2.05rem;
+  border-top: 1px solid var(--px-border);
+}
+.steplist li { border: none; background: none; padding: 0; display: grid; gap: 0.55rem; align-content: start; position: relative; }
+.stepnum {
+  width: auto; height: auto; border: none; border-radius: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem; color: var(--px-accent); letter-spacing: 0.08em;
+  display: block;
+}
+.stepnum::after {
+  content: ''; display: block; width: 8px; height: 8px;
+  background: var(--px-accent); margin-top: 0.55rem;
+}
+@media (max-width: 700px) {
+  .steplist { grid-template-columns: 1fr; }
+  .steplist::before { display: none; }
+}
+
+/* -- 3+4. The ink band: organiser pitch with the fee moment --------------------------- */
+/* Inverted stratum in both themes: ink on the paper theme, paper on the ink theme — the
+   contrast band is the point, and tokens keep it legible either way. */
+.inkband {
+  margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%);
+  background: var(--px-ink); color: var(--px-bg);
+  padding-block: var(--px-band);
+  border-block: 1px solid var(--px-border);
+}
+.inkband-inner {
+  display: grid; grid-template-columns: 7fr 5fr; gap: 3rem; align-items: start;
+  max-width: 60rem; margin-inline: auto;
+}
+.inkband .kicker { color: var(--px-bg); opacity: 0.55; }
+.inkband h2 { color: var(--px-bg); font-size: 1.9rem; letter-spacing: -0.025em; margin: 0.7rem 0 0; }
+.inkband-copy p:not(.kicker) { color: var(--px-bg); opacity: 0.78; max-width: 52ch; }
+.inkband .go { background: var(--px-bg); color: var(--px-ink); }
+.inkband .go.ghost { background: transparent; border-color: currentColor; color: var(--px-bg); }
+.feeproof { border-left: 2px solid var(--px-accent); padding-left: 1.4rem; }
+.fee-num {
+  margin: 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 4.5rem; font-weight: 500; line-height: 1; color: var(--px-bg);
+  font-variant-numeric: tabular-nums;
+}
+.fee-src {
+  margin: 0.6rem 0 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-bg); opacity: 0.6; line-height: 1.6;
+}
+@media (max-width: 760px) { .inkband-inner { grid-template-columns: 1fr; } .fee-num { font-size: 3.2rem; } }
+
+/* -- 5. Guarantees: the numbered ledger ----------------------------------------------- */
+.panel.guarantee { border: none; background: transparent; padding: 0; box-shadow: none; }
+.guarantees { list-style: none; margin: 1.8rem 0 0; padding: 0; counter-reset: gx; }
+.guarantees li {
+  counter-increment: gx;
+  display: grid; grid-template-columns: 6rem 1fr; gap: 1rem;
+  border-top: 1px solid var(--px-border);
+  padding-block: 1.7rem; margin: 0;
+}
+.guarantees li:last-child { border-bottom: 1px solid var(--px-border); }
+.guarantees li::before {
+  content: '0' counter(gx);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 3.4rem; font-weight: 300; line-height: 0.9;
+  color: var(--px-faint); opacity: 0.55;
+}
+.guarantees li b { display: block; font-family: var(--font-display), sans-serif; font-size: 1rem; color: var(--px-text); margin-bottom: 0.25rem; }
+@media (max-width: 560px) { .guarantees li { grid-template-columns: 3rem 1fr; } .guarantees li::before { font-size: 1.8rem; } }
+
+/* -- 6. Results: settlement receipts on a panel band ---------------------------------- */
+.band.results-band {
+  margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%);
+  background: var(--px-panel); border-block: 1px solid var(--px-border);
+  padding-block: var(--px-band);
+}
+.band.results-band .bandhead { max-width: 60rem; margin-inline: auto; }
+.band.results-band > :not(.bandhead) { max-width: 60rem; margin-inline: auto; }
+.ccard.result > a { background: var(--px-elevated); }
+
+/* -- 7. The manifest ------------------------------------------------------------------ */
+.manifest { padding-block: 0.4rem; text-align: center; position: relative; }
+.manifest::before, .manifest::after {
+  content: ''; position: absolute; left: 15%; right: 15%;
+  border-top: 1px solid var(--px-border);
+}
+.manifest::before { top: -1.2rem; }
+.manifest::after { bottom: -1.2rem; }
+.manifest p {
+  margin: 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--px-muted);
+  line-height: 2;
+}
+.manifest .m-k { color: var(--px-faint); }
+.manifest .m-sep { color: var(--px-faint); }
+.manifest a { color: var(--px-muted); text-decoration: none; }
+.manifest a:hover { color: var(--px-text); text-decoration: underline; }
+
+/* -- 8. The closing seal -------------------------------------------------------------- */
+.footseal {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  margin: 3rem 0; padding: 0.35rem 0.9rem; width: fit-content; margin-inline: auto;
+  border: 1px solid var(--px-border); border-radius: var(--r-pill);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--px-muted);
+}
+.footseal-glyph { width: 6px; height: 6px; background: var(--px-accent); display: inline-block; }
+.sitefoot, footer.sitefoot { border-bottom: 2px solid var(--px-accent); }
+
+/* -- Articles, FAQ rows, and the comparison table ------------------------------------- */
+.article .hero h1 { font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.6rem); max-width: 24ch; }
+.faq details, .article details { border-top: 1px solid var(--px-border); padding: 0.9rem 0; }
+.faq details:last-of-type, .article details:last-of-type { border-bottom: 1px solid var(--px-border); }
+.faq summary, .article summary {
+  cursor: pointer; font-family: var(--font-display), sans-serif;
+  font-weight: 600; font-size: 0.98rem; color: var(--px-text);
+}
+.faq summary::marker, .article summary::marker { color: var(--px-accent); }
+.faq details p, .article details p { margin: 0.6rem 0 0; color: var(--px-muted); font-size: 0.92rem; max-width: 62ch; }
+.tablewrap { overflow-x: auto; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 1rem; }
+table.cmp th, table.cmp td { border: 1px solid var(--px-border); padding: 0.65rem 0.8rem; text-align: left; vertical-align: top; }
+table.cmp thead th {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--px-muted);
+  background: var(--px-elevated);
+}
+table.cmp tbody th { font-weight: 500; color: var(--px-muted); background: var(--px-elevated); font-size: 0.84rem; }
+table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
+
+/* === The locked direction ============================================================
+   Built once to the arbiter's ruling of 2026-08-26; structural restaging after this point
+   needs a written business reason. Motion is entrance-only, CSS-owned, and flattened
+   wholesale by prefers-reduced-motion. No atmosphere effects — restraint is the family
+   identity, held long enough to become one. */
+
+.home.locked { gap: 0; }
+.home.locked > .moment {
+  min-height: 88svh;
+  display: grid; align-content: center;
+  padding-block: clamp(5rem, 12vh, 9rem);
+}
+.home.locked > .band, .home.locked > .openledger, .home.locked > .inkband, .home.locked > .error {
+  margin-block: clamp(3rem, 8vh, 6rem);
+}
+.home.locked > .manifest { margin-block: 4rem 2rem; }
+
+/* Entrances: marked by the server, stamped by the observer, owned by the stylesheet. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] { opacity: 0; transform: translateY(26px); }
+  [data-reveal][data-in] {
+    opacity: 1; transform: none;
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .hero[data-reveal], .homehero-copy[data-reveal] { transform: none; }
+}
+
+/* Screen 2 — the rail as the subject. */
+.railscreen { text-align: center; justify-items: center; }
+.railscreen h2 { font-size: clamp(1.5rem, 3.4vw, 2.4rem); letter-spacing: -0.03em; margin: 0.7rem 0 0; }
+.railscreen .rail { margin-top: 2.6rem; max-width: 44rem; width: 100%; }
+.rail-large .rail-node { padding: 0.9rem 1.4rem; font-size: 0.84rem; }
+.rail-large .rail-contract { padding: 1.05rem 1.7rem; }
+.railcaption { max-width: 46ch; margin: 1.6rem auto 0; }
+
+/* Screen 3 — the draw performs. Sticky with script; a plain labelled figure without. */
+.scene { height: 220vh; }
+.scene-stick {
+  position: sticky; top: 0; min-height: 100svh;
+  display: grid; align-content: center; justify-items: center; gap: 1.4rem;
+  text-align: center;
+}
+.scene-art { width: min(56vh, 88vw); max-width: 26rem; }
+.scene-captions { display: grid; min-height: 2.2rem; }
+.scene-caption {
+  grid-area: 1 / 1; margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-text);
+  opacity: 0; transition: opacity 0.3s var(--ease);
+}
+.scene[data-phase='1'] .scene-caption[data-caption='1'],
+.scene[data-phase='2'] .scene-caption[data-caption='2'],
+.scene[data-phase='3'] .scene-caption[data-caption='3'] { opacity: 1; }
+/* No script, or reduced motion: the scene is a static figure with all three captions. */
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: auto; }
+  .scene-stick { position: static; min-height: 0; padding-block: 4rem; }
+  .scene-caption { opacity: 1; position: static; }
+  .scene-captions { display: flex; gap: 1.6rem; flex-wrap: wrap; justify-content: center; }
+}
+.scene:not([data-phase]) .scene-caption { opacity: 1; position: static; }
+.scene:not([data-phase]) .scene-captions { display: flex; gap: 1.6rem; flex-wrap: wrap; justify-content: center; }
+.scene-skip {
+  font-size: 0.85rem; color: var(--px-muted); text-decoration: none;
+}
+.scene-skip:hover { color: var(--px-accent); }
+
+/* Screen 4 — the receipt. */
+.receiptscreen { justify-items: center; text-align: center; }
+.receipt {
+  width: min(40rem, 100%); margin-top: 1.8rem; text-align: left;
+  border: 1px solid var(--px-border); border-radius: var(--r-sm);
+  background: var(--px-panel); padding: 1.6rem 1.8rem;
+  display: grid; gap: 1.1rem;
+}
+.receipt header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--px-border); padding-bottom: 0.8rem; }
+.receipt-k {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--px-muted);
+}
+.receipt-org { font-size: 0.9rem; color: var(--px-text); font-weight: 500; }
+.receipt-num {
+  margin: 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(3rem, 8vw, 4.5rem); line-height: 1; color: var(--px-prize);
+  font-variant-numeric: tabular-nums;
+}
+.receipt-rows { display: grid; gap: 0.1rem; }
+.receipt-rows li { display: flex; align-items: baseline; gap: 0.7rem; font-size: 0.9rem; }
+.receipt-rows li > span:first-child { color: var(--px-muted); flex-shrink: 0; }
+.receipt-rows .dots { flex: 1; border-bottom: 1px dotted var(--px-border); transform: translateY(-0.25em); min-width: 2rem; }
+.receipt-rows .val { font-family: var(--font-mono), ui-monospace, monospace; color: var(--px-text); text-align: right; }
+.receipt footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--px-border); padding-top: 0.9rem; flex-wrap: wrap; }
+.receipt-seal {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-prize); border: 1px solid var(--px-prize); border-radius: var(--r-pill);
+  padding: 0.2rem 0.7rem;
+}
+.receipt footer a { font-size: 0.88rem; }
+.ghostlink { margin-top: 1.4rem; font-size: 0.88rem; color: var(--px-muted); text-decoration: none; }
+.ghostlink:hover { color: var(--px-accent); }
+
+/* Screen 5 — the collapse-when-empty rule. */
+.openledger.collapsed { display: grid; gap: 1.4rem; justify-items: start; }
+.openledger.collapsed .go { width: auto; }
+
+/* Screen 6 — the guarantee. */
+.guaranteescreen { justify-items: center; text-align: center; }
+.g-sentence {
+  font-size: clamp(1.7rem, 4.4vw, 3.1rem); letter-spacing: -0.03em;
+  max-width: 22ch; text-wrap: balance; margin: 0;
+}
+.g-chips { list-style: none; margin: 2.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.g-chips a {
+  display: inline-block; padding: 0.45rem 0.9rem;
+  border: 1px solid var(--px-border); border-radius: var(--r-pill);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--px-muted); text-decoration: none;
+}
+.g-chips a:hover { border-color: var(--px-accent); color: var(--px-accent); }
+
+/* -- Migration unifier: every page label speaks the kicker register ------------------- */
+/* .promoter and .eyebrow predate the locked system; styling them AS kickers migrates the
+   competition, verify, apply and results pages in one move, with their markup untouched. */
+.promoter, .eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--px-muted);
+}
+.promoter strong { color: var(--px-text); font-weight: 500; }
+.hero .eyebrow { color: var(--px-accent); }

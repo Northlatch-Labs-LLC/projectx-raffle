@@ -3,15 +3,24 @@
 import { memo } from 'react';
 
 /**
- * The homepage illustration: entries settle, the list seals, a number arrives.
+ * The homepage illustration: a manifest of entries, sealed, and one row receipted.
  *
- * It performs the mechanism rather than decorating the page — three beats in the order the
- * contract runs them, once on load. Deliberately literal: the tickets are a ring of equal
- * weights, the dashed circle is the seal closing over them, and exactly one is lit at the end.
+ * The first version performed the mechanism as a prize wheel — tickets orbiting a glowing ring.
+ * The geometry was honest but the vocabulary was a casino's, and this identity is a clearing
+ * house's. Same three beats in the same contract order, redrawn as settlement machinery: entries
+ * post as rows on a ledger sheet, the sheet's border closes and takes a SEALED tab, and the
+ * beacon — the instrument on the right that stands for the network's randomness — travels its
+ * gauge and stops at one row, which fills confirmed green and takes a stamp.
  *
- * All motion is CSS on classed elements (see globals.css) so `prefers-reduced-motion` can drop
- * the whole sequence to its final frame, which is the state that carries the meaning anyway.
+ * Every colour is a token reference so both themes get the drawing for free, and the only green
+ * on the sheet is the winning row — chain-state colour on a chain-decided fact. All motion is
+ * CSS on classed elements (see globals.css); `prefers-reduced-motion` drops the sequence to its
+ * final frame, which is the state that carries the meaning anyway.
  */
+const ROWS = [0, 1, 2, 3, 4, 5, 6, 7];
+const WINNER = 4; // row "05" — the beacon stops here
+const rowY = (i: number) => 44 + i * 32;
+
 function DrawArtImpl({
   className,
   drawNumber = null,
@@ -21,121 +30,98 @@ function DrawArtImpl({
    * How many competitions this platform has created, read from the Platform object.
    *
    * `null` means not read yet, and renders as no number at all rather than a placeholder — a
-   * figure nobody read must never be shown in the shape of one that was. The previous version
-   * hard-coded `#4`, which looked exactly like a result and was not one.
+   * figure nobody read must never be shown in the shape of one that was.
    */
   drawNumber?: number | null;
 }) {
-  const tickets = [0, 1, 2, 3, 4, 5, 6, 7];
-  const winner = 4;
-  const angle = (i: number) => (i / tickets.length) * Math.PI * 2 - Math.PI / 2;
-
   return (
     <svg
       className={`drawart ${className ?? ''}`}
-      /* Cropped to the figure. The box was 640×340 while everything drawn sits inside a 280px
-         circle centred at (320,170) — over half the width was empty, which was invisible when the
-         art spanned the page and wasteful once it moved into a column beside the headline, where
-         the padding shrank the circle rather than the margins. 320 wide keeps 20px of air around
-         a 280px figure. Coordinates are unchanged; only the window onto them moved. */
-      viewBox="160 10 320 320"
+      viewBox="0 0 360 320"
       role="img"
       aria-label={
         drawNumber === null
-          ? 'Entries settle into a sealed list, and one is drawn from it'
-          : `Entries settle into a sealed list, and one is drawn from it. This platform has run ${drawNumber} draws.`
+          ? 'Entries post to a manifest, the list seals, and one row is receipted'
+          : `Entries post to a manifest, the list seals, and one row is receipted. This platform has run ${drawNumber} draws.`
       }
       xmlns="http://www.w3.org/2000/svg"
     >
-      <defs>
-        <linearGradient id="da-seal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#4da2ff" />
-          <stop offset="60%" stopColor="#3fd8f5" />
-          <stop offset="100%" stopColor="#8b6bff" />
-        </linearGradient>
-        <linearGradient id="da-win" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#8ef2ff" />
-          <stop offset="100%" stopColor="#3ddc97" />
-        </linearGradient>
-        <radialGradient id="da-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#3ddc97" stopOpacity="0.34" />
-          <stop offset="100%" stopColor="#3ddc97" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      <circle className="da-glow" cx="320" cy="170" r="140" fill="url(#da-glow)" />
-
-      {/* Beat 2: the seal closing. Drawn as a stroke so it can be animated as one. */}
-      <circle
-        className="da-seal"
-        cx="320"
-        cy="170"
-        r="120"
+      {/* The ledger sheet. The border is drawn on as beat two — the seal closing. */}
+      <rect x="12" y="20" width="204" height="280" fill="var(--px-panel)" stroke="none" />
+      <rect
+        className="dm-border"
+        x="12"
+        y="20"
+        width="204"
+        height="280"
         fill="none"
-        stroke="url(#da-seal)"
+        stroke="var(--px-border)"
         strokeWidth="1.5"
-        strokeDasharray="4 9"
-        strokeLinecap="round"
-        transform="rotate(-90 320 170)"
       />
-      <circle cx="320" cy="170" r="104" fill="none" stroke="rgba(150,180,230,0.12)" strokeWidth="1" />
 
-      {/* Beat 1: entries settling into equal positions. */}
-      {tickets.map((i) => {
-        const a = angle(i);
-        const x = 320 + Math.cos(a) * 104;
-        const y = 170 + Math.sin(a) * 104;
-        const won = i === winner;
-        // Position lives on the outer group as an SVG attribute; the animation lives on the
-        // inner one as a CSS transform. They cannot share an element — a CSS transform replaces
-        // the attribute outright, which collapsed every ticket onto the viewBox origin.
+      {/* Beat 1: entries post as rows — index, dotted leader, entry stub. */}
+      {ROWS.map((i) => {
+        const y = rowY(i);
+        const won = i === WINNER;
         return (
-          <g key={i} transform={`translate(${x} ${y}) rotate(${(a * 180) / Math.PI + 90})`}>
-          <g
-            className={`da-ticket ${won ? 'da-ticket-win' : ''}`}
-            style={{ '--i': i } as React.CSSProperties}
-          >
-            <rect
-              x="-20"
-              y="-13.5"
-              width="40"
-              height="27"
-              rx="5"
-              fill={won ? 'url(#da-win)' : 'rgba(18,27,46,0.96)'}
-              stroke={won ? 'none' : 'rgba(150,180,230,0.2)'}
-            />
-            <circle cx="-20" cy="0" r="3" fill="#05080f" />
-            <circle cx="20" cy="0" r="3" fill="#05080f" />
-            <rect x="-9" y="-4.5" width="18" height="2" rx="1"
-              fill={won ? 'rgba(5,8,15,0.6)' : 'rgba(157,171,196,0.45)'} />
-            <rect x="-9" y="1.5" width="11" height="2" rx="1"
-              fill={won ? 'rgba(5,8,15,0.4)' : 'rgba(157,171,196,0.26)'} />
-          </g>
+          <g key={i} className="dm-row" style={{ '--i': i } as React.CSSProperties}>
+            <line x1="12" y1={y + 16} x2="216" y2={y + 16} stroke="var(--px-border)" strokeOpacity="0.35" strokeWidth="1" />
+            <text x="24" y={y + 4} className={`dm-index ${won ? 'dm-winindex' : ''}`}>
+              {String(i + 1).padStart(2, '0')}
+            </text>
+            <line x1="52" y1={y} x2="176" y2={y} stroke="var(--px-border)" strokeWidth="1" strokeDasharray="1 4" />
+            <rect x="180" y={y - 6} width="20" height="12" fill="var(--px-panel)" stroke="var(--px-muted)" strokeWidth="1" />
+            <rect x="186" y={y - 0.75} width="8" height="1.5" fill="var(--px-muted)" />
+            {won && (
+              <>
+                {/* The receipt: the stub fills confirmed green and the row takes a stamp. */}
+                <rect className="dm-winfill" x="180" y={y - 6} width="20" height="12" fill="var(--px-prize)" />
+                <rect className="dm-stamp" x="205" y={y - 1.5} width="3" height="3" fill="var(--px-prize)" />
+              </>
+            )}
           </g>
         );
       })}
 
-      {/* Beat 3: the pick. The line is drawn from centre to the winning entry. */}
+      {/* Beat 2's tab: the sheet is sealed. */}
+      <g className="dm-sealtab">
+        <rect x="168" y="24" width="42" height="13" fill="var(--px-panel)" stroke="var(--px-border)" strokeWidth="1" />
+        <text x="189" y="33.5" textAnchor="middle" className="dm-tab-text">
+          SEALED
+        </text>
+      </g>
+
+      {/* The beacon: the network's randomness as an instrument, not a wheel. Its tick travels
+          the gauge and stops level with the winning row. */}
+      <line className="dm-gauge" x1="288" y1="40" x2="288" y2="228" stroke="var(--px-accent)" strokeWidth="1.5" />
+      <line className="dm-tick" x1="276" y1="40" x2="300" y2="40" stroke="var(--px-accent)" strokeWidth="1.5" />
+
+      {/* Beat 3: the connecting leader from the sealed sheet to the beacon's rest. */}
       <line
-        className="da-pick"
-        x1="320"
-        y1="170"
-        x2={320 + Math.cos(angle(winner)) * 82}
-        y2={170 + Math.sin(angle(winner)) * 82}
-        stroke="#3ddc97"
-        strokeWidth="1.5"
+        className="dm-leader"
+        x1="216"
+        y1={rowY(WINNER)}
+        x2="276"
+        y2={rowY(WINNER)}
+        stroke="var(--px-prize)"
+        strokeWidth="1"
+        strokeDasharray="1 4"
       />
 
-      <g transform="translate(320 170)">
-      <g className="da-core">
-        <circle r="46" className="da-core-disc" stroke="rgba(61,220,151,0.4)" strokeWidth="1.5" />
-        <text x="0" y={drawNumber === null ? 8 : -6} textAnchor="middle" className="da-core-label">
-          DRAW
-        </text>
-        {drawNumber !== null && (
-          <text x="0" y="20" textAnchor="middle" className="da-core-num">{drawNumber}</text>
-        )}
-      </g>
+      {/* The seal badge at the beacon's foot, carrying the platform's read draw count. */}
+      <g transform="translate(288 262)">
+        <g className="dm-badge">
+          <circle r="28" fill="var(--px-panel)" stroke="var(--px-ink)" strokeWidth="1.5" />
+          <circle r="22" fill="none" stroke="var(--px-ink)" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="1 3" />
+          <text x="0" y={drawNumber === null ? 4 : -5} textAnchor="middle" className="dm-badge-label">
+            DRAW
+          </text>
+          {drawNumber !== null && (
+            <text x="0" y="15" textAnchor="middle" className="dm-badge-num">
+              {drawNumber}
+            </text>
+          )}
+        </g>
       </g>
     </svg>
   );
