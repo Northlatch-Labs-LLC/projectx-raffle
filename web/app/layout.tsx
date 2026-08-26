@@ -2,14 +2,17 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Roboto, Roboto_Mono, Space_Grotesk } from 'next/font/google';
+import { Archivo, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import { Providers } from './providers';
 import { SITE_ORIGIN } from './site';
 import './globals.css';
 
-const roboto = Roboto({ subsets: ['latin'], weight: ['300', '400', '500', '700'], variable: '--font-roboto', display: 'swap' });
-const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
-const mono = Roboto_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+// The Settlement Layer type stack. The CSS variable names predate the identity and are referenced
+// 34 times in globals.css, so the families change under the names rather than the names changing:
+// --font-roboto carries the body face, --font-display the headings, --font-mono every figure.
+const roboto = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-roboto', display: 'swap' });
+const display = Archivo({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const SITE = SITE_ORIGIN;
 const TITLE = 'ProjectX Raffle — the draw happens in public';
@@ -47,8 +50,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#05080f',
-  colorScheme: 'dark',
+  themeColor: '#0e1726',
+  colorScheme: 'dark light',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

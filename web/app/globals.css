@@ -32,29 +32,37 @@
  * impression.
  */
 @theme {
-  --color-px-bg: #05080f;
-  --color-px-panel: #0d1424;
-  --color-px-elevated: #121b2e;
-  --color-px-border: #1c2740;
+  /* The Settlement Layer, dark ("ink") theme — a clearing house at night, not a casino.
+     The old palette's four decorative hues (cyan, cyan-light, violet, and a separate 200-step
+     accent) collapse into the custody blue family: the identity allows one accent, and green
+     and amber below are reserved for chain state. The token names stay because 109 component
+     rules reference them; the *values* converge, which is how a palette narrows without a
+     rewrite. */
+  --color-px-bg: #0e1726;
+  --color-px-panel: #141f31;
+  --color-px-elevated: #1c2837;
+  --color-px-border: #26334a;
 
-  --color-px-accent: #4da2ff;
-  --color-px-accent-200: #a5d0ff;
-  --color-px-cyan: #3fd8f5;
-  --color-px-cyan-light: #8ef2ff;
-  --color-px-violet: #8b6bff;
-  --color-px-prize: #3ddc97;
-  --color-px-gold: #ffb020;
-  --color-px-danger: #ff5c5c;
+  --color-px-accent: #7ea2ec;
+  --color-px-accent-200: #a5c0f2;
+  --color-px-cyan: #7ea2ec;
+  --color-px-cyan-light: #a5c0f2;
+  --color-px-violet: #7ea2ec;
+  --color-px-prize: #4cbb8a;
+  --color-px-gold: #e0a455;
+  --color-px-danger: #e5776f;
 
-  --color-px-text: #eef3fa;
-  --color-px-muted: #9dabc4;
-  --color-px-faint: #6b7a95;
+  --color-px-text: #e9eef4;
+  --color-px-muted: #8fa0b5;
+  --color-px-faint: #6e7e92;
 
   --ease-px: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --shadow-px-panel: 0 1px 0 0 rgb(var(--px-on) / 0.05) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.95);
-  --shadow-px-lift: 0 28px 70px -30px rgba(77, 162, 255, 0.55);
-  --shadow-px-neon: 0 0 24px -6px rgba(63, 216, 245, 0.55), 0 0 60px -20px rgba(139, 107, 255, 0.5);
+  /* The identity has no shadows: depth is drawn with hairlines, not cast with light. The three
+     shadow tokens stay defined so no rule dangles, and all three now paint nothing. */
+  --shadow-px-panel: none;
+  --shadow-px-lift: none;
+  --shadow-px-neon: none;
 }
 
 /*
@@ -76,11 +84,13 @@
      `--edge` is the single border colour for every surface. Two systems were running: an opaque
      navy on cards and a white alpha on panels, so identical materials read as different ones
      depending on which component you happened to be looking at. */
-  --r-xl: 1.5rem;   /* page-level surfaces: panels, the hero card */
-  --r-lg: 1.25rem;  /* cards inside a surface */
-  --r-md: 1rem;     /* wells, list rows, nested blocks */
-  --r-sm: 0.75rem;  /* inputs, small controls */
-  --r-pill: 999px;
+  /* Settlement Layer: 2px is the ceiling. Ruled cells, not soft cards — the radius scale
+     survives as names so no rule dangles, but every step now lands on the same edge. */
+  --r-xl: 2px;   /* page-level surfaces: panels, the hero card */
+  --r-lg: 2px;   /* cards inside a surface */
+  --r-md: 2px;   /* wells, list rows, nested blocks */
+  --r-sm: 2px;   /* inputs, small controls */
+  --r-pill: 2px; /* seal badges are rectangles with softened corners, not pills */
 
   --edge: rgb(var(--px-on) / 0.07);
 
@@ -120,33 +130,35 @@
      `--px-ink` is solid emphasis — headings, the strongest text, the first stop of the display
      gradient. It is deliberately not `--px-text`: headings sit a step above body copy in both
      themes, and collapsing the two flattens the type hierarchy. */
-  --px-on: 255 255 255;
-  --px-ink: #ffffff;
-  --px-ink-2: #eaf6ff;
+  --px-on: 233 238 244;
+  --px-ink: #e9eef4;
+  --px-ink-2: #d5deea;
 
   /* The panel gradient was two hardcoded navies. It is the site's primary surface, so it stayed
      dark on a light ground and looked like a rendering fault rather than a theme gap — found by
      opening the page, not by the build, which was perfectly happy. */
-  --px-panel-top: rgba(18, 27, 46, 0.85);
-  --px-panel-bottom: rgba(13, 20, 36, 0.9);
+  /* Both sheet stops carry one value: the panel "gradient" collapses to a flat surface
+     without touching the rule that paints it. */
+  --px-panel-top: #141f31;
+  --px-panel-bottom: #141f31;
 
   /* Text as channels, for the handful of rules that need it at partial alpha. */
   --px-text-rgb: 238 243 250;
 
   /* Scrims sit *over* content, so they darken in both themes rather than inverting. */
   --px-scrim: 0 0 0;
-  --px-field: rgba(0, 0, 0, 0.42);
+  --px-field: #0a111d;
 
   /* The sticky header's frosted backing. */
-  --px-header-scrim: rgba(5, 8, 15, 0.72);
+  --px-header-scrim: rgba(14, 23, 38, 0.85);
 
   /* The hero illustration's two surfaces: the figure it sits in, and the medallion at the centre
      of the wheel. Both were written as literal navies inside the SVG and the figure rule, so both
      stayed dark on a light ground. The medallion was the worse of the two — `.da-core-num` reads
      `--px-ink`, which correctly flips to near-black in light, and it was then painted onto a
      near-black disc. The ticket count simply vanished, and no build or test can see that. */
-  --px-art-well: rgba(5, 8, 15, 0.4);
-  --px-art-core: rgba(9, 14, 26, 0.97);
+  --px-art-well: rgba(10, 17, 29, 0.6);
+  --px-art-core: #0e1726;
 
   /* --- Settlement Layer semantic tokens (re-theme, PR 1 of 3) ----------------------------
      The identity migration lands in three deploys: this alias layer, then the value flip,
@@ -199,35 +211,35 @@
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --px-on: 12 20 34;
-  --px-ink: #070c16;
-  --px-ink-2: #1d3350;
+  --px-on: 14 23 38;
+  --px-ink: #0e1726;
+  --px-ink-2: #22314a;
 
-  --px-bg: #f4f7fb;
+  --px-bg: #f4f6f8;
   --px-panel: #ffffff;
-  --px-elevated: #eef3f9;
-  --px-border: #d3dce8;
+  --px-elevated: #ecf0f3;
+  --px-border: #d6dde4;
   --edge: rgb(var(--px-on) / 0.12);
 
-  --px-accent: #0b5fd0;
-  --px-accent-200: #1d6fdd;
-  --px-cyan: #0a7d94;
-  --px-cyan-light: #0d94af;
-  --px-violet: #5b3fd1;
-  --px-prize: #0d7a52;
-  --px-gold: #8a5a06;
-  --px-danger: #c22a2a;
+  --px-accent: #2451b3;
+  --px-accent-200: #3b66c4;
+  --px-cyan: #2451b3;
+  --px-cyan-light: #3b66c4;
+  --px-violet: #2451b3;
+  --px-prize: #177245;
+  --px-gold: #c77d1f;
+  --px-danger: #b3261e;
 
-  --px-text: #16202f;
-  --px-muted: #4a5768;
-  --px-faint: #6b788b;
-  --px-text-rgb: 22 32 47;
+  --px-text: #0e1726;
+  --px-muted: #4a5a70;
+  --px-faint: #6b7a95;
+  --px-text-rgb: 14 23 38;
 
   /* Paper, with the faintest cool cast so a panel separates from the page ground without a
      heavier border. Flat white on flat white loses the edge entirely. */
   --px-panel-top: #ffffff;
-  --px-panel-bottom: #fbfcfe;
-  --px-header-scrim: rgba(255, 255, 255, 0.82);
+  --px-panel-bottom: #ffffff;
+  --px-header-scrim: rgba(255, 255, 255, 0.88);
   --px-field: #ffffff;
 
   /* The medallion goes to paper so `--px-ink` reads on it, rather than staying a dark disc with
@@ -241,16 +253,8 @@
   --shadow-neon: 0 0 20px -8px rgba(10, 125, 148, 0.35), 0 0 48px -22px rgba(91, 63, 209, 0.3);
 }
 
-/* The aurora is a dark-ground effect: three saturated ellipses that read as glow on near-black
-   and as smudges on paper. Light gets a quieter wash in the same hues instead of the same
-   gradients at a different opacity, which is the shortcut that makes a light theme look like a
-   dark one with the lights on. */
-:root[data-theme='light'] body {
-  background-image:
-    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(11, 95, 208, 0.07), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 92% 4%, rgba(10, 125, 148, 0.05), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 6% 30%, rgba(91, 63, 209, 0.045), transparent 70%);
-}
+/* Ruled ledger paper reads on both grounds at its own strength: the rules are the ink channel
+   at a whisper, so one definition serves both themes and the light one needs no override. */
 
 * { box-sizing: border-box; }
 
@@ -258,12 +262,23 @@ body {
   margin: 0;
   padding: 0 1.25rem 6rem;
   background-color: var(--px-bg);
-  /* The site's aurora, same three ellipses and the same opacities. */
+  /* The Settlement Layer ground: ruled ledger paper. Horizontal hairlines every 56px in the
+     ink channel at 4%, and one vertical margin rule in the accent at 8%, 88px from the left —
+     the classic ledger red-line, drawn in custody blue. These repeating-linear-gradients paint
+     1px rules, not colour washes; the identity's gradient ban is on painted colour. */
   background-image:
-    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(77, 162, 255, 0.18), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 92% 4%, rgba(63, 216, 245, 0.09), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 6% 30%, rgba(139, 107, 255, 0.08), transparent 70%);
-  background-attachment: fixed;
+    repeating-linear-gradient(
+      to bottom,
+      rgb(var(--px-on) / 0.04) 0 1px,
+      transparent 1px 56px
+    ),
+    linear-gradient(
+      to right,
+      transparent 88px,
+      rgb(36 81 179 / 0.08) 88px,
+      rgb(36 81 179 / 0.08) 89px,
+      transparent 89px
+    );
   color: var(--px-text);
   font-family: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
@@ -313,7 +328,7 @@ main {
    result card already uses, so the two read as the same event seen from different pages. */
 .panel.refund {
   border-color: rgba(255, 176, 32, 0.28);
-  background: linear-gradient(to bottom, rgba(38, 30, 16, 0.82), rgba(16, 15, 12, 0.9));
+  background: var(--px-elevated);
   display: grid;
   gap: 0.75rem;
 }
@@ -329,7 +344,7 @@ main {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(160deg, rgb(var(--px-on) / 0.14), transparent 38%);
+  background: rgb(var(--px-on) / 0.1);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -395,7 +410,7 @@ main {
   gap: 0.55rem;
   border-radius: var(--r-pill);
   border: 1px solid rgb(var(--px-on) / 0.1);
-  background: rgb(var(--px-scrim) / 0.4);
+  background: var(--px-elevated);
   padding: 0.5rem 0.9rem;
   font-size: 0.8125rem;
   backdrop-filter: blur(4px);
@@ -469,26 +484,13 @@ main {
   line-height: 1.07;
   letter-spacing: -0.03em;
   text-wrap: balance;
-  background-image: linear-gradient(
-    135deg,
-    var(--px-ink) 0%,
-    var(--px-ink-2) 26%,
-    var(--px-cyan-light) 52%,
-    var(--px-accent) 78%,
-    var(--px-violet) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter:
-    drop-shadow(0 0 10px rgba(142, 242, 255, 0.28))
-    drop-shadow(0 0 44px rgba(77, 162, 255, 0.34));
+  color: var(--px-ink);
 }
 .lede {
   margin: 0 auto;
   max-width: 48ch;
   font-size: 1.1875rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   letter-spacing: -0.013em;
   color: rgb(var(--px-text-rgb) / 0.9);
@@ -525,7 +527,7 @@ main {
   margin: 0;
 }
 .rule { display: flex; align-items: center; gap: 1rem; }
-.rule .hairline { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(150, 180, 230, 0.18), transparent); }
+.rule .hairline { flex: 1; height: 1px; background: rgb(var(--px-on) / 0.14); }
 
 /* === Permanence callout ================================================= */
 
@@ -596,7 +598,7 @@ code {
   word-break: break-all;
   border-radius: var(--r-sm);
   border: 1px solid rgb(var(--px-on) / 0.08);
-  background: rgb(var(--px-scrim) / 0.4);
+  background: var(--px-elevated);
   padding: 0.2em 0.45em;
   color: var(--px-cyan-light);
 }
@@ -615,13 +617,13 @@ code {
   font-family: var(--font-display), sans-serif;
   font-size: 1rem;
   font-weight: 600;
-  color: #02101f;
+  color: var(--px-bg);
   cursor: pointer;
   border: none;
   border-radius: var(--r-sm);
   padding: 1rem 1.4rem;
-  background-image: linear-gradient(120deg, #8ef2ff 0%, #4da2ff 45%, #6b8bff 100%);
-  box-shadow: 0 12px 34px -12px rgba(77, 162, 255, 0.9);
+  background: var(--px-accent);
+  box-shadow: none;
   transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 /* `.go` is full-width by design, which is right inside a card and wrong for a pair of buttons
@@ -657,7 +659,7 @@ code {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgb(var(--px-on) / 0.6), transparent);
+  background: none;
   transform: translateX(-120%) skewX(-18deg);
   transition: transform 700ms var(--ease);
   pointer-events: none;
@@ -716,7 +718,7 @@ code {
   justify-content: center;
   border-radius: var(--r-sm);
   border: 1px solid rgb(var(--px-on) / 0.08);
-  background: rgb(var(--px-scrim) / 0.4);
+  background: var(--px-elevated);
   transition: transform 0.5s var(--ease);
 }
 .stack a:hover .icon { transform: scale(1.1); }
@@ -771,7 +773,7 @@ dd { margin: 0; font-size: 0.9375rem; }
 .stat .v.big { font-size: 1.5rem; letter-spacing: -0.02em; color: var(--px-ink); }
 
 .bar-track { height: 0.6rem; border-radius: var(--r-pill); background: rgb(var(--px-on) / 0.07); overflow: hidden; margin-top: 0.35rem; }
-.bar-fill { height: 100%; border-radius: var(--r-pill); background-image: linear-gradient(90deg,var(--px-cyan-light),var(--px-accent) 55%,var(--px-violet)); transition: width .6s var(--ease); }
+.bar-fill { height: 100%; border-radius: var(--r-pill); background-image: none; background-color: var(--px-accent); transition: width .6s var(--ease); }
 
 /* Question */
 .question { display: grid; gap: 1rem; }
@@ -863,7 +865,7 @@ dd { margin: 0; font-size: 0.9375rem; }
 .site-header::after {
   content: ''; position: absolute; inset-inline: 0; bottom: 0; height: 1px; z-index: -1; opacity: 0;
   transition: opacity .5s var(--ease);
-  background: linear-gradient(90deg, transparent, rgba(77,162,255,.45) 22%, rgba(140,190,255,.55) 50%, rgba(77,162,255,.45) 78%, transparent);
+  background: rgb(var(--px-on) / 0.25);
 }
 .site-header.lifted::after { opacity: 1; }
 
@@ -1024,7 +1026,7 @@ main { padding-top: 1.5rem; }
 .rpromoter { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--px-cyan); }
 .rprize { font-size: 0.875rem; color: var(--px-muted); line-height: 1.5; }
 .rbar { height: 4px; border-radius: var(--r-pill); background: rgba(150,180,230,0.14); overflow: hidden; }
-.rbar > span { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--px-accent), var(--px-cyan)); }
+.rbar > span { display: block; height: 100%; border-radius: var(--r-pill); background: var(--px-accent); }
 .rmeta, .rfoot { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.8rem; color: var(--px-muted); }
 .rmeta b, .rfoot em { color: var(--px-text); font-style: normal; font-weight: 600; }
 .rfoot { border-top: 1px solid var(--px-border); padding-top: 0.6rem; margin-top: 0.15rem; }
@@ -1176,7 +1178,7 @@ main { padding-top: 1.5rem; }
 .ccard > a {
   position: relative; display: flex; flex-direction: column; gap: 0.7rem; height: 100%;
   padding: 1.35rem 1.4rem 1.2rem; border-radius: var(--r-lg);
-  border: 1px solid var(--edge); background: linear-gradient(to bottom, rgba(18,27,46,0.9), rgba(13,20,36,0.94));
+  border: 1px solid var(--edge); background: var(--px-panel);
   text-decoration: none; color: inherit; box-shadow: var(--shadow-panel);
   transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
@@ -1212,7 +1214,7 @@ main { padding-top: 1.5rem; }
 .ccard.live .cbadge.soon ~ * .cclock b { color: var(--px-gold); }
 
 .cprogress { height: 5px; border-radius: var(--r-pill); background: rgba(150,180,230,0.12); overflow: hidden; }
-.cprogress > span { display: block; height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--px-accent), var(--px-cyan)); }
+.cprogress > span { display: block; height: 100%; border-radius: var(--r-pill); background: var(--px-accent); }
 .cstats {
   display: flex; justify-content: space-between; gap: 0.75rem;
   font-size: 0.8rem; color: var(--px-muted);
@@ -1232,20 +1234,19 @@ main { padding-top: 1.5rem; }
 .ccard > a:hover .cgo i { transform: translateX(4px); }
 
 /* The result is the interesting thing this product makes, so it gets the weight. */
-.ccard.result > a { background: linear-gradient(to bottom, rgba(16,30,30,0.9), rgba(11,20,26,0.94)); }
+.ccard.result > a { background: var(--px-panel); }
 .ccard.result > a:hover { border-color: rgba(61,220,151,0.45); }
 .cwin { display: grid; gap: 0.1rem; justify-items: start; padding: 0.2rem 0 0.1rem; }
 .cwin-label { font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--px-faint); }
 .cwin-num {
   font-family: var(--font-display), sans-serif; font-size: 3rem; font-weight: 600;
   line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #8ef2ff, #3ddc97);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--px-prize);
 }
 .cwin-of { font-size: 0.8rem; color: var(--px-muted); }
 .cwinner { margin: 0; font-size: 0.85rem; color: var(--px-muted); }
 .cwinner code { color: var(--px-prize); }
-.ccard.refunded > a { background: linear-gradient(to bottom, rgba(30,24,18,0.86), rgba(16,14,12,0.92)); }
+.ccard.refunded > a { background: var(--px-panel); }
 .ccard.refunded .cbadge.done { border-color: rgba(255,176,32,0.4); color: var(--px-gold); }
 
 /* === How a draw works =================================================== */
@@ -1258,7 +1259,7 @@ main { padding-top: 1.5rem; }
 .steplist li {
   display: grid; gap: 0.4rem; align-content: start;
   padding: 1.25rem 1.3rem; border-radius: var(--r-md);
-  border: 1px solid var(--edge); background: rgba(13,20,36,0.62);
+  border: 1px solid var(--edge); background: var(--px-panel);
 }
 .stepnum {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1333,10 +1334,10 @@ main { padding-top: 1.5rem; }
 }
 [data-dapp-kit] button[class*='variant_primary'],
 button[data-dapp-kit][class*='variant_primary'] {
-  background-image: linear-gradient(120deg, #8ef2ff 0%, #4da2ff 45%, #6b8bff 100%);
-  color: #02101f;
+  background: var(--px-accent);
+  color: var(--px-bg);
   font-weight: 600;
-  box-shadow: 0 10px 28px -14px rgba(77, 162, 255, 0.9);
+  box-shadow: none;
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 [data-dapp-kit] button[class*='variant_primary']:hover,
@@ -1357,7 +1358,7 @@ button[data-dapp-kit][class*='variant_primary']:hover {
 .panel.proof { display: grid; gap: 0.7rem; }
 .panel.proof.holds {
   border-color: rgba(61, 220, 151, 0.32);
-  background: linear-gradient(to bottom, rgba(16, 34, 27, 0.8), rgba(13, 20, 36, 0.92));
+  background: var(--px-panel);
 }
 .panel.proof h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; }
 .panel.proof .label { color: var(--px-prize); }
@@ -1492,9 +1493,9 @@ button[data-dapp-kit][class*='variant_primary']:hover {
 /* Alpha is nominal, not what lands. A 90px blur spreads a 480px disc across roughly 660px, so
    peak opacity on screen is a fraction of the value written here — the earlier 0.22 read as
    almost nothing. These are tuned by what the composite looks like, not by what the number says. */
-.herobackdrop-a { left: -4%; top: -34%; background: rgba(77, 162, 255, 0.50);  filter: blur(90px); }
-.herobackdrop-b { left: 56%; top: -12%; background: rgba(139, 107, 255, 0.45); filter: blur(95px); }
-.herobackdrop-c { left: 22%; top: 38%;  background: rgba(61, 220, 151, 0.30);  filter: blur(100px); }
+.herobackdrop-a { left: -4%; top: -34%; background: rgb(var(--px-on) / 0.05); filter: blur(90px); }
+.herobackdrop-b { left: 56%; top: -12%; background: rgb(36 81 179 / 0.10); filter: blur(95px); }
+.herobackdrop-c { display: none; }
 
 /* The top glow stays: it is what lifts the headline off the page ground, and it is the one part
    of this layer shared with projectxprotocol.dev by exact value. */
@@ -1503,7 +1504,7 @@ button[data-dapp-kit][class*='variant_primary']:hover {
   width: min(70rem, 100vw); height: 38rem;
   max-width: none; max-height: none;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(77, 162, 255, 0.18), transparent 72%);
+  background: none;
   border-radius: 0;
 }
 
@@ -1587,8 +1588,7 @@ button[data-dapp-kit][class*='variant_primary']:hover {
   gap: 1rem;
   padding: 1.25rem 1.1rem 1.1rem;
   border-radius: var(--r-md);
-  background: radial-gradient(60% 60% at 50% 42%, rgba(61, 220, 151, 0.07), transparent 70%),
-    var(--px-art-well);
+  background: var(--px-art-well);
   box-shadow: inset 0 1px 0 0 rgb(var(--px-on) / 0.04);
 }
 
