@@ -11,9 +11,9 @@
   keep their structure and simply change worlds.
 
   Two themes, exactly as weir.social defines them:
-    · night  (data-theme='dark', the default): deep teal #04161d, crest mint #8be3c6,
+    · night  (data-theme='dark', the default): deep teal ground, crest mint accent,
       sand gold, alert coral. Depth is light — crest glows — never black murk.
-    · daylight (data-theme='light'): accents DARKEN rather than invert (#0a6a55 crest),
+    · daylight (data-theme='light'): accents DARKEN rather than invert,
       grounds go to warm-grey-green paper. Weir's own daylight values, verbatim.
 
   Channel triples (--px-*-rgb) exist so every tint is rgba(var(--x-rgb), a) and one rule
@@ -52,6 +52,7 @@
   --px-gold-rgb: 124 101 40;
   --px-danger-rgb: 173 64 56;
   --shade-rgb: 42 74 74;
+  --px-aurora-rgb: 143 195 220;
   --pa-rgb: 255 255 255;
   --pb-rgb: 238 245 242;
   --pd-rgb: 233 241 238;
@@ -92,6 +93,7 @@
   --px-gold-rgb: 217 201 163;
   --px-danger-rgb: 242 162 155;
   --shade-rgb: 0 0 0;
+  --px-aurora-rgb: 74 158 196;
   --pa-rgb: 20 52 62;
   --pb-rgb: 9 32 42;
   --pd-rgb: 11 37 48;
@@ -111,7 +113,7 @@ body {
   background-color: var(--px-bg);
   background-image:
     radial-gradient(ellipse 60% 45% at 84% -4%, rgb(var(--px-accent-rgb) / 0.09), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 8% 4%, rgb(74 158 196 / 0.1), transparent 70%);
+    radial-gradient(ellipse 70% 50% at 8% 4%, rgb(var(--px-aurora-rgb) / 0.1), transparent 70%);
   background-attachment: fixed;
   background-size: auto;
 }
