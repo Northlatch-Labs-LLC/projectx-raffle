@@ -4,7 +4,7 @@ import { ImageResponse } from 'next/og';
 import { RPC, STATE } from '../../chain/deployments';
 import { SITE_HOST } from '../../site';
 
-export const alt = 'Public verification of a ProtocolX draw';
+export const alt = 'Public verification of a ProjectX draw';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

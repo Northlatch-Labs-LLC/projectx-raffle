@@ -5,9 +5,7 @@ import { SiteFooter } from './components/SiteFooter';
 import { StackStrip } from './components/StackStrip';
 import { DrawArt } from './components/DrawArt';
 import { HeroBackdrop } from './components/HeroBackdrop';
-import { EscrowRail } from './components/EscrowRail';
-import { ScrollChoreography } from './components/ScrollChoreography';
-import { LiveGrid } from './components/CompetitionGrid';
+import { LiveGrid, ResultRail } from './components/CompetitionGrid';
 import { WalletButton } from './components/WalletButton';
 import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from './chain/client';
 import { serverSuiClient } from './chain/server';
@@ -112,121 +110,72 @@ export default async function HomePage() {
   return (
     <>
       <SiteHeader action={<WalletButton />} />
-      <ScrollChoreography />
-      {/* The page is built to the arbiter's locked direction of 2026-08-26: one idea per
-          screen, every number from chain, prose on subpages, claims and proof links here.
-          The order is the information hierarchy, not the section inventory: the claim, the
-          custody diagram, the draw performing, a real receipt, the inventory, the guarantee,
-          the invitation. Changes that restage this structure need a written business reason —
-          see the ruling in operations/design-modernization/. */}
-      <main className="home locked">
-        <section className="hero homehero moment">
+      <main className="home">
+        {/* Two columns: the claim on one side, the mechanism and the way in on the other. Stacked,
+            the sentence, the buttons and the illustration read as three unrelated blocks and the
+            page had no focal point. Side by side the illustration sits next to the sentence it
+            illustrates, and the controls sit with it rather than floating between paragraphs. */}
+        <section className="hero homehero">
           <HeroBackdrop />
-          <div className="homehero-copy" data-reveal>
-            <p className="eyebrow">Verifiable prize competitions</p>
-            <h1>The raffle that runs <em>in public</em>.</h1>
-            <p className="lede">
-              Ticket money sits in the contract&rsquo;s escrow until the draw settles — the
-              organiser never holds the pot, and below the minimum every entrant is refunded
-              automatically.
-            </p>
-            <div className="herocta">
-              {open.length > 0 ? (
-                <a className="go primary" href="#open">
-                  {open.length === 1 ? 'See the open competition' : `See ${open.length} open competitions`}
-                </a>
-              ) : (
-                <a className="go primary" href="/organiser">Run a competition</a>
-              )}
-              <a className="go ghost" href="/rules">How a draw works</a>
-            </div>
-            {/* The fee stands alone as a figure in the first viewport, read from chain or not
-                shown; the zero is a fact about the contract's surface and says so. */}
-            <dl className="proofstrip">
-              {drawCount !== null && (
-                <div className="proof">
-                  <dd>{drawCount}</dd>
-                  <dt>competitions created · read from the Platform object</dt>
-                </div>
-              )}
-              {feeBps !== null && (
-                <div className="proof">
-                  <dd>{(feeBps / 100).toFixed(1)}%</dd>
-                  <dt>the whole fee · taken by the contract at settlement</dt>
-                </div>
-              )}
-              <div className="proof">
-                <dd>0</dd>
-                <dt>ways an organiser can reach the pot before settlement</dt>
-              </div>
-            </dl>
-          </div>
-        </section>
 
-        {/* Screen 2 — the machine. The rail restaged as the screen's single subject. */}
-        <section className="moment railscreen" data-reveal>
-          <p className="kicker">Where the money lives</p>
-          <h2>Your money waits in glass.</h2>
-          <EscrowRail className="rail-large" />
-          <p className="muted railcaption">
-            The moment you buy a ticket, the contract takes your coin into escrow and keeps it
-            there — visible on chain for anyone to watch — until settlement sends it to the
-            winner, or back to you in full if the minimum isn&rsquo;t met. That path is
-            guaranteed by the contract itself.
-          </p>
-        </section>
-
-        {/* Screen 3 — the draw performs. Sticky while it has script support; a static,
-            fully-labelled diagram without it. No information exists only inside the motion. */}
-        <section className="scene" data-scene>
-          <div className="scene-stick">
-            <p className="kicker">How a draw works</p>
-            <DrawArt className="scene-art" drawNumber={drawCount} />
-            <div className="scene-captions" aria-hidden="false">
-              <p className="scene-caption" data-caption="1">01 · Every entry lands on the chain the moment it&rsquo;s made</p>
-              <p className="scene-caption" data-caption="2">02 · At close, the list is sealed and published</p>
-              <p className="scene-caption" data-caption="3">03 · Sui&rsquo;s randomness delivers the number; the winner is paid in the same motion</p>
-            </div>
-            <a className="scene-skip" href="/rules">Read the full mechanism &rarr;</a>
-          </div>
-        </section>
-
-        {/* Screen 4 — the receipt: the most valuable buried asset, unburied. Renders only
-            from a real settled draw; if none exists the screen does not. */}
-        {(() => {
-          const r = done.find((x) => x.state === STATE.DRAWN && x.winningTicket !== null);
-          if (!r) return null;
-          return (
-            <section className="moment receiptscreen" data-reveal>
-              <p className="kicker">The receipt</p>
-              <p className="muted railcaption">
-                Every settled draw leaves a public record — the sealed list, the number, the
-                winner, the payout. Open it, re-derive it, keep it. The chain remembers so
-                you&rsquo;re free to forget.
+          <div className="homehero-grid">
+            <div className="homehero-copy">
+              <p className="eyebrow">Verifiable prize competitions</p>
+              <h1>The draw happens <em>in public</em>.</h1>
+              <p className="lede">
+                Entries are recorded on a public ledger. When sales close the list is sealed, the
+                winning number comes from the blockchain itself, and the result is there for anyone
+                to check — including you.
               </p>
-              <article className="receipt">
-                <header>
-                  <span className="receipt-k">Draw settled</span>
-                  <span className="receipt-org">{r.organiserLegalName}</span>
-                </header>
-                <p className="receipt-num">#{r.winningTicket}</p>
-                <ul className="ledger receipt-rows">
-                  <li><span>Competition</span><span className="dots" /><span className="val">{r.title}</span></li>
-                  <li><span>Prize</span><span className="dots" /><span className="val">{r.prize}</span></li>
-                  {r.winner && (
-                    <li><span>Winner</span><span className="dots" /><span className="val">{r.winner.slice(0, 8)}&hellip;{r.winner.slice(-4)}</span></li>
-                  )}
-                  <li><span>Entries</span><span className="dots" /><span className="val">{r.sold.toLocaleString()}</span></li>
-                </ul>
-                <footer>
-                  <span className="receipt-seal">Settled &#10003;</span>
-                  <a href={`/verify/${r.id}`}>Re-derive this draw &rarr;</a>
-                </footer>
-              </article>
-              <a className="ghostlink" href="/results">All results &rarr;</a>
-            </section>
-          );
-        })()}
+              {/* The two questions a burned entrant asks before any other — who holds the money,
+                  and what does this cost — answered in the first screen rather than six sections
+                  down. The custody sentence is the product; the fee arrives from chain or not at
+                  all, because on this page an invented number would poison every claim above it. */}
+              <p className="lede">
+                Ticket money sits in the contract&rsquo;s escrow until the draw settles — the
+                organiser never holds the pot, and below the minimum every entrant is refunded
+                automatically.
+                {feeBps !== null && (
+                  <>
+                    {' '}The platform takes {(feeBps / 100).toFixed(1)}% of ticket sales at
+                    settlement, written into each competition when it is created, and nothing else.
+                  </>
+                )}
+              </p>
+            </div>
+
+            {/* Two audiences arrive here and the page previously offered neither of them an action:
+                the hero was a sentence and an illustration. Someone looking for a competition needs
+                the list, and an organiser — who is the one that pays — needs a way in that does not
+                depend on noticing a nav item. The first control changes with inventory so it never
+                points at an empty section.
+
+                The illustration is captioned rather than left to be admired. It already performs
+                the three beats in the order the contract runs them, so naming them turns a
+                decoration into the shortest explanation of the product on the page. */}
+            <div className="panel homehero-panel">
+              <figure className="homeart-figure">
+                <DrawArt className="homeart" drawNumber={drawCount} />
+                <figcaption className="homeart-steps">
+                  <span><b>1</b> Sales close, the list seals</span>
+                  <span><b>2</b> Sui produces the number</span>
+                  <span><b>3</b> Anyone re-derives it</span>
+                </figcaption>
+              </figure>
+
+              <div className="herocta">
+                {open.length > 0 ? (
+                  <a className="go primary" href="#open">
+                    {open.length === 1 ? 'See the open competition' : `See ${open.length} open competitions`}
+                  </a>
+                ) : (
+                  <a className="go primary" href="/organiser">Run a competition</a>
+                )}
+                <a className="go ghost" href="/rules">How a draw works</a>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {error ? (
           <section className="error">
@@ -244,21 +193,52 @@ export default async function HomePage() {
                 <LiveGrid raffles={open} decimals={D} symbol={S} renderedAtMs={renderedAtMs} />
               </section>
             ) : (
-              /* The collapse-when-empty rule: an empty marketplace is never showcased. One
-                 ledger line and the invitation; the receipt above is the proof of life. */
-              <section className="openledger collapsed" id="open" aria-label="Open competitions">
-                <div className="ol-row" role="presentation">
-                  <span className="ol-k">Next competition</span>
-                  <span className="ol-dots" aria-hidden="true" />
-                  <span className="ol-v">Being prepared</span>
-                </div>
-                <p className="muted ol-note">
-                  When it opens, every ticket and every step will be on the chain from the first
-                  entry.
+              <section className="panel empty">
+                <h2>No competition is open right now.</h2>
+                <p className="muted">
+                  New competitions appear here the moment an organiser creates one, listed with
+                  the prize, the ticket price and the number sold, straight from the contract.
                 </p>
-                <a className="go" href="/organiser">Create your competition</a>
+                {/* An empty catalogue reads as a dead product to a first-time visitor, and the
+                    cure is not a promise but a record: the most recent settled draw, checkable
+                    line by line. Newest first because `readAllRaffles` returns them that way —
+                    the same ordering `for-organisers` relies on for its demonstration link. */}
+                {(() => {
+                  const lastDrawn = done.find((r) => r.state === STATE.DRAWN);
+                  return lastDrawn ? (
+                    <p className="muted">
+                      The last draw settled on chain —{' '}
+                      <a href={`/verify/${lastDrawn.id}`}>verify it yourself, line by line</a>.
+                    </p>
+                  ) : null;
+                })()}
+                <a className="go" href="/organiser">Run a competition</a>
               </section>
             )}
+
+            <section className="band steps">
+              <div className="bandhead">
+                <h2>How a draw works</h2>
+                <p>Three steps, each one a transaction anyone can look up.</p>
+              </div>
+              <ol className="steplist">
+                <li>
+                  <span className="stepnum">1</span>
+                  <h3>Entries are recorded</h3>
+                  <p>Every ticket is written to the chain as it is bought. A free entry is written the same way and carries the same weight.</p>
+                </li>
+                <li>
+                  <span className="stepnum">2</span>
+                  <h3>The list is sealed</h3>
+                  <p>At the closing time the entrant list is fixed. Nothing can be added afterwards, and the sealing transaction is timestamped.</p>
+                </li>
+                <li>
+                  <span className="stepnum">3</span>
+                  <h3>A number is drawn</h3>
+                  <p>The winning number comes from the network&rsquo;s own randomness. It does not exist until the draw runs, so nobody can know it beforehand.</p>
+                </li>
+              </ol>
+            </section>
 
             {awaitingSeal.length > 0 && (
               <section className="band">
@@ -270,7 +250,13 @@ export default async function HomePage() {
                     may send it — it does not wait for the organiser.
                   </p>
                 </div>
-                <LiveGrid raffles={awaitingSeal} decimals={D} symbol={S} renderedAtMs={renderedAtMs} phase="awaiting-seal" />
+                <LiveGrid
+                  raffles={awaitingSeal}
+                  decimals={D}
+                  symbol={S}
+                  renderedAtMs={renderedAtMs}
+                  phase="awaiting-seal"
+                />
               </section>
             )}
 
@@ -280,10 +266,17 @@ export default async function HomePage() {
                   <h2>Sealed, waiting to draw</h2>
                   <p>
                     The entrant list is final and on chain. {sealed.length === 1 ? 'This draw runs' : 'These draws run'}{' '}
-                    at the time the competition was created with — not before, and not at anyone&rsquo;s discretion.
+                    at the time the competition was created with — not before, and not at anyone&rsquo;s
+                    discretion.
                   </p>
                 </div>
-                <LiveGrid raffles={sealed} decimals={D} symbol={S} renderedAtMs={renderedAtMs} phase="sealed" />
+                <LiveGrid
+                  raffles={sealed}
+                  decimals={D}
+                  symbol={S}
+                  renderedAtMs={renderedAtMs}
+                  phase="sealed"
+                />
               </section>
             )}
 
@@ -300,47 +293,64 @@ export default async function HomePage() {
                 <LiveGrid raffles={other} decimals={D} symbol={S} renderedAtMs={renderedAtMs} />
               </section>
             )}
+
           </>
         )}
 
-        {/* Screen 6 — the guarantee: one sentence, five facts as chips. The prose behind each
-            chip lives at /rules; the facts themselves never leave this page. */}
-        <section className="moment guaranteescreen" data-reveal>
-          <h2 className="g-sentence">One sealed list, one draw, one result — on the chain, in public, forever.</h2>
-          <ul className="g-chips">
-            <li><a href="/rules">01 &middot; Sealed first, drawn second &mdash; re-derive it anytime</a></li>
-            <li><a href="/rules">02 &middot; One draw, on the record for good</a></li>
-            <li><a href="/rules">03 &middot; Every entry holds one equal chance, free or paid</a></li>
-            <li><a href="/rules">04 &middot; Below the minimum, everyone is made whole &mdash; automatically</a></li>
-            <li><a href="/rules">05 &middot; Once entries close, anyone can start the draw</a></li>
-          </ul>
+        {/* The organiser is who pays for this, and the site offered them one nav item and an empty
+            state. The argument for them already existed further down as "the guarantee" — a list of
+            what the contract refuses to do — but stated as a property of the software rather than
+            as something worth buying. This puts the offer above it, and leaves the guarantee where
+            it is to act as the proof.
+
+            No regulatory claim is made here. It says what the mechanism does; their counsel can
+            draw the conclusion. */}
+        {/* The organiser is who pays for this, and the site offered them one nav item and an
+            empty state. Stated full width and above the results, because it is the argument, and
+            the draws below it are the evidence for that argument — in that order.
+
+            No regulatory claim is made here. It says what the mechanism does; their counsel can
+            draw the conclusion. */}
+        <section className="panel orgpitch">
+          <div className="orgpitch-copy">
+            <p className="label">For competition organisers</p>
+            <h2>Your competition. Your licence. Sui Mainnet Draw.</h2>
+            <p>
+              You already run the competition and own the customer. The part that costs you
+              arguments — proving the draw was fair — is the part we replace. Entries are sealed
+              the moment sales close, the winning number comes from Sui itself, and the result is
+              re-derivable by anyone afterwards from a digest you can print in your own terms.
+            </p>
+          </div>
+          <div className="herocta orgcta">
+            <a className="go" href="/organiser">Start a competition</a>
+            <a className="go ghost" href="/rules">Read the draw rules</a>
+          </div>
         </section>
 
-        <section className="inkband">
-          <div className="inkband-inner">
-            <div className="inkband-copy">
-              <p className="kicker">For competition organisers</p>
-              <h2>Run a draw your community can watch.</h2>
+        {done.length > 0 && (
+          <section className="band">
+            <div className="bandhead">
+              <h2>Results</h2>
               <p>
-                Create a competition and the contract does the careful part for you — it holds
-                every ticket in escrow, seals the list, draws from Sui&rsquo;s randomness, and
-                settles the prize in public. Your entrants get proof instead of promises, and you
-                get to be the organiser who showed them the whole machine.
-              </p>
-              <div className="herocta orgcta">
-                <a className="go" href="/organiser">Start a competition</a>
-                <a className="go ghost" href="/for-organisers">Why organisers switch</a>
-              </div>
-            </div>
-            <div className="feeproof">
-              <p className="fee-num">{feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : '—'}</p>
-              <p className="fee-src">
-                {feeBps !== null
-                  ? 'of ticket sales · locked at creation · never raised on you'
-                  : 'the fee could not be read from chain just now — it is shown live before you sign'}
+                Every completed draw, with the number that won it. Each links to its entrant list,
+                sealed before the draw ran.
               </p>
             </div>
-          </div>
+            <ResultRail raffles={done} decimals={D} symbol={S} />
+          </section>
+        )}
+
+        <section className="panel guarantee">
+          <p className="label">The ProjectX guarantee</p>
+          <h2>The draw cannot be influenced, repeated, or quietly edited.</h2>
+          <ol className="guarantees">
+            <li><b>Retrying is impossible.</b> Sui rejects any transaction that places another command after one using randomness, so a &ldquo;draw, and cancel it if I lose&rdquo; attempt never executes.</li>
+            <li><b>The draw happens once.</b> A second attempt is rejected by the contract.</li>
+            <li><b>A free entry weighs exactly what a paid ticket weighs.</b> Enforced by the contract, not promised by the promoter.</li>
+            <li><b>Below its minimum, every entrant is refunded in full.</b> The contract holds the money until then, and the organiser cannot take it early.</li>
+            <li><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it — absence delays a result, it cannot withhold one.</li>
+          </ol>
         </section>
 
         <StackStrip />

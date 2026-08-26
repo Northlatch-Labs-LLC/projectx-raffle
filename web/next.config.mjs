@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+export default {
   reactStrictMode: true,
   // The launcher is entirely client-side: it patches bytecode in the browser and the user's own
   // wallet signs. Nothing is rendered on a server and no key ever reaches one.
@@ -50,5 +50,3 @@ const nextConfig = {
     ];
   },
 };
-
-export default nextConfig;

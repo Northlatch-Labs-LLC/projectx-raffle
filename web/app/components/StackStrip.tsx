@@ -1,39 +1,52 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+import { MoveMark, ProjectXApiMark, SuiMark, SuiscanMark, SurgeMark, WalletMark, WasmMark } from '../brand';
+
 /**
- * The stack, as one line of manifest rather than a shelf of logo tiles.
+ * What the draw actually runs on.
  *
- * A trophy shelf asks to be admired; a manifest states what the machine runs on and moves on.
- * Every name is still a link to the same destination the tiles carried — the roles the tiles
- * printed ("Picks the winner", "Check it yourself") now live in each link's title, where a
- * curious reader hovers for them instead of every reader scrolling past them.
+ * Roles are written to be true rather than flattering. The randomness entry is the load-bearing
+ * one — it is the difference between "we promise it was random" and a number anyone can look up.
+ *
+ * Sponsored gas was listed here as "Network fee paid for you" and is gone, because it was not true:
+ * `DEFAULT_PRESENTATION` sets `gasSponsored: false` and `PRESENTATIONS` is empty, so every
+ * competition inherits false. If sponsorship is switched on for a raffle, say so on that raffle —
+ * this strip is global and cannot know.
  */
 const STACK = [
-  { name: 'Sui', role: 'Settlement layer', href: 'https://sui.io' },
-  { name: 'Sui randomness', role: 'Picks the winner', href: 'https://docs.sui.io/guides/developer/advanced/randomness-onchain' },
-  { name: 'Move', role: 'The draw contract', href: 'https://move-language.github.io/move/' },
-  { name: 'Wallet Standard', role: 'You hold your entry', href: 'https://docs.sui.io/standards/wallet-standard' },
-  { name: 'Surge', role: 'Sui wallet · supported', href: 'https://surf.tech' },
-  { name: 'Suiscan', role: 'Check it yourself', href: 'https://suiscan.xyz' },
-  { name: 'ProjectX API', role: 'Draw data · ours', href: 'https://projectxprotocol.dev/builders#api' },
+  { name: 'Sui', role: 'Settlement layer', href: 'https://sui.io', Mark: SuiMark },
+  { name: 'Sui randomness', role: 'Picks the winner', href: 'https://docs.sui.io/guides/developer/advanced/randomness-onchain', Mark: WasmMark },
+  { name: 'Move', role: 'The draw contract', href: 'https://move-language.github.io/move/', Mark: MoveMark },
+  { name: 'Wallet Standard', role: 'You hold your entry', href: 'https://docs.sui.io/standards/wallet-standard', Mark: WalletMark },
+  { name: 'Surge', role: 'Sui wallet · supported', href: 'https://surf.tech', Mark: SurgeMark },
+  { name: 'Suiscan', role: 'Check it yourself', href: 'https://suiscan.xyz', Mark: SuiscanMark },
+  { name: 'ProjectX API', role: 'Draw data · ours', href: 'https://projectxprotocol.dev/builders#api', Mark: ProjectXApiMark },
 ] as const;
 
 export function StackStrip() {
   return (
-    <section className="manifest" aria-label="What the draw runs on">
-      <p>
-        <span className="m-k">Runs on</span>
-        {STACK.map(({ name, role, href }, i) => (
-          <span key={name}>
-            <span className="m-sep" aria-hidden="true">
-              {i === 0 ? ' · ' : ' · '}
-            </span>
-            <a href={href} target="_blank" rel="noreferrer" title={role}>
-              {name}
+    <>
+      <section className="rule">
+        <span aria-hidden="true" className="hairline" />
+        <span className="label">The draw runs on</span>
+        <span aria-hidden="true" className="hairline" />
+      </section>
+
+      <ul className="stack">
+        {STACK.map(({ name, role, href, Mark }) => (
+          <li key={name}>
+            <a href={href} target="_blank" rel="noreferrer">
+              <span className="icon">
+                <Mark />
+              </span>
+              <span className="meta">
+                <b>{name}</b>
+                <span>{role}</span>
+              </span>
             </a>
-          </span>
+          </li>
         ))}
-      </p>
-    </section>
+      </ul>
+    </>
   );
 }

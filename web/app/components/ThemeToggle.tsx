@@ -29,6 +29,10 @@ type Choice = 'light' | 'dark' | 'system';
 
 const KEY = 'px-theme';
 
+function systemPrefersDark(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
 /**
  * Web Storage access can be denied outright — Safari's private mode and some enterprise policies
  * throw on `localStorage` rather than returning null. The pre-paint script in `layout.tsx` already
@@ -45,9 +49,18 @@ function remember(choice: Choice): void {
   }
 }
 
+function stored(): string | null {
+  try {
+    return localStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+}
+
 function apply(choice: Choice): void {
   const root = document.documentElement;
-  root.setAttribute('data-theme', choice === 'light' ? 'light' : 'dark');
+  const dark = choice === 'dark' || (choice === 'system' && systemPrefersDark());
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
   remember(choice);
 }
 
@@ -59,9 +72,16 @@ export function ThemeToggle() {
   useEffect(() => {
     setDark(document.documentElement.getAttribute('data-theme') !== 'light');
 
-    // The site commits to ink: an unset preference is dark (the pre-paint script says the
-    // same), so there is no system preference to follow any more. Only a stored choice moves
-    // the theme, and only through this toggle.
+    // Follow the system while the visitor has expressed no preference of their own. Someone whose
+    // machine flips at sunset should see the site flip with it.
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => {
+      if (stored()) return;
+      apply('system');
+      setDark(mq.matches);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
   }, []);
 
   const toggle = () => {

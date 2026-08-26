@@ -35,9 +35,9 @@ import { Pool, type PoolClient } from 'pg';
  */
 
 declare global {
-   
+  // eslint-disable-next-line no-var
   var __rafflePool: Pool | undefined;
-   
+  // eslint-disable-next-line no-var
   var __raffleConnector: Connector | undefined;
 }
 

@@ -64,8 +64,7 @@ export default function OperatorPage() {
     } else setRaffle(null);
   }, [client, deployment, account, selected]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- `refresh` is deliberately omitted; see below
-  useEffect(() => { void refresh(); }, [client, deployment, account]);
+  useEffect(() => { void refresh(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [client, deployment, account]);
 
   // Loading the raffle has to follow the dropdown, not just the wallet.
   //

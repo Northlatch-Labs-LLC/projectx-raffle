@@ -2,7 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import {
   ConnectButton,
@@ -56,12 +56,8 @@ export default function CompetitionPage() {
     return () => { live = false; };
   }, [raffleId]);
 
-  // Memoised because `load` lists it as a dependency: a fresh object here on every render meant a
-  // fresh `load` on every render, and the `useEffect([load])` below re-fetched the raffle in a loop.
-  const featured = useMemo(
-    () => (raffleId ? { raffleId, ...presentationFor(raffleId) } : null),
-    [raffleId],
-  );
+  const presentation = presentationFor(raffleId);
+  const featured = raffleId ? { raffleId, ...presentation } : null;
 
   const [raffle, setRaffle] = useState<ChainRaffle | null>(null);
   /*
@@ -205,7 +201,7 @@ export default function CompetitionPage() {
         <SiteHeader action={<ConnectButton />} />
         <main>
           <section className="hero">
-            <p className="promoter">ProtocolX</p>
+            <p className="promoter">ProjectX Raffle</p>
             <h1>No competition is open right now.</h1>
             <p className="lede">{why}</p>
           </section>
@@ -463,7 +459,7 @@ export default function CompetitionPage() {
           )}
         </section>
 
-        <section role="group" className={`panel tickets ${unlocked ? '' : 'locked'}`} aria-disabled={!unlocked}>
+        <section className={`panel tickets ${unlocked ? '' : 'locked'}`} aria-disabled={!unlocked}>
           <p className="label">Step 2 · How many tickets</p>
           {!unlocked ? (
             <p className="muted">Answer the question above correctly to continue.</p>
@@ -540,7 +536,7 @@ export default function CompetitionPage() {
         )}
 
         <section className="panel guarantee">
-          <p className="label">The ProtocolX guarantee</p>
+          <p className="label">The ProjectX guarantee</p>
           <h2>The draw cannot be influenced, repeated, or quietly edited — by the organiser, or by us.</h2>
           <ol className="guarantees">
             <li><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards, and the closing transaction is timestamped on chain.</li>

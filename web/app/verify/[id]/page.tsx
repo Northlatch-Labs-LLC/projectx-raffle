@@ -2,7 +2,6 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import { cache } from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import {
@@ -169,12 +168,12 @@ export async function generateMetadata({
       // that are properties of the site rather than of the page are restated. The image is the
       // exception: the `opengraph-image` file beside this one is merged in either way.
       openGraph: {
-        siteName: 'ProtocolX',
+        siteName: 'ProjectX Raffle',
         locale: 'en_US',
-        title: 'Draw verification — ProtocolX',
+        title: 'Draw verification — ProjectX Raffle',
         description,
       },
-      twitter: { card: 'summary_large_image', title: 'Draw verification — ProtocolX', description },
+      twitter: { card: 'summary_large_image', title: 'Draw verification — ProjectX Raffle', description },
     };
   }
 
@@ -201,7 +200,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: { siteName: 'ProtocolX', locale: 'en_US', type: 'article', title, description },
+    openGraph: { siteName: 'ProjectX Raffle', locale: 'en_US', type: 'article', title, description },
     twitter: { card: 'summary_large_image', title, description },
   };
 }
@@ -251,7 +250,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
             )}
             <p className="hint">{failure.detail}</p>
             <div className="herocta orgcta">
-              <Link className="go" href="/">See competitions</Link>
+              <a className="go" href="/">See competitions</a>
             </div>
           </section>
         </main>
@@ -385,7 +384,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
 
         <section className="panel guarantee">
           <p className="label">Check it without us</p>
-          <h2>Nothing on this page depends on ProtocolX being honest.</h2>
+          <h2>Nothing on this page depends on ProjectX being honest.</h2>
           <p className="muted">
             Every figure here is read from public objects on Sui mainnet. Open them on a block
             explorer and you will read exactly what this page reads. If this site disappeared

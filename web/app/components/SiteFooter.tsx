@@ -2,8 +2,6 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 'use client';
 
-import Link from 'next/link';
-
 import { LogoMark } from '../brand';
 import { useCapabilities } from '../chain/useCapabilities';
 
@@ -31,9 +29,9 @@ export function SiteFooter() {
 
         <nav aria-label="Footer">
           <p className="foothead">Competitions</p>
-          <Link href="/">All competitions</Link>
-          <Link href="/rules">Competition rules</Link>
-          <Link href="/organiser/apply">Run a competition</Link>
+          <a href="/">All competitions</a>
+          <a href="/rules">Competition rules</a>
+          <a href="/organiser/apply">Run a competition</a>
         </nav>
 
         <nav aria-label="Verify">
@@ -74,12 +72,6 @@ export function SiteFooter() {
         not the promoter, sponsor or operator of anything on this site. A reader who assumes
         otherwise is the risk this whole migration exists to remove.
       */}
-      {/* The estate's closing seal — the page's last designed object before the legal lines,
-          and the footer's bottom edge rules the ledger off in the accent. */}
-      <p className="footseal" aria-hidden="true">
-        <span className="footseal-glyph" /> ProtocolX &mdash; settled on Sui
-      </p>
-
       <div className="sitefoot-bottom">
         <p>Draw software by Northlatch Labs LLC</p>
         <p className="fine">
