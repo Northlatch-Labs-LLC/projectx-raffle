@@ -32,7 +32,7 @@ const FAQ = [
   },
   {
     q: 'What happens if a provably fair raffle does not sell out?',
-    a: 'On protocolx.io, a raffle that misses its minimum ticket count refunds every entrant automatically from escrow. The refund is a contract path, not an organiser promise.',
+    a: 'On protocolx.io, a raffle that misses its minimum ticket count lets every entrant claim a full refund from the contract. The refund is a contract path, not an organiser promise.',
   },
 ] as const;
 

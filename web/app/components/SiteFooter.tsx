@@ -20,7 +20,7 @@ export function SiteFooter() {
           </span>
           <div>
             <b>
-              Project<i>X</i> Raffle
+              Protocol<i>X</i> Raffle
             </b>
             <p>
               Draw infrastructure for competition organisers. The winner is chosen on chain, in

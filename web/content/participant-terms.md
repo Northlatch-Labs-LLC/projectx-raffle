@@ -3,7 +3,7 @@
 *This is the template used for any competition whose organiser has not supplied its own terms. Fields in braces are filled from the organiser's record. An organiser may replace this template with its own terms provided they contain at least the information in Sections 1–3.*
 
 **Competition:** {COMPETITION_TITLE}
-**Organiser (promoter):** {ORGANISER_LEGAL_NAME}, {ORGANISER_COUNTRY}{, ORGANISER_STATE} · {ORGANISER_EMAIL}
+**Organiser (promoter):** {ORGANISER_LEGAL_NAME}, {ORGANISER_COUNTRY}, {ORGANISER_STATE} · {ORGANISER_EMAIL}
 **Draw software:** Northlatch Labs LLC, 5830 E 2nd St, Ste 7000 #38326, Casper, Wyoming 82609, United States. **Northlatch Labs LLC is not the promoter, sponsor or operator of this competition and does not hold or award the prize.**
 **Effective:** from the opening of entries for this competition
 

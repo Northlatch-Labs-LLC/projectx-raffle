@@ -499,8 +499,9 @@ export default function ApplyPage() {
                 {busy ? 'Submitting…' : 'Submit application'}
               </button>
               <p className="muted">
-                Nothing is signed and nothing is created on chain. This sends your details to us
-                for review.
+                Nothing is created on chain and nothing is charged. Your wallet signs a message
+                to prove the application is yours — it costs nothing and moves nothing. This
+                sends your details to us for review.
               </p>
             </section>
           </>

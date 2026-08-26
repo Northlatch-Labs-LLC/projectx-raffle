@@ -360,7 +360,7 @@ export default async function ResultsPage() {
               <span className="k">Not listed</span>
               <span className="v big">{withheld.toLocaleString()}</span>
               <small>
-                Settled competitions ProjectX has withdrawn from its listings. Their records are
+                Settled competitions ProtocolX has withdrawn from its listings. Their records are
                 untouched on chain and still reachable by direct link.
               </small>
             </div>
@@ -405,7 +405,7 @@ export default async function ResultsPage() {
                 {withheld === 1
                   ? 'The one competition that has settled has'
                   : `All ${withheld} competitions that have settled have`}{' '}
-                been withdrawn from ProjectX&rsquo;s listings. Withdrawal governs what this site
+                been withdrawn from ProtocolX&rsquo;s listings. Withdrawal governs what this site
                 promotes and changes nothing on chain — the entrant lists and the winning numbers
                 are untouched, and still reachable by direct link.
               </p>
@@ -460,14 +460,14 @@ export default async function ResultsPage() {
                 !settlementsComplete &&
                 ' The settlement read reached its page limit, so some times may be absent above.'}
               {withheld > 0 &&
-                ` ${withheld === 1 ? 'One settled competition is' : `${withheld} settled competitions are`} not listed here: ProjectX has withdrawn ${withheld === 1 ? 'it' : 'them'} from its listings. Withdrawal governs what this site promotes and changes nothing on chain — the entrant lists and winning numbers are untouched and still reachable by direct link.`}
+                ` ${withheld === 1 ? 'One settled competition is' : `${withheld} settled competitions are`} not listed here: ProtocolX has withdrawn ${withheld === 1 ? 'it' : 'them'} from its listings. Withdrawal governs what this site promotes and changes nothing on chain — the entrant lists and winning numbers are untouched and still reachable by direct link.`}
             </p>
           </section>
         )}
 
         <section className="panel guarantee">
           <p className="label">Check it without us</p>
-          <h2>Nothing on this page depends on ProjectX being honest.</h2>
+          <h2>Nothing on this page depends on ProtocolX being honest.</h2>
           <p className="muted">
             Every figure above is read from public objects and public events on Sui mainnet at the
             moment the page is built. Open the contract on a block explorer and you will read the

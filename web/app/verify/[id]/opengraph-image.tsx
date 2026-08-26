@@ -108,7 +108,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', fontSize: 20, fontWeight: 600 }}>
-            <span>Project</span>
+            <span>Protocol</span>
             <span style={{ color: '#4da2ff' }}>X</span>
             <span>&nbsp;Raffle</span>
           </div>

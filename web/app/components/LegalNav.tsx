@@ -20,11 +20,11 @@ export function LegalNav({ current }: { current: string }) {
   return (
     <nav
       aria-label="Legal pages"
-      className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-white/[0.08] pb-5 text-[0.875rem]"
+      className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--px-border)] pb-5 text-[0.875rem]"
     >
       {ROUTES.map((r) =>
         r.href === current ? (
-          <span key={r.href} aria-current="page" className="font-semibold text-white">
+          <span key={r.href} aria-current="page" className="font-semibold text-[var(--px-ink)]">
             {r.label}
           </span>
         ) : (

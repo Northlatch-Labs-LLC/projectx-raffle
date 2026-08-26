@@ -51,7 +51,7 @@ export function LogoMark({ className = 'h-8 w-8' }: MarkProps) {
       <circle cx="20" cy="20" r="15.5" stroke={`url(#${a})`} strokeOpacity="0.34" strokeWidth="1.6" />
       <path d="M11 11 L29 29" stroke={`url(#${a})`} strokeWidth="4.2" strokeLinecap="round" />
       <path d="M29 11 L11 29" stroke={`url(#${b})`} strokeWidth="4.2" strokeLinecap="round" />
-      <circle cx="20" cy="20" r="2.6" fill="#0a1220" />
+      <circle cx="20" cy="20" r="2.6" fill="var(--px-panel)" />
     </svg>
   );
 }
@@ -87,7 +87,7 @@ export function ProjectXApiMark({ className }: MarkProps) {
       <circle cx="16" cy="16" r="12.6" stroke="url(#px-brand-api-a)" strokeOpacity="0.4" strokeWidth="1.5" />
       <path d="M8.8 8.8 23.2 23.2" stroke="url(#px-brand-api-a)" strokeWidth="3.6" strokeLinecap="round" />
       <path d="M23.2 8.8 8.8 23.2" stroke="url(#px-brand-api-b)" strokeWidth="3.6" strokeLinecap="round" />
-      <circle cx="16" cy="16" r="2.2" fill="#05080f" />
+      <circle cx="16" cy="16" r="2.2" fill="var(--px-panel)" />
     </svg>
   );
 }
@@ -205,7 +205,7 @@ export const TOOLCHAIN = [
   { name: 'Move', role: 'Coin template', href: 'https://move-language.github.io/move/', Mark: MoveMark },
   { name: 'WebAssembly', role: 'Patched in your browser', href: 'https://webassembly.org', Mark: WasmMark },
   { name: 'Wallet Standard', role: 'You sign, we cannot', href: 'https://docs.sui.io/standards/wallet-standard', Mark: WalletMark },
-  { name: 'Surge', role: 'Sui wallet · supported', href: 'https://surf.tech', Mark: SurgeMark },
+  { name: 'Surf', role: 'Sui wallet · supported', href: 'https://surf.tech', Mark: SurgeMark },
   { name: 'Suiscan', role: 'Explorer · chain reads', href: 'https://suiscan.xyz', Mark: SuiscanMark },
   { name: 'Coin Registry', role: 'Makes wallets see it', href: 'https://docs.sui.io/standards/coin', Mark: RegistryMark },
   { name: 'ProjectX API', role: 'Protocol data · ours', href: 'https://projectxprotocol.dev/builders#api', Mark: ProjectXApiMark },

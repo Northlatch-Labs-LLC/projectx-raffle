@@ -59,7 +59,7 @@ export default function OpengraphImage() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', fontSize: 21, fontWeight: 600, letterSpacing: -0.5 }}>
-                <span>Project</span>
+                <span>Protocol</span>
                 <span style={{ color: '#4da2ff' }}>X</span>
                 <span>&nbsp;Raffle</span>
               </div>

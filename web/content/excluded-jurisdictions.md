@@ -7,7 +7,7 @@ This list applies to the Draw service at protocolx.io. It is read directly by th
 
 ## What is restricted
 
-Until an interface operator and prize sponsor are designated for the Prize Vault, **paid deposits and paid competition entries** are unavailable to persons located in, resident in, or organised under the laws of the jurisdictions below. **Withdrawals, claims, and free-entry routes are available everywhere.** Organisers located in these jurisdictions may not create competitions.
+Until an interface operator is designated, **paid competition entries** are unavailable to persons located in, resident in, or organised under the laws of the jurisdictions below. **Withdrawals, claims, and free-entry routes are available everywhere.** Organisers located in these jurisdictions may not create competitions.
 
 ## Why
 
@@ -33,7 +33,7 @@ This list may be changed by Northlatch Labs LLC at any time by publishing a new 
 
 ## Use of VPNs or location spoofing
 
-Circumventing these restrictions is a breach of the Interface Terms and the Participant Terms and may result in forfeiture of prize eligibility. It does not affect your ability to withdraw your own deposit.
+Circumventing these restrictions is a breach of the Interface Terms and the Participant Terms and may result in forfeiture of prize eligibility. It does not affect any entry already recorded on chain, or any refund you are owed.
 
 ---
 

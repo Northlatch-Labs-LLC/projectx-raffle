@@ -133,14 +133,13 @@ export function SiteHeader({ action }: { action?: React.ReactNode }) {
           is the contract's permanent identity (types never move across upgrades) and matches the
           footer's "draw contract" link. Hidden from screen readers' landmark clutter — the footer
           carries the same link with full context. */}
-      <div className="contractbar" aria-hidden="true">
+      <div className="contractbar" role="note" aria-label="Contract identity">
         <span className="cb-seal">Source-verified</span>
         <a
           className="cb-addr"
           href={`https://suiscan.xyz/mainnet/object/${ORIGINAL_PACKAGE_ID}`}
           target="_blank"
           rel="noreferrer"
-          tabIndex={-1}
         >
           {ORIGINAL_PACKAGE_ID.slice(0, 6)}…{ORIGINAL_PACKAGE_ID.slice(-4)} — the draw contract ↗
         </a>

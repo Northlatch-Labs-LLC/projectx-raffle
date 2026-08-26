@@ -4,7 +4,6 @@ import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { StackStrip } from './components/StackStrip';
 import { DrawArt } from './components/DrawArt';
-import { HeroBackdrop } from './components/HeroBackdrop';
 import { EscrowRail } from './components/EscrowRail';
 import { ScrollChoreography } from './components/ScrollChoreography';
 import { LiveGrid } from './components/CompetitionGrid';
@@ -121,14 +120,13 @@ export default async function HomePage() {
           see the ruling in operations/design-modernization/. */}
       <main className="home locked">
         <section className="hero homehero moment">
-          <HeroBackdrop />
           <div className="homehero-copy" data-reveal>
             <p className="eyebrow">Verifiable prize competitions</p>
             <h1>The raffle that runs <em>in public</em>.</h1>
             <p className="lede">
               Ticket money sits in the contract&rsquo;s escrow until the draw settles — the
-              organiser never holds the pot, and below the minimum every entrant is refunded
-              automatically.
+              organiser never holds the pot, and below the minimum every entrant can claim a
+              full refund from the contract.
             </p>
             <div className="herocta">
               {open.length > 0 ? (
@@ -280,7 +278,7 @@ export default async function HomePage() {
                   <h2>Sealed, waiting to draw</h2>
                   <p>
                     The entrant list is final and on chain. {sealed.length === 1 ? 'This draw runs' : 'These draws run'}{' '}
-                    at the time the competition was created with — not before, and not at anyone&rsquo;s discretion.
+                    at the draw time set when the competition was created — not before, and not at anyone&rsquo;s discretion.
                   </p>
                 </div>
                 <LiveGrid raffles={sealed} decimals={D} symbol={S} renderedAtMs={renderedAtMs} phase="sealed" />
@@ -311,8 +309,8 @@ export default async function HomePage() {
             <li><a href="/rules">01 &middot; Sealed first, drawn second &mdash; re-derive it anytime</a></li>
             <li><a href="/rules">02 &middot; One draw, on the record for good</a></li>
             <li><a href="/rules">03 &middot; Every entry holds one equal chance, free or paid</a></li>
-            <li><a href="/rules">04 &middot; Below the minimum, everyone is made whole &mdash; automatically</a></li>
-            <li><a href="/rules">05 &middot; Once entries close, anyone can start the draw</a></li>
+            <li><a href="/rules">04 &middot; Below the minimum, every entrant can claim a full refund &mdash; from the contract</a></li>
+            <li><a href="/rules">05 &middot; After the organiser&rsquo;s window, anyone can start the draw</a></li>
           </ul>
         </section>
 

@@ -85,7 +85,7 @@ function seed(nowMs: number): { spec: RaffleSpec; entries: Entry[] } {
         kind: 'online',
         label: 'Free online entry',
         instructions:
-          'Complete the free entry form once per calendar day, answering the same skill question. No purchase, no payment details. Your entry is added to the same draw with the same odds as a paid ticket.',
+          'Complete the free entry form once per calendar day, answering the same skill question. No purchase, no payment details. Your entry is added to the same draw with the same chance as a paid ticket.',
         maxPerEntrant: 1,
       },
     ],

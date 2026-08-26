@@ -3,11 +3,11 @@
 **Effective date:** 24 August 2026
 **Controller:** Northlatch Labs LLC, a Wyoming limited liability company (Wyoming Filing ID 2026-002064040), 5830 E 2nd St, Ste 7000 #38326, Casper, Wyoming 82609, United States · privacy@protocolx.io
 
-This policy covers the website at protocolx.io (the "Site"). Northlatch Labs LLC operates the Site's web infrastructure as the software developer and is the controller of the data the Site itself collects. Northlatch is not the operator or sponsor of the prize vault or of any competition; where an operator, sponsor or organiser collects data from you under its own terms, it is a separate controller.
+This policy covers the website at protocolx.io (the "Site"). Northlatch Labs LLC operates the Site's web infrastructure as the software developer and is the controller of the data the Site itself collects. Northlatch is not the operator or sponsor of the competition contract or of any competition; where an operator, sponsor or organiser collects data from you under its own terms, it is a separate controller.
 
 ## 1. What we collect
 
-- **Wallet address and on-chain activity** — your Sui address and the transactions you sign (deposits, withdrawals, entries, claims). These are public on the Sui blockchain and are also read and indexed by the Site.
+- **Wallet address and on-chain activity** — your Sui address and the transactions you sign (entries, refunds, claims). These are public on the Sui blockchain and are also read and indexed by the Site.
 - **Technical data** — IP address and approximate location derived from it (used to apply the Excluded Jurisdictions restrictions), browser and device type, referring page, pages viewed, timestamps.
 - **Organiser data** — legal name, country/state, contact email, competition details, and your acceptance record of the Organiser Terms. This is displayed publicly on your competition page, as the Organiser Terms require.
 - **Correspondence and reports** — anything sent to our email addresses, including competition reports.

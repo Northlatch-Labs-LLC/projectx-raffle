@@ -235,8 +235,8 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
                 <p className="muted">
                   Addresses on these pages are shortened so they can be read, with the middle
                   replaced by an ellipsis. That shortened form is a label rather than an address, so
-                  it cannot be pasted into a link. Use the <b>Verify this draw</b> button on a
-                  competition, or copy the full address from a block explorer.
+                  it cannot be pasted into a link. Use the <b>Verify</b> link on a row of the
+                  results page, or copy the full address from a block explorer.
                 </p>
               </>
             ) : (
@@ -328,7 +328,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
           <section className="band">
             <div className="bandhead">
               <h2>The result</h2>
-              <p>Drawn from Sui&rsquo;s own randomness at {stamp(drawnAt)}.</p>
+              <p>Drawn from Sui&rsquo;s own randomness at {drawnAt > 0 ? stamp(drawnAt) : 'a time this page could not read'}.</p>
             </div>
             <div className="panel stats">
               <div className="stat">
@@ -373,7 +373,9 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
                     }`}
                   {s.kind === 'drawn' && `Winner drawn — number #${String(s.detail.winning_ticket)}`}
                   {s.kind === 'paid' &&
-                    `Paid out ${formatMinor(BigInt(String(s.detail.amount ?? 0)), D, S)}`}
+                    (s.detail.amount == null
+                      ? 'Paid out — amount not read from this transaction'
+                      : `Paid out ${formatMinor(BigInt(String(s.detail.amount)), D, S)}`)}
                 </span>
                 <a className="digest tl-link" href={TX(s.digest)} target="_blank" rel="noreferrer">
                   <code>{short(s.digest, 8, 6)}</code>

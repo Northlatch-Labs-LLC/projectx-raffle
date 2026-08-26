@@ -141,7 +141,7 @@ export default function OperatorPage() {
       <SiteHeader action={<ConnectButton />} />
       <main>
         <section className="hero">
-          <p className="promoter">Operator console </p>
+          <p className="promoter">Operator console</p>
           <h1>Run a competition</h1>
           <p className="lede">
             Everything here needs the OperatorCap for the competition in question. Holding it is
@@ -199,7 +199,7 @@ export default function OperatorPage() {
                 <div className="stat"><span className="k">State</span><span className="v big">{stateName(raffle.state)}</span></div>
                 <div className="stat"><span className="k">Sold</span><span className="v big">{raffle.sold.toLocaleString()} / {raffle.spec.totalTickets.toLocaleString()}</span>
                   <small>Minimum {raffle.spec.minTickets.toLocaleString()} or every entrant is refunded.</small></div>
-                <div className="stat"><span className="k">Escrow</span><span className="v big">{formatMinor(raffle.escrowMinor, D, S)}</span></div>
+                <div className="stat"><span className="k">Escrow</span><span className="v big">{raffle.escrowMinor === null ? <span className="muted">not measured</span> : formatMinor(raffle.escrowMinor, D, S)}</span></div>
                 <div className="stat"><span className="k">Winner</span><span className="v">{raffle.winner ?? '—'}</span></div>
                 <div className="stat"><span className="k">Sales close</span><span className="v">{new Date(raffle.spec.closesAtMs).toLocaleString()}</span></div>
                 <div className="stat"><span className="k">Draw from</span><span className="v">{new Date(raffle.spec.drawAtMs).toLocaleString()}</span></div>
@@ -270,8 +270,8 @@ export default function OperatorPage() {
           <p className="label">What this console cannot do</p>
           <ul>
             <li><strong>It cannot void a winner or draw again.</strong> No such function exists — entry through the website is impossible without a correct answer, so nobody can be disqualified on that ground afterwards.</li>
-            <li><strong>It cannot change a raffle once created.</strong> Price, totals, dates and the fee are fixed at creation.</li>
-            <li><strong>It cannot refund an individual.</strong> Refunds happen only when a raffle closes under its minimum, and each entrant claims their own.</li>
+            <li><strong>It cannot change a competition once created.</strong> Price, totals, dates and the fee are fixed at creation.</li>
+            <li><strong>It cannot refund an individual.</strong> Refunds happen only when a competition closes under its minimum, and each entrant claims their own.</li>
           </ul>
         </section>
         <SiteFooter />

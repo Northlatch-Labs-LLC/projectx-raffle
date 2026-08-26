@@ -24,6 +24,7 @@ export function ScrollChoreography() {
     if (marked.length === 0) return;
 
     for (const el of marked) {
+      el.setAttribute('data-observed', '');
       const delay = el.dataset.revealDelay;
       if (delay) el.style.setProperty('--reveal-delay', `${delay}ms`);
     }

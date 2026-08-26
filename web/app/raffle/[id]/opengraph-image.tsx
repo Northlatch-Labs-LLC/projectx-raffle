@@ -4,7 +4,7 @@ import { ImageResponse } from 'next/og';
 import { DEPLOYMENT, RPC, STATE } from '../../chain/deployments';
 import { SITE_HOST } from '../../site';
 
-export const alt = 'A ProjectX competition';
+export const alt = 'A ProtocolX competition';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -69,7 +69,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const winning = f ? optionNumber(f.winning_ticket) : null;
   const sold = f ? Number(f.sold) : 0;
   const price = f ? Number(f.ticket_price) / 10 ** DEPLOYMENT.decimals : 0;
-  const title = f?.title ?? 'A ProjectX competition';
+  const title = f?.title ?? 'A ProtocolX competition';
   const promoter = f?.organiser_legal_name ?? 'ProjectX Protocol';
 
   return new ImageResponse(
@@ -92,7 +92,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', fontSize: 20, fontWeight: 600 }}>
-            <span>Project</span>
+            <span>Protocol</span>
             <span style={{ color: '#4da2ff' }}>X</span>
             <span>&nbsp;Raffle</span>
           </div>

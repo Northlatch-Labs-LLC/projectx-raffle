@@ -47,7 +47,7 @@ export interface ChainRaffle {
   readonly id: string;
   readonly spec: RaffleSpec;
   readonly sold: number;
-  readonly escrowMinor: bigint;
+  readonly escrowMinor: bigint | null;
   readonly state: number;
   readonly winner: string | null;
   readonly feeBps: number;
@@ -124,7 +124,7 @@ export async function readRaffle(
     id: raffleId,
     spec,
     sold: asNumber(f.sold),
-    escrowMinor: BigInt(f.escrow ?? 0),
+    escrowMinor: f.escrow == null ? null : BigInt(f.escrow),
     state: asNumber(f.state),
     winner: optionAddress(f.winner),
     feeBps: asNumber(f.fee_bps_snapshot),
@@ -263,7 +263,8 @@ export async function readPlatform(client: SuiClient, platformId: string) {
     feeBps: asNumber(f.fee_bps),
     paused: Boolean(f.paused),
     rafflesCreated: asNumber(f.raffles_created),
-    treasury: BigInt((f.treasury as string | number | undefined) ?? 0),
+    treasury:
+      f.treasury == null ? null : BigInt(f.treasury as string | number),
   };
 }
 
@@ -443,7 +444,7 @@ export async function readEntrant(
   client: SuiClient,
   raffleId: string,
   who: string,
-): Promise<{ tickets: number; paidMinor: bigint; refunded: boolean } | null> {
+): Promise<{ tickets: number; paidMinor: bigint | null; refunded: boolean } | null> {
   const res = await client.getObject({ id: raffleId, options: { showContent: true } });
   const content = res.data?.content;
   if (!content || content.dataType !== "moveObject") {
@@ -462,7 +463,7 @@ export async function readEntrant(
   if (!v) return null;
   return {
     tickets: asNumber(v.tickets),
-    paidMinor: BigInt(String(v.paid ?? 0)),
+    paidMinor: v.paid == null ? null : BigInt(String(v.paid)),
     refunded: Boolean(v.refunded),
   };
 }

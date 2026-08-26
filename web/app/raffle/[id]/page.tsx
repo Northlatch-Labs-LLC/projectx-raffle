@@ -97,7 +97,7 @@ export default function CompetitionPage() {
   const [busy, setBusy] = useState(false);
   const [openRoute, setOpenRoute] = useState<string | null>(null);
   const [entrants, setEntrants] = useState<{ participants: Participant[]; totalTickets: number; complete: boolean } | null>(null);
-  const [myEntry, setMyEntry] = useState<{ tickets: number; paidMinor: bigint; refunded: boolean } | null>(null);
+  const [myEntry, setMyEntry] = useState<{ tickets: number; paidMinor: bigint | null; refunded: boolean } | null>(null);
   const [refunding, setRefunding] = useState(false);
 
   const load = useCallback(async () => {
@@ -198,7 +198,7 @@ export default function CompetitionPage() {
   // reached — and it was where two of the four unexpanded `$mainnet` markers sat unnoticed.
   if (!featured || !raffle) {
     const why = !featured
-      ? 'No competition is running on Sui Mainnet yet.'
+      ? 'No competition is running on Sui mainnet yet.'
       : loadError ?? 'Could not read the competition.';
     return (
       <>
@@ -258,14 +258,14 @@ export default function CompetitionPage() {
       <main>
         {/* Stated on the competition itself, not only by its absence from the homepage.
             The page keeps working: entrants who paid can still read their entry, the sealed list
-            and the winning number, and can still claim a refund. Withdrawing a listing is ProjectX
+            and the winning number, and can still claim a refund. Withdrawing a listing is ProtocolX
             declining to promote a competition — it is not the record being removed, and a reader
             who followed a link deserves to be told which of the two happened. */}
         {!listed && (
           <section className="panel delisted">
-            <h2>Not listed by ProjectX</h2>
+            <h2>Not listed by ProtocolX</h2>
             <p>
-              This competition has been withdrawn from ProjectX&rsquo;s listings and is no longer
+              This competition has been withdrawn from ProtocolX&rsquo;s listings and is no longer
               promoted here. It is still recorded on Sui, and nothing about it has been altered:
               the entrant list, the winning number and every transaction remain public and can be
               re-derived by anyone.
@@ -283,7 +283,7 @@ export default function CompetitionPage() {
           <p className="lede">{spec.prizeDescription}</p>
           <ul className="tags">
             {spec.gasSponsored && <li className="badge cyan dot">No network fees — paid by the organiser</li>}
-            {spec.freeRoutes.length > 0 && <li className="badge accent">Free entry available · same odds</li>}
+            {spec.freeRoutes.length > 0 && <li className="badge accent">Free entry available · same chance</li>}
             <li className="badge">Skill question required</li>
           </ul>
         </section>
@@ -411,6 +411,10 @@ export default function CompetitionPage() {
               <p className="muted">
                 This wallet has no entry in this competition. If you entered with another one,
                 connect that instead.
+              </p>
+            ) : myEntry.paidMinor === null ? (
+              <p className="muted">
+                This entry&rsquo;s payment amount could not be read — reload to try again.
               </p>
             ) : myEntry.refunded ? (
               <p className="muted">
@@ -545,7 +549,7 @@ export default function CompetitionPage() {
           <ol className="guarantees">
             <li><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards, and the closing transaction is timestamped on chain.</li>
             <li><b>The winning number comes from the blockchain.</b> It does not exist until the draw transaction runs, so nobody can know it or steer it beforehand.</li>
-            <li><b>Retrying is impossible, not merely unprofitable.</b> Sui refuses any transaction that places another command after one using randomness, so a “draw, and cancel it if I lost” attempt is rejected before it ever executes.</li>
+            <li><b>Retrying is impossible, not merely unprofitable.</b> Sui refuses any transaction that places another command after one using randomness, so a “draw, and cancel it if I lose” attempt is rejected before it ever executes.</li>
             <li><b>The draw happens once.</b> A second attempt is rejected by the contract.</li>
             <li><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it.</li>
           </ol>

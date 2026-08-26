@@ -176,7 +176,7 @@ export default async function ForOrganisersPage() {
 
         {/* The story block — one raffle, told as a scene. Every image in it is a mechanism. */}
         <section className="defn story" aria-label="How a raffle unfolds">
-          <p className="defn-word">a raffle, on a tuesday</p>
+          <p className="defn-word">a competition, on a Tuesday</p>
           <p className="defn-body">
             Someone creates the competition; the contract snapshots the fee and opens the doors.
             Tickets arrive — a few dozen at first, then hundreds — and every coin goes straight

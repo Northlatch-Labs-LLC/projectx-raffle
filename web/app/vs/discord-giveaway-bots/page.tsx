@@ -84,8 +84,8 @@ export default function VsBotsPage() {
             </li>
             <li>
               <b>They cannot refund.</b> If a paid raffle undersells, refunds are a manual
-              promise. On chain, a raffle that misses its minimum refunds every entrant
-              automatically from escrow — the failure mode is money back, not money gone.
+              promise. On chain, a raffle that misses its minimum lets every entrant claim a
+              full refund from the contract — the failure mode is money back, not money gone.
             </li>
           </ol>
           <p className="closer">&mdash; a bot picks names. A contract settles money.</p>
@@ -106,7 +106,7 @@ export default function VsBotsPage() {
               <tbody>
                 <tr><th scope="row">Who holds the pot</th><td>The organiser</td><td>The site operator</td><td>The contract, in escrow</td></tr>
                 <tr><th scope="row">Winner selection</th><td>Off-chain, unverifiable</td><td>Off-chain, unverifiable</td><td>On-chain, re-derivable by anyone</td></tr>
-                <tr><th scope="row">Undersold raffle</th><td>Manual promise</td><td>Operator policy</td><td>Automatic refund from escrow</td></tr>
+                <tr><th scope="row">Undersold raffle</th><td>Manual promise</td><td>Operator policy</td><td>Every entrant can claim a full refund from the contract</td></tr>
                 <tr><th scope="row">Ticket currency</th><td>None — no payments</td><td>Whatever the site accepts</td><td>Any Sui coin type</td></tr>
                 <tr><th scope="row">Free promo entries</th><td>Yes</td><td>Sometimes</td><td>Yes — same weight as paid, enforced</td></tr>
                 <tr><th scope="row">Cost</th><td>Free</td><td>Varies</td><td>A single fee on ticket sales, shown live before you sign</td></tr>

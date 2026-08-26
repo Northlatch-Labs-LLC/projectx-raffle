@@ -53,7 +53,7 @@ export default function AdminPage() {
     feeBps: number;
     paused: boolean;
     rafflesCreated: number;
-    treasury?: bigint;
+    treasury: bigint | null;
   } | null>(null);
   const [feeInput, setFeeInput] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
@@ -112,10 +112,10 @@ export default function AdminPage() {
       <SiteHeader action={<ConnectButton />} />
       <main>
         <section className="hero">
-          <p className="promoter">Platform admin </p>
+          <p className="promoter">Platform admin</p>
           <h1>Platform settings</h1>
           <p className="lede">
-            The fee ProjectX takes, whether new competitions may be created, and the platform
+            The fee ProtocolX takes, whether new competitions may be created, and the platform
             treasury. Everything here needs the PlatformCap.
           </p>
         </section>
@@ -130,7 +130,7 @@ export default function AdminPage() {
               <div className="stat">
                 <span className="k">Platform fee</span>
                 <span className="v big">
-                  {platform ? `${(platform.feeBps / 100).toFixed(2)}%` : '—'}
+                  {platform ? `${(platform.feeBps / 100).toFixed(1)}%` : '—'}
                 </span>
                 <small>Snapshotted into each competition at creation.</small>
               </div>
@@ -176,7 +176,7 @@ export default function AdminPage() {
                   inputMode="numeric"
                 />
                 <small>
-                  {feeValid ? `${(feeBps / 100).toFixed(2)}% of ticket revenue.` : `0 to ${MAX_FEE_BPS}.`}{' '}
+                  {feeValid ? `${(feeBps / 100).toFixed(1)}% of ticket revenue.` : `0 to ${MAX_FEE_BPS}.`}{' '}
                   100 bps is 1%. The contract caps this at {MAX_FEE_BPS / 100}%.
                 </small>
               </label>
@@ -193,7 +193,7 @@ export default function AdminPage() {
                     ? 'Requires the PlatformCap'
                     : platform?.feeBps === feeBps
                       ? 'Already set to this'
-                      : `Set the fee to ${(feeBps / 100).toFixed(2)}%`}
+                      : `Set the fee to ${(feeBps / 100).toFixed(1)}%`}
               </button>
               <small className="warnline wide">
                 Each competition keeps the fee that applied on the day it was created. Changing it
@@ -284,7 +284,7 @@ export default function AdminPage() {
               </div>
               <small className="warnline">
                 Pausing stops new competitions being created. It cannot touch one already running:
-                a lever that froze live competitions would make ProjectX a party to somebody else’s
+                a lever that froze live competitions would make ProtocolX a party to somebody else’s
                 promotion, and their entrants would have to trust us not to pull it.
               </small>
             </section>
@@ -311,9 +311,11 @@ export default function AdminPage() {
                 >
                   {busy === 'withdraw'
                     ? 'Confirm…'
-                    : platform?.treasury
-                      ? `Withdraw ${formatMinor(platform.treasury, D, S)}`
-                      : 'Nothing to withdraw'}
+                    : platform && platform.treasury === null
+                      ? <span className="mono muted">not measured</span>
+                      : platform?.treasury
+                        ? `Withdraw ${formatMinor(platform.treasury, D, S)}`
+                        : 'Nothing to withdraw'}
                 </button>
               </div>
             </section>

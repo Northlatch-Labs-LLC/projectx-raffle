@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0e1726',
+  themeColor: '#F4F6F8',
   colorScheme: 'dark light',
 };
 
@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var c=localStorage.getItem('px-theme');var d=c?c==='dark':true;document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','dark')}`,
+            __html: `try{var c=localStorage.getItem('px-theme');var d = c === 'dark';document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}`,
           }}
         />
       </head>

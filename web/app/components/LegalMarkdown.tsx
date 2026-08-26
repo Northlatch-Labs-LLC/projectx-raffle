@@ -39,13 +39,13 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
     const tok = m[0];
     if (tok.startsWith('**')) {
       out.push(
-        <strong key={`${keyPrefix}-b${i}`} className="font-semibold text-white">
+        <strong key={`${keyPrefix}-b${i}`} className="font-semibold text-[var(--px-ink)]">
           {tok.slice(2, -2)}
         </strong>,
       );
     } else {
       out.push(
-        <code key={`${keyPrefix}-c${i}`} className="rounded bg-white/[0.06] px-1 py-0.5 text-[0.9em]">
+        <code key={`${keyPrefix}-c${i}`} className="rounded-[2px] bg-[var(--px-elevated)] px-1 py-0.5 text-[0.9em]">
           {tok.slice(1, -1)}
         </code>,
       );
@@ -57,7 +57,7 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
   return out;
 }
 
-const P = 'text-[1.0625rem] leading-[1.68] text-[var(--muted,#9aa4b2)]';
+const P = 'text-[1.0625rem] leading-[1.68] text-[var(--px-muted)]';
 
 export function LegalMarkdown({ source }: { source: string }) {
   const lines = source.split('\n');
@@ -96,10 +96,10 @@ export function LegalMarkdown({ source }: { source: string }) {
     const [head, ...body] = table;
     if (!head) return;
     blocks.push(
-      <div key={`t${key++}`} className="mt-5 overflow-x-auto rounded-xl border border-white/[0.08]">
+      <div key={`t${key++}`} className="mt-5 overflow-x-auto rounded-[2px] border border-[var(--px-border)]">
         <table className="w-full border-collapse text-left text-[0.875rem]">
           <thead>
-            <tr className="border-b border-white/[0.1] bg-white/[0.02] text-[var(--faint,#7b8493)]">
+            <tr className="border-b border-[var(--px-border)] bg-[var(--px-elevated)] text-[var(--px-faint)]">
               {head.map((h, n) => (
                 <th key={n} className="p-3 font-medium">
                   {h}
@@ -109,9 +109,9 @@ export function LegalMarkdown({ source }: { source: string }) {
           </thead>
           <tbody>
             {body.map((row, n) => (
-              <tr key={n} className="border-b border-white/[0.05] last:border-0">
+              <tr key={n} className="border-b border-[var(--px-border)] last:border-0">
                 {row.map((cell, c) => (
-                  <td key={c} className="p-3 font-mono text-[var(--muted,#9aa4b2)]">
+                  <td key={c} className="p-3 font-mono text-[var(--px-muted)]">
                     {cell}
                   </td>
                 ))}
@@ -155,7 +155,7 @@ export function LegalMarkdown({ source }: { source: string }) {
 
     if (t === '---') {
       flushAll();
-      blocks.push(<hr key={`h${key++}`} className="mt-8 border-white/[0.08]" />);
+      blocks.push(<hr key={`h${key++}`} className="mt-8 border-[var(--px-border)]" />);
       continue;
     }
 
@@ -168,20 +168,20 @@ export function LegalMarkdown({ source }: { source: string }) {
         blocks.push(
           <h1
             key={`h${key++}`}
-            className="text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+            className="text-3xl font-semibold tracking-tight text-[var(--px-ink)] sm:text-4xl"
           >
             {text}
           </h1>,
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={`h${key++}`} className="mt-10 text-xl font-semibold text-white">
+          <h2 key={`h${key++}`} className="mt-10 text-xl font-semibold text-[var(--px-ink)]">
             {inline(text, `h${key}`)}
           </h2>,
         );
       } else {
         blocks.push(
-          <h3 key={`h${key++}`} className="mt-7 text-base font-semibold text-white">
+          <h3 key={`h${key++}`} className="mt-7 text-base font-semibold text-[var(--px-ink)]">
             {inline(text, `h${key}`)}
           </h3>,
         );

@@ -33,7 +33,7 @@ ProtocolX (${SITE_ORIGIN}) runs verifiable prize competitions:
 - Ticket money is held in smart-contract escrow, never by the organiser
 - The winning number comes from Sui's own randomness; the draw is a public transaction anyone can re-derive
 - The entrant list is sealed before the winning number exists; the contract rejects any other order
-- If the minimum ticket count is not met, every entrant is refunded automatically from escrow
+- If the minimum ticket count is not met, every entrant can claim a full refund from the contract
 - A free promotional entry carries exactly the weight of a paid ticket, enforced by the contract
 ${feeLine}
 - The deployed contract is source-verified on chain and internally audited (no third-party audit)

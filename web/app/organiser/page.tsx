@@ -416,7 +416,7 @@ export default function OrganiserPage() {
       <SiteHeader action={<ConnectButton />} />
       <main>
         <section className="hero">
-          <p className="promoter">Organiser console </p>
+          <p className="promoter">Organiser console</p>
           <h1>Create a competition</h1>
           <p className="lede">
             These values are written into the contract and cannot be changed afterwards. Entrants
@@ -456,8 +456,8 @@ export default function OrganiserPage() {
           </div>
           <div className="stat">
             <span className="k">Platform fee</span>
-            <span className="v big">{platform ? `${(platform.feeBps / 100).toFixed(2)}%` : '—'}</span>
-            <small>Snapshotted into your raffle when it is created. It cannot be raised afterwards.</small>
+            <span className="v big">{platform ? `${(platform.feeBps / 100).toFixed(1)}%` : '—'}</span>
+            <small>Snapshotted into your competition when it is created. It cannot be raised afterwards.</small>
           </div>
           <div className="stat">
             <span className="k">Competitions created</span>
@@ -679,7 +679,7 @@ export default function OrganiserPage() {
             <p>
               The <strong>OperatorCap</strong> for this competition is now in your wallet. It is the
               only authority that can record free entries, trigger the draw within your window, and
-              claim the proceeds. Do not transfer it to anyone you would not trust with the raffle.
+              claim the proceeds. Do not transfer it to anyone you would not trust with the competition.
             </p>
             {linkError && (
               <p className="unlinked">
@@ -696,10 +696,10 @@ export default function OrganiserPage() {
         <section className="panel disclaimer">
           <p className="label">What the contract guarantees, and what stays yours</p>
           <ul>
-            <li><strong>The contract holds the money and the result.</strong> Ticket revenue sits in escrow until the competition finishes, the entrant list seals itself when sales close, and the winner is drawn on chain where anyone can check it.</li>
+            <li><strong>The contract holds the money and the result.</strong> Ticket revenue sits in escrow until the competition finishes, the entrant list is sealed by a separate transaction once sales close — anyone may send it — and the winner is drawn on chain where anyone can check it.</li>
             <li><strong>You remain the promoter.</strong> The prize is yours to hold and deliver, and the competition is run in your name — shown to every entrant, on chain, exactly as you enter it here.</li>
-            <li><strong>The skill question and free entry routes are yours to set.</strong> They describe how you run the competition around the draw, so they are configured with your raffle rather than fixed by the contract.</li>
-            <li><strong>Take your own legal advice.</strong> You are the promoter under UK competition law, so the rules, eligibility and prize delivery are your responsibility. We provide the draw; the promotion is yours.</li>
+            <li><strong>The skill question and free entry routes are yours to set.</strong> They describe how you run the competition around the draw, so they are configured with your competition rather than fixed by the contract.</li>
+            <li><strong>Take your own legal advice.</strong> You are the promoter under the competition law that applies to you, so the rules, eligibility and prize delivery are your responsibility. We provide the draw; the promotion is yours.</li>
           </ul>
         </section>
         <SiteFooter />

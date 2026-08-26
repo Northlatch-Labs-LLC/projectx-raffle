@@ -13,7 +13,7 @@ const STACK = [
   { name: 'Sui randomness', role: 'Picks the winner', href: 'https://docs.sui.io/guides/developer/advanced/randomness-onchain' },
   { name: 'Move', role: 'The draw contract', href: 'https://move-language.github.io/move/' },
   { name: 'Wallet Standard', role: 'You hold your entry', href: 'https://docs.sui.io/standards/wallet-standard' },
-  { name: 'Surge', role: 'Sui wallet · supported', href: 'https://surf.tech' },
+  { name: 'Surf', role: 'Sui wallet · supported', href: 'https://surf.tech' },
   { name: 'Suiscan', role: 'Check it yourself', href: 'https://suiscan.xyz' },
   { name: 'ProjectX API', role: 'Draw data · ours', href: 'https://projectxprotocol.dev/builders#api' },
 ] as const;

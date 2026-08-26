@@ -11,7 +11,11 @@
  */
 export function EscrowRail({ className }: { className?: string }) {
   return (
-    <div className={`rail ${className ?? ''}`} aria-hidden="true">
+    <div
+      className={`rail ${className ?? ''}`}
+      role="img"
+      aria-label="Buyer to contract, where funds are locked, to winner or full refund"
+    >
       <span className="rail-node">Buyer</span>
       <span className="rail-link" />
       <span className="rail-node rail-contract">

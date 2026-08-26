@@ -149,8 +149,17 @@ function ResultCard({ r, D, S, i = 0 }: { r: RaffleSummary; D: number; S: string
           <>
             <h3 className="ctitle">{r.title}</h3>
             <p className="cprize">
-              This competition did not reach its minimum of {r.minTickets.toLocaleString()}{' '}
-              tickets, so every entrant is refunded in full.
+              {r.sold < r.minTickets ? (
+                <>
+                  This competition is refunding: {r.sold.toLocaleString()} of the{' '}
+                  {r.minTickets.toLocaleString()} tickets it needed.
+                </>
+              ) : (
+                <>
+                  This competition is refunding — the draw did not run. Every entrant can claim
+                  in full.
+                </>
+              )}
             </p>
           </>
         ) : (

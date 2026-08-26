@@ -22,7 +22,7 @@ export default function RestrictedPage() {
     <>
       <SiteHeader />
       <main className="mx-auto w-full max-w-2xl px-5 py-20 sm:px-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-white">
+        <h1 className="text-3xl font-semibold tracking-tight text-[var(--px-ink)]">
           Not available in your location
         </h1>
         <p className="mt-4 text-[1.0625rem] leading-[1.68] opacity-80">
