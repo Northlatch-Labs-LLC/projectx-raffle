@@ -26,7 +26,7 @@ const DESCRIPTION =
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Raffle — ProjectX Protocol', template: '%s — ProtocolX' },
+  title: { default: 'ProtocolX — the draw happens in public', template: '%s — ProtocolX' },
   description: DESCRIPTION,
   applicationName: 'ProtocolX',
   // './' resolves against each page's own path. A literal '/' here is inherited by every route,
