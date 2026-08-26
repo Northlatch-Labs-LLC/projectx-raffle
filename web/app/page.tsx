@@ -124,7 +124,7 @@ export default async function HomePage() {
           <HeroBackdrop />
           <div className="homehero-copy" data-reveal>
             <p className="eyebrow">Verifiable prize competitions</p>
-            <h1>The draw happens <em>in public</em>.</h1>
+            <h1>The raffle that runs <em>in public</em>.</h1>
             <p className="lede">
               Ticket money sits in the contract&rsquo;s escrow until the draw settles — the
               organiser never holds the pot, and below the minimum every entrant is refunded
@@ -165,12 +165,14 @@ export default async function HomePage() {
 
         {/* Screen 2 — the machine. The rail restaged as the screen's single subject. */}
         <section className="moment railscreen" data-reveal>
-          <p className="kicker">Where the money sits</p>
-          <h2>Funds never touch an account we control.</h2>
+          <p className="kicker">Where the money lives</p>
+          <h2>Your money waits in glass.</h2>
           <EscrowRail className="rail-large" />
           <p className="muted railcaption">
-            Entry to escrow to payout — or, below the minimum, back to every entrant. The
-            organiser is not on the rail.
+            The moment you buy a ticket, the contract takes your coin into escrow and keeps it
+            there — visible on chain for anyone to watch — until settlement sends it to the
+            winner, or back to you in full if the minimum isn&rsquo;t met. That path is
+            guaranteed by the contract itself.
           </p>
         </section>
 
@@ -181,9 +183,9 @@ export default async function HomePage() {
             <p className="kicker">How a draw works</p>
             <DrawArt className="scene-art" drawNumber={drawCount} />
             <div className="scene-captions" aria-hidden="false">
-              <p className="scene-caption" data-caption="1">01 · Entries are recorded</p>
-              <p className="scene-caption" data-caption="2">02 · The list is sealed</p>
-              <p className="scene-caption" data-caption="3">03 · A number is drawn</p>
+              <p className="scene-caption" data-caption="1">01 · Every entry lands on the chain the moment it&rsquo;s made</p>
+              <p className="scene-caption" data-caption="2">02 · At close, the list is sealed and published</p>
+              <p className="scene-caption" data-caption="3">03 · Sui&rsquo;s randomness delivers the number; the winner is paid in the same motion</p>
             </div>
             <a className="scene-skip" href="/rules">Read the full mechanism &rarr;</a>
           </div>
@@ -196,7 +198,12 @@ export default async function HomePage() {
           if (!r) return null;
           return (
             <section className="moment receiptscreen" data-reveal>
-              <p className="kicker">Every result is a public receipt</p>
+              <p className="kicker">The receipt</p>
+              <p className="muted railcaption">
+                Every settled draw leaves a public record — the sealed list, the number, the
+                winner, the payout. Open it, re-derive it, keep it. The chain remembers so
+                you&rsquo;re free to forget.
+              </p>
               <article className="receipt">
                 <header>
                   <span className="receipt-k">Draw settled</span>
@@ -213,7 +220,7 @@ export default async function HomePage() {
                 </ul>
                 <footer>
                   <span className="receipt-seal">Settled &#10003;</span>
-                  <a href={`/verify/${r.id}`}>Verify it yourself, line by line &rarr;</a>
+                  <a href={`/verify/${r.id}`}>Re-derive this draw &rarr;</a>
                 </footer>
               </article>
               <a className="ghostlink" href="/results">All results &rarr;</a>
@@ -243,9 +250,13 @@ export default async function HomePage() {
                 <div className="ol-row" role="presentation">
                   <span className="ol-k">Next competition</span>
                   <span className="ol-dots" aria-hidden="true" />
-                  <span className="ol-v">Awaiting organiser</span>
+                  <span className="ol-v">Being prepared</span>
                 </div>
-                <a className="go" href="/organiser">Run a competition</a>
+                <p className="muted ol-note">
+                  When it opens, every ticket and every step will be on the chain from the first
+                  entry.
+                </p>
+                <a className="go" href="/organiser">Create your competition</a>
               </section>
             )}
 
@@ -295,13 +306,13 @@ export default async function HomePage() {
         {/* Screen 6 — the guarantee: one sentence, five facts as chips. The prose behind each
             chip lives at /rules; the facts themselves never leave this page. */}
         <section className="moment guaranteescreen" data-reveal>
-          <h2 className="g-sentence">The draw cannot be influenced, repeated, or quietly edited.</h2>
+          <h2 className="g-sentence">One sealed list, one draw, one result — on the chain, in public, forever.</h2>
           <ul className="g-chips">
-            <li><a href="/rules">01 &middot; Sealed list, re-derivable by anyone</a></li>
-            <li><a href="/rules">02 &middot; The draw runs once</a></li>
-            <li><a href="/rules">03 &middot; Free entries weigh the same as paid</a></li>
-            <li><a href="/rules">04 &middot; Auto-refund below minimum</a></li>
-            <li><a href="/rules">05 &middot; Anyone can trigger the draw after close</a></li>
+            <li><a href="/rules">01 &middot; Sealed first, drawn second &mdash; re-derive it anytime</a></li>
+            <li><a href="/rules">02 &middot; One draw, on the record for good</a></li>
+            <li><a href="/rules">03 &middot; Every entry holds one equal chance, free or paid</a></li>
+            <li><a href="/rules">04 &middot; Below the minimum, everyone is made whole &mdash; automatically</a></li>
+            <li><a href="/rules">05 &middot; Once entries close, anyone can start the draw</a></li>
           </ul>
         </section>
 
@@ -309,12 +320,12 @@ export default async function HomePage() {
           <div className="inkband-inner">
             <div className="inkband-copy">
               <p className="kicker">For competition organisers</p>
-              <h2>Run a draw no one has to trust you for.</h2>
+              <h2>Run a draw your community can watch.</h2>
               <p>
-                You already run the competition and own the customer. The part that costs you
-                arguments — proving the draw was fair — is the part we replace: entries seal the
-                moment sales close, the winning number comes from Sui itself, and anyone can
-                re-derive the result afterwards.
+                Create a competition and the contract does the careful part for you — it holds
+                every ticket in escrow, seals the list, draws from Sui&rsquo;s randomness, and
+                settles the prize in public. Your entrants get proof instead of promises, and you
+                get to be the organiser who showed them the whole machine.
               </p>
               <div className="herocta orgcta">
                 <a className="go" href="/organiser">Start a competition</a>
@@ -325,7 +336,7 @@ export default async function HomePage() {
               <p className="fee-num">{feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : '—'}</p>
               <p className="fee-src">
                 {feeBps !== null
-                  ? 'of ticket sales · no listing fee · nothing else'
+                  ? 'of ticket sales · locked at creation · never raised on you'
                   : 'the fee could not be read from chain just now — it is shown live before you sign'}
               </p>
             </div>

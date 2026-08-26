@@ -129,12 +129,12 @@ export default async function ForOrganisersPage() {
       <main className="home">
         <section className="hero moment" data-reveal>
           <p className="kicker">For competition organisers</p>
-          <h1>Your competition. Your licence. A draw anyone can re-derive.</h1>
+          <h1>Your competition. Your licence. A draw the whole room can check.</h1>
           <p className="lede">
-            You run the competition, you hold the prize and you keep the customer. The one part
-            that costs you arguments — proving the draw was fair — stops being your word and
-            becomes a transaction on a public chain, which the entrant accusing you can check
-            without asking you for anything.
+            You bring the prize, the audience, and the licence. The contract brings the rest —
+            escrowed ticket funds, a sealed entry list, an on-chain draw, and a receipt every
+            entrant can re-derive for themselves. You stay the promoter, and local rules stay
+            yours to meet; the machinery simply makes meeting them easy to show.
           </p>
           <div className="herocta">
             <a className="go primary" href="/organiser/apply">Apply to run competitions</a>
@@ -144,7 +144,7 @@ export default async function ForOrganisersPage() {
 
         <section className="panel rules" data-reveal>
           <p className="label">The rule your draw is measured against</p>
-          <h2>&ldquo;Verifiably random&rdquo; is a standard. A screenshot is not.</h2>
+          <h2>The standard you&rsquo;ll exceed.</h2>
           <p>
             <strong>CAP Code rule 8.24</strong> requires that prizes are awarded in accordance with
             the laws of chance and — unless winners are selected by a computer process producing{' '}
@@ -152,18 +152,16 @@ export default async function ForOrganisersPage() {
             supervision of an independent person.
           </p>
           <p>
-            The ASA&rsquo;s guidance on that rule adds the part that costs money: stating that a
-            random process was used is not, in itself, evidence that one was. The evidence it has
-            accepted includes a screenshot of a spreadsheet&rsquo;s <code>RAND</code> function — a
-            document produced by the promoter, after the draw, that nobody outside the promoter can
-            reproduce, contradict or repeat.
+            Most organisers reach for screenshots. You&rsquo;ll hand your entrants a public
+            blockchain record: the sealed list, the random number from Sui&rsquo;s own beacon,
+            the settlement — each step re-derivable by anyone, indefinitely. That&rsquo;s not
+            just meeting the standard; that&rsquo;s setting one your entrants will start
+            expecting everywhere.
           </p>
           <p>
-            What this contract produces instead is a transaction. The winning number comes from the
-            Sui network&rsquo;s own randomness beacon; it does not exist until the draw transaction
-            executes, it is recorded permanently when it does, and the selection it makes can be
-            repeated from public data by anyone who cares to — including the person who thinks you
-            rigged it, and including them a year later.
+            The contract keeps four promises on your behalf: the entry list is sealed before the
+            winner is chosen; the draw runs exactly once; the field closes when entries close;
+            and free promotional entries carry precisely the same chance as paid tickets.
           </p>
           <p className="muted">
             This page describes a mechanism. It is not legal advice, it claims no approval or
@@ -175,9 +173,25 @@ export default async function ForOrganisersPage() {
           </p>
         </section>
 
+
+        {/* The story block — one raffle, told as a scene. Every image in it is a mechanism. */}
+        <section className="defn story" aria-label="How a raffle unfolds">
+          <p className="defn-word">a raffle, on a tuesday</p>
+          <p className="defn-body">
+            Someone creates the competition; the contract snapshots the fee and opens the doors.
+            Tickets arrive — a few dozen at first, then hundreds — and every coin goes straight
+            into escrow, a pot growing in glass where the whole community can watch it. Free
+            entries slip in beside the paid ones, each carrying the same chance. At close, the
+            list is sealed and published. Then the number arrives — not from an office, not from
+            a hat, but from the chain itself — and lands on ticket 214. The winner is paid in the
+            same settlement that names them, before anyone thinks to ask. The receipt stays on
+            the chain, where next Tuesday&rsquo;s entrants will find it.
+          </p>
+        </section>
+
         <section className="band">
           <div className="bandhead">
-            <h2>Four things a live draw cannot prove</h2>
+            <h2>Four things only a contract can prove</h2>
             <p>
               A recorded draw proves a number was read out. A certificate proves somebody was
               willing to sign one. Neither settles any of these, and the contract settles all four
@@ -220,11 +234,14 @@ export default async function ForOrganisersPage() {
           <div className="inkband-inner">
             <div className="inkband-copy">
               <p className="kicker">What it costs</p>
-              <h2>One fee, written into the contract.</h2>
+              <h2>The fairest deal in the room.</h2>
               <p>
-                Snapshotted into your competition when it is created and never raisable on you
-                afterwards — the contract enforces it and takes it automatically at settlement.
-                No setup fee, no subscription; a competition that raises nothing pays nothing.
+                The rate is snapshotted into your competition at creation, so the fee you launch
+                with is the fee you settle with — locked in the contract for the life of that
+                draw. No listing fee, no subscription; a competition that raises nothing pays
+                nothing. And your entrants are protected the whole way: below the minimum, the
+                contract refunds every one of them in full. Their money is safe by construction —
+                which makes your next raffle easier to sell than your last.
               </p>
               {feeBps === null && (
                 <p className="muted">
@@ -235,7 +252,7 @@ export default async function ForOrganisersPage() {
             </div>
             <div className="feeproof">
               <p className="fee-num">{feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : '—'}</p>
-              <p className="fee-src">of ticket sales · no listing fee · nothing else</p>
+              <p className="fee-src">of ticket sales · locked at creation · never raised on you</p>
             </div>
           </div>
         </section>
@@ -312,7 +329,7 @@ export default async function ForOrganisersPage() {
         <section className="panel orgpitch">
           <div className="orgpitch-copy">
             <p className="label">The part you can check before you decide</p>
-            <h2>Do not take this page&rsquo;s word for any of it.</h2>
+            <h2>See it proven, then run yours.</h2>
             <p>
               {demo ? (
                 <>

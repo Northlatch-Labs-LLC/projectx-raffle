@@ -17,7 +17,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variabl
 const SITE = SITE_ORIGIN;
 const TITLE = 'ProtocolX — the draw happens in public';
 const DESCRIPTION =
-  'Prize competitions whose draw can be re-derived from the blockchain by anyone. Entries are sealed when sales close and the winning number comes from Sui itself — no trust in the organiser or in ProjectX required.';
+  'On-chain raffles on Sui: the contract holds every ticket in escrow, seals the list, draws the number, and pays the winner in public — every step yours to check, tonight or in ten years.';
 
 /**
  * `metadataBase` is what makes the relative OG image resolve to an absolute URL. Without it
@@ -26,7 +26,7 @@ const DESCRIPTION =
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'ProtocolX — the draw happens in public', template: '%s — ProtocolX' },
+  title: { default: 'ProtocolX — the raffle that runs in public', template: '%s — ProtocolX' },
   description: DESCRIPTION,
   applicationName: 'ProtocolX',
   // './' resolves against each page's own path. A literal '/' here is inherited by every route,
