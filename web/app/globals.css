@@ -147,6 +147,38 @@
      near-black disc. The ticket count simply vanished, and no build or test can see that. */
   --px-art-well: rgba(5, 8, 15, 0.4);
   --px-art-core: rgba(9, 14, 26, 0.97);
+
+  /* --- Settlement Layer semantic tokens (re-theme, PR 1 of 3) ----------------------------
+     The identity migration lands in three deploys: this alias layer, then the value flip,
+     then the art. These names are the *interface* the re-themed components will reference;
+     today every one of them aliases the --px-* token carrying the current value, so this
+     block changes nothing a user can see — it exists so the flip is a value edit here rather
+     than a sweep of component rules, and so the state names below can be policed from day one.
+
+     `--state-*` is the pair of hues with reserved meaning in the new identity: confirmed
+     green may mark only what the chain has settled, pending amber only what is in flight.
+     Nothing else — no decorative greens, no warning ambers. The `state-colour-scope`
+     guardrail enforces the scope, and it starts enforcing now, while the count is zero,
+     rather than after a decorative use ships and becomes a baseline entry.
+
+     Aliases of aliases is deliberate: these resolve through --px-*, so the light block below
+     re-themes them without a second definition, and the two themes cannot drift here either. */
+  --surface: var(--px-bg);
+  --surface-raised: var(--px-panel);
+  --surface-sunken: var(--px-elevated);
+  --text: var(--px-text);
+  --text-muted: var(--px-muted);
+  --text-faint: var(--px-faint);
+  --accent: var(--px-accent);
+  --accent-hover: var(--px-accent-200);
+  --accent-contrast: var(--px-bg);
+  --state-confirmed: var(--px-prize);
+  --state-pending: var(--px-gold);
+  --state-failed: var(--px-danger);
+  --rule: var(--edge);
+  --rule-strong: var(--px-border);
+  --focus-ring: var(--px-accent);
+  --header-scrim: var(--px-header-scrim);
 }
 
 /*
