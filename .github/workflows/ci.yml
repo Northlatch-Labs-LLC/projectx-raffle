@@ -1,0 +1,55 @@
+# Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+# The same gate deploy.yml runs after merge, run before merge instead.
+#
+# Until this file existed, a pull request reported no checks at all: the first machine to run
+# `npm run check` against a change was the deploy job, after the merge had already landed on main.
+# A red check there means main is broken and production is blocked — the most expensive possible
+# place to learn about a type error. This runs the identical command on the pull request, so the
+# branch that fails is the one still open for fixing.
+#
+# The command is `check` from web/package.json — typecheck, the node test suite, then
+# scripts/guardrails.py — the same one the deploy job runs. Keeping both pointed at one script
+# means the pre-merge gate and the pre-deploy gate cannot drift apart.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# A second push to the branch supersedes the first. Nobody needs the results of a commit that has
+# been replaced.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, tests, guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Node 24 to match deploy.yml — the gate should run on the same runtime it will deploy on.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      # Guardrails is stdlib-only Python; this pins a current interpreter rather than trusting
+      # whatever the runner image happens to carry.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # `npm ci` so a drifted lockfile fails here rather than resolving to a different dependency
+      # tree than the one anybody tested against.
+      - name: Install dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Check
+        working-directory: web
+        run: npm run check
