@@ -2461,3 +2461,15 @@ table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
   color: var(--px-muted); text-decoration: none;
 }
 .g-chips a:hover { border-color: var(--px-accent); color: var(--px-accent); }
+
+/* -- Migration unifier: every page label speaks the kicker register ------------------- */
+/* .promoter and .eyebrow predate the locked system; styling them AS kickers migrates the
+   competition, verify, apply and results pages in one move, with their markup untouched. */
+.promoter, .eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--px-muted);
+}
+.promoter strong { color: var(--px-text); font-weight: 500; }
+.hero .eyebrow { color: var(--px-accent); }
