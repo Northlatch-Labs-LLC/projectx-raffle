@@ -47,6 +47,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const pages: MetadataRoute.Sitemap = [
     { url: SITE, lastModified: now, changeFrequency: 'hourly', priority: 1 },
+    // The whole record of completed draws. Hourly because a draw settling adds a row, and a high
+    // priority because it is the page that answers "has this platform actually run anything".
+    { url: `${SITE}/results`, lastModified: now, changeFrequency: 'hourly', priority: 0.9 },
+    // The public organiser page. `/organiser` is the console and stays out of here — it is
+    // wallet-gated and `noindex`, so listing it would ask a crawler to fetch a page that refuses
+    // to be indexed. This is the one that is meant to be found.
+    { url: `${SITE}/for-organisers`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE}/rules`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     // Legal routes, added by the migration (Task R2). `/organiser` is deliberately absent while
     // public creation is closed, and `/restricted` is a redirect target rather than a page.
