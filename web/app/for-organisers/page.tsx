@@ -2,6 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata } from 'next';
 import { SiteHeader } from '../components/SiteHeader';
+import { ScrollChoreography } from '../components/ScrollChoreography';
 import { SiteFooter } from '../components/SiteFooter';
 import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from '../chain/client';
 import { serverSuiClient } from '../chain/server';
@@ -124,9 +125,10 @@ export default async function ForOrganisersPage() {
   return (
     <>
       <SiteHeader />
+      <ScrollChoreography />
       <main className="home">
-        <section className="hero">
-          <p className="eyebrow">For competition organisers</p>
+        <section className="hero moment" data-reveal>
+          <p className="kicker">For competition organisers</p>
           <h1>Your competition. Your licence. A draw anyone can re-derive.</h1>
           <p className="lede">
             You run the competition, you hold the prize and you keep the customer. The one part
@@ -140,7 +142,7 @@ export default async function ForOrganisersPage() {
           </div>
         </section>
 
-        <section className="panel rules">
+        <section className="panel rules" data-reveal>
           <p className="label">The rule your draw is measured against</p>
           <h2>&ldquo;Verifiably random&rdquo; is a standard. A screenshot is not.</h2>
           <p>
@@ -214,25 +216,28 @@ export default async function ForOrganisersPage() {
           </div>
         </section>
 
-        <section className="panel">
-          <p className="label">What it costs</p>
-          <h2>
-            {feeBps !== null
-              ? `${(feeBps / 100).toFixed(1)}% of ticket sales. Nothing else.`
-              : 'One fee, written into the contract.'}
-          </h2>
-          <p>
-            The platform fee is snapshotted into your competition when it is created and cannot be
-            raised on you afterwards — the contract enforces that, and takes the fee automatically
-            at settlement. There is no setup fee and no subscription, and a competition that raises
-            nothing pays nothing.
-          </p>
-          {feeBps === null && (
-            <p className="muted">
-              The current figure could not be read from chain just now. It is shown live on the
-              application page before anything is signed.
-            </p>
-          )}
+        <section className="inkband">
+          <div className="inkband-inner">
+            <div className="inkband-copy">
+              <p className="kicker">What it costs</p>
+              <h2>One fee, written into the contract.</h2>
+              <p>
+                Snapshotted into your competition when it is created and never raisable on you
+                afterwards — the contract enforces it and takes it automatically at settlement.
+                No setup fee, no subscription; a competition that raises nothing pays nothing.
+              </p>
+              {feeBps === null && (
+                <p className="muted">
+                  The current figure could not be read from chain just now. It is shown live on
+                  the application page before anything is signed.
+                </p>
+              )}
+            </div>
+            <div className="feeproof">
+              <p className="fee-num">{feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : '—'}</p>
+              <p className="fee-src">of ticket sales · no listing fee · nothing else</p>
+            </div>
+          </div>
         </section>
 
         <section className="panel">
@@ -253,40 +258,12 @@ export default async function ForOrganisersPage() {
           </p>
         </section>
 
-        <section className="band steps">
-          <div className="bandhead">
-            <h2>How a draw works</h2>
-            <p>Three steps, each one a transaction anyone can look up.</p>
-          </div>
-          <ol className="steplist">
-            <li>
-              <span className="stepnum">1</span>
-              <h3>Entries are recorded</h3>
-              <p>
-                Every ticket is written to the chain as it is bought. A free entry is written the
-                same way and carries the same weight.
-              </p>
-            </li>
-            <li>
-              <span className="stepnum">2</span>
-              <h3>The list is sealed</h3>
-              <p>
-                At the closing time the entrant list is fixed. Nothing can be added afterwards, and
-                the sealing transaction is timestamped.
-              </p>
-            </li>
-            <li>
-              <span className="stepnum">3</span>
-              <h3>A number is drawn</h3>
-              <p>
-                The winning number comes from the network&rsquo;s own randomness. It does not exist
-                until the draw runs, so nobody can know it beforehand.
-              </p>
-            </li>
-          </ol>
-        </section>
+        <p className="closer">
+          &mdash; the draw itself is performed on the front page and specified in full in{' '}
+          <a href="/rules">the rules</a>.
+        </p>
 
-        <section className="panel guarantee">
+        <section className="panel guarantee" data-reveal>
           <p className="label">Two the contract enforces against you</p>
           <h2>The guarantees that protect your entrants also bind you.</h2>
           <ol className="guarantees">
