@@ -7,7 +7,7 @@
 # place to learn about a type error. This runs the identical command on the pull request, so the
 # branch that fails is the one still open for fixing.
 #
-# The command is `check` from web/package.json — typecheck, the node test suite, then
+# The command is `check` from web/package.json — typecheck, eslint, the node test suite, then
 # scripts/guardrails.py — the same one the deploy job runs. Keeping both pointed at one script
 # means the pre-merge gate and the pre-deploy gate cannot drift apart.
 
@@ -17,6 +17,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
+# This job only reads the repository, so its token can only read the repository. A pull_request
+# job runs code from the PR branch (its npm scripts, its tests), and a write-capable token in
+# that environment is exactly what a malicious dependency postinstall would reach for.
+permissions:
+  contents: read
 
 # A second push to the branch supersedes the first. Nobody needs the results of a commit that has
 # been replaced.
@@ -28,11 +34,15 @@ jobs:
   check:
     name: Typecheck, tests, guardrails
     runs-on: ubuntu-latest
+    # Actions are pinned to commit SHAs, not tags. A tag is a pointer its owner can move — the
+    # `tj-actions/changed-files` compromise in March 2025 was exactly that, a retagged action
+    # exfiltrating CI secrets from every workflow that trusted `@v` — and a SHA cannot be moved.
+    # The comment carries the human-readable version the SHA was resolved from.
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # Node 24 to match deploy.yml — the gate should run on the same runtime it will deploy on.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           cache: npm
@@ -40,7 +50,7 @@ jobs:
 
       # Guardrails is stdlib-only Python; this pins a current interpreter rather than trusting
       # whatever the runner image happens to carry.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
 

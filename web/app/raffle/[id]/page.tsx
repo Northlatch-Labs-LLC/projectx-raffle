@@ -2,7 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import {
   ConnectButton,
@@ -56,8 +56,12 @@ export default function CompetitionPage() {
     return () => { live = false; };
   }, [raffleId]);
 
-  const presentation = presentationFor(raffleId);
-  const featured = raffleId ? { raffleId, ...presentation } : null;
+  // Memoised because `load` lists it as a dependency: a fresh object here on every render meant a
+  // fresh `load` on every render, and the `useEffect([load])` below re-fetched the raffle in a loop.
+  const featured = useMemo(
+    () => (raffleId ? { raffleId, ...presentationFor(raffleId) } : null),
+    [raffleId],
+  );
 
   const [raffle, setRaffle] = useState<ChainRaffle | null>(null);
   /*
@@ -459,7 +463,7 @@ export default function CompetitionPage() {
           )}
         </section>
 
-        <section className={`panel tickets ${unlocked ? '' : 'locked'}`} aria-disabled={!unlocked}>
+        <section role="group" className={`panel tickets ${unlocked ? '' : 'locked'}`} aria-disabled={!unlocked}>
           <p className="label">Step 2 · How many tickets</p>
           {!unlocked ? (
             <p className="muted">Answer the question above correctly to continue.</p>

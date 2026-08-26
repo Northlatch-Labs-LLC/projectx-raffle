@@ -7,10 +7,11 @@
     "build": "next build",
     "start": "next start -p 3020",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings 0",
     "test": "node --conditions=react-server --test --test-timeout=30000 --test-force-exit --import tsx \"app/**/*.test.ts\"",
     "dev:alt": "next dev -p 3037",
     "guardrails": "python3 ../scripts/guardrails.py",
-    "check": "npm run typecheck && npm test && npm run guardrails",
+    "check": "npm run typecheck && npm run lint && npm test && npm run guardrails",
     "mutation-test": "python3 scripts/mutation-test.py",
     "dry-run-refund": "node scripts/dry-run-refund.mjs"
   },
@@ -27,11 +28,14 @@
     "server-only": "0.0.1"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.6",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.1.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.24",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"

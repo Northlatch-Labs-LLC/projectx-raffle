@@ -2,6 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import { cache } from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import {
@@ -250,7 +251,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
             )}
             <p className="hint">{failure.detail}</p>
             <div className="herocta orgcta">
-              <a className="go" href="/">See competitions</a>
+              <Link className="go" href="/">See competitions</Link>
             </div>
           </section>
         </main>
