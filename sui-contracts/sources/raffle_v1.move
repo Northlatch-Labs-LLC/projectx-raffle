@@ -540,6 +540,24 @@ public fun cancel<T>(raffle: &mut Raffle<T>, cap: &OperatorCap) {
     event::emit(RaffleClosed { raffle: raffle.id.to_inner(), sold: raffle.sold, minimum_met: false });
 }
 
+/// Cancellation with the clock consulted, which `cancel` cannot do.
+///
+/// `cancel` is `public`, so a `&Clock` parameter cannot be added to it without breaking every
+/// organiser integration that already calls it. This is the same operation with the check that
+/// was missing: sales must still be running. `cancel` keeps its sold-out guard and remains
+/// callable, so nothing organisers rely on stops working — but it can still be used in the gap
+/// between `closes_at_ms` and whenever somebody gets round to calling `close`, and only this
+/// function closes that gap. Point organiser tooling here.
+public fun cancel_before_close<T>(raffle: &mut Raffle<T>, cap: &OperatorCap, clock: &Clock) {
+    assert!(raffle.version == VERSION, EWrongVersion);
+    raffle.assert_operator(cap);
+    assert!(raffle.state == OPEN, ENotOpen);
+    assert!(clock.timestamp_ms() < raffle.closes_at_ms, ESalesOver);
+    assert!(raffle.sold < raffle.total_tickets, ECannotCancelSoldOut);
+    raffle.state = REFUNDING;
+    event::emit(RaffleClosed { raffle: raffle.id.to_inner(), sold: raffle.sold, minimum_met: false });
+}
+
 // === The draw ===
 
 /// # Why this is `entry` and not `public`
@@ -745,6 +763,25 @@ public fun set_fee_bps(platform: &mut Platform, cap: &PlatformCap, fee_bps: u64)
 public fun set_paused(platform: &mut Platform, cap: &PlatformCap, paused: bool) {
     assert_platform_cap(platform, cap);
     platform.paused = paused;
+}
+
+/// Route a claimed fee into the platform treasury.
+///
+/// `claim_platform_fee` hands the fee to the cap holder as a coin, and nothing ever joined
+/// `treasury`, so `withdraw_platform` aborted for any non-zero amount and `platform_treasury`
+/// always read zero — a live admin entry point that could not work, and a reader that quietly
+/// misreported where fees accumulate. The field cannot be removed (struct layout is frozen on
+/// upgrade) and neither can the two functions, so the honest fix is to make them reachable.
+///
+/// Optional by design: fees still land wherever the cap holder puts them. This exists so that
+/// "in the treasury" is one of the available answers rather than a fiction.
+public fun deposit_to_treasury(
+    platform: &mut Platform,
+    cap: &PlatformCap,
+    payment: Coin<SUI>,
+) {
+    assert_platform_cap(platform, cap);
+    platform.treasury.join(payment.into_balance());
 }
 
 public fun withdraw_platform(

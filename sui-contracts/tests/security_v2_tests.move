@@ -228,3 +228,49 @@ fun a_sold_out_raffle_cannot_be_cancelled() {
     ts::return_shared(r);
     sc.end();
 }
+
+/// FINDING 7, the half `cancel` cannot cover — cancellation after sales have closed.
+///
+/// `cancel` is `public`, so a `&Clock` cannot be added to it without breaking every organiser
+/// integration already calling it. `cancel_before_close` is the same operation with the check
+/// that was missing.
+#[test]
+#[expected_failure(abort_code = projectx_raffle::raffle_v1::ESalesOver)]
+fun cancelling_after_sales_close_is_refused() {
+    let mut sc = ts::begin(PX);
+    open_platform(&mut sc);
+    make_raffle(&mut sc);
+    buy(&mut sc, ALICE, 10, T_OPEN + 1);
+
+    sc.next_tx(ORG);
+    let mut r = sc.take_shared<Raffle<SUI>>();
+    let cap = sc.take_from_sender<OperatorCap>();
+    let c = clock_at(&mut sc, T_CLOSE + 1);   // sales are over; nobody has called close yet
+    r.cancel_before_close(&cap, &c);          // must abort
+    destroy(c);
+    sc.return_to_sender(cap);
+    ts::return_shared(r);
+    sc.end();
+}
+
+/// The same call while sales are genuinely still running is the legitimate path.
+#[test]
+fun cancelling_while_sales_run_is_allowed() {
+    let mut sc = ts::begin(PX);
+    open_platform(&mut sc);
+    make_raffle(&mut sc);
+    buy(&mut sc, ALICE, 10, T_OPEN + 1);
+
+    sc.next_tx(ORG);
+    {
+        let mut r = sc.take_shared<Raffle<SUI>>();
+        let cap = sc.take_from_sender<OperatorCap>();
+        let c = clock_at(&mut sc, T_OPEN + 2);
+        r.cancel_before_close(&cap, &c);
+        assert!(r.state() == R::state_refunding(), 0);
+        destroy(c);
+        sc.return_to_sender(cap);
+        ts::return_shared(r);
+    };
+    sc.end();
+}
