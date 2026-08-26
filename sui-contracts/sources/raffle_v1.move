@@ -39,6 +39,7 @@
 /// `close` is time-based and permissionless, so sealing does not wait for the organiser.
 module projectx_raffle::raffle_v1;
 
+
 use projectx_raffle::fenwick::{Self, Fenwick};
 use std::string::String;
 use sui::balance::{Self, Balance};
@@ -128,6 +129,11 @@ const EScheduleInPast: u64 = 26;
 const EOperatorWindowOutOfRange: u64 = 27;
 /// The sender is not on the organiser allowlist.
 const EOrganiserNotAllowed: u64 = 28;
+
+/// Cancellation exists for a raffle that never found its audience. Once every ticket is gone the
+/// entrants have a position they paid for, and the organiser — who can read the entrant list —
+/// must not be able to take it back after seeing who is in it.
+const ECannotCancelSoldOut: u64 = 29;
 
 // === Types ===
 
@@ -222,6 +228,22 @@ public struct Raffle<phantom T> has key {
     fee_claimed: bool,
     proceeds_claimed: bool,
 }
+
+/// Key for the running count of tickets granted rather than sold.
+///
+/// This is a dynamic field rather than a `Raffle` field because struct layout is frozen by Move's
+/// upgrade rules. A raffle created before this upgrade has no such field and reads as zero, which
+/// is exactly correct when no free entry was ever granted, and is the old behaviour otherwise.
+public struct FreeTickets has copy, drop, store {}
+
+/// Tickets granted, not paid for. Zero for any raffle that predates this field.
+public fun free_tickets<T>(r: &Raffle<T>): u64 {
+    if (df::exists(&r.id, FreeTickets {})) *df::borrow<FreeTickets, u64>(&r.id, FreeTickets {})
+    else 0
+}
+
+/// Tickets somebody actually paid for. This is the number the `min_tickets` promise is about.
+public fun paid_tickets<T>(r: &Raffle<T>): u64 { r.sold - r.free_tickets() }
 
 // === Events ===
 
@@ -439,6 +461,16 @@ public fun record_free_entry<T>(
     let tickets = entries * TICKETS_PER_FREE_ENTRY;
     assert!(raffle.sold + tickets <= raffle.total_tickets, ESoldOut);
     raffle.record_entry(entrant, tickets, 0, true);
+
+    // Count them separately. `sold` still governs capacity and draw weight — a free entry is a
+    // real entry — but the refund guarantee is a promise to people who paid, so `close` needs to
+    // know how many of these there were.
+    let granted = raffle.free_tickets() + tickets;
+    if (df::exists(&raffle.id, FreeTickets {})) {
+        *df::borrow_mut<FreeTickets, u64>(&mut raffle.id, FreeTickets {}) = granted;
+    } else {
+        df::add(&mut raffle.id, FreeTickets {}, granted);
+    };
 }
 
 fun record_entry<T>(
@@ -487,7 +519,10 @@ public fun close<T>(raffle: &mut Raffle<T>, clock: &Clock) {
         ESalesNotOver,
     );
 
-    let minimum_met = raffle.sold >= raffle.min_tickets;
+    // Only tickets somebody paid for can satisfy the minimum. `sold` includes granted entries,
+    // and the organiser grants those — judging the guarantee on a number the guaranteeing party
+    // controls let them convert an owed refund into a payout.
+    let minimum_met = raffle.paid_tickets() >= raffle.min_tickets;
     raffle.state = if (minimum_met) CLOSED else REFUNDING;
     event::emit(RaffleClosed { raffle: raffle.id.to_inner(), sold: raffle.sold, minimum_met });
 }
@@ -498,6 +533,9 @@ public fun cancel<T>(raffle: &mut Raffle<T>, cap: &OperatorCap) {
     assert!(raffle.version == VERSION, EWrongVersion);
     raffle.assert_operator(cap);
     assert!(raffle.state == OPEN, ENotOpen);
+    // Sold out means every entrant holds a position they paid for and the list is public. Letting
+    // the organiser void it here is a free option written against the people who bought in.
+    assert!(raffle.sold < raffle.total_tickets, ECannotCancelSoldOut);
     raffle.state = REFUNDING;
     event::emit(RaffleClosed { raffle: raffle.id.to_inner(), sold: raffle.sold, minimum_met: false });
 }
@@ -566,9 +604,14 @@ public fun claim_operator_proceeds<T>(
     assert!(raffle.state == DRAWN, ENotDrawn);
     assert!(!raffle.proceeds_claimed, EAlreadyClaimed);
 
-    let gross = raffle.escrow.value();
-    let fee = gross * raffle.fee_bps_snapshot / BPS_DENOMINATOR;
-    let take = gross - fee;
+    // Either order is now legal. If ProjectX has already taken the fee the escrow holds exactly
+    // the organiser's share; otherwise it still holds the gross and the fee comes off here.
+    let take = if (raffle.fee_claimed) {
+        raffle.escrow.value()
+    } else {
+        let gross = raffle.escrow.value();
+        gross - (gross * raffle.fee_bps_snapshot / BPS_DENOMINATOR)
+    };
     raffle.proceeds_claimed = true;
 
     event::emit(Claimed { raffle: raffle.id.to_inner(), who: ctx.sender(), amount: take, kind: 0 });
@@ -588,11 +631,16 @@ public fun claim_platform_fee<T>(
     assert!(raffle.platform == platform.id.to_inner(), EWrongPlatform);
     assert!(raffle.state == DRAWN, ENotDrawn);
     assert!(!raffle.fee_claimed, EAlreadyClaimed);
-    // The operator must take theirs first, so both claims are computed from the same gross and
-    // cannot together exceed the escrow.
-    assert!(raffle.proceeds_claimed, ENotDrawn);
-
-    let fee = raffle.escrow.value();
+    // The fee no longer waits on the organiser. Ordering it behind their claim meant an organiser
+    // who lost their cap, or simply never claimed, stranded ProjectX's fee — and every entrant's
+    // money with it — permanently. Both claims are now computed so that either may go first and
+    // the two together can never exceed the escrow.
+    let fee = if (raffle.proceeds_claimed) {
+        // The organiser already took `gross - fee`; whatever is left is the fee, exactly.
+        raffle.escrow.value()
+    } else {
+        raffle.escrow.value() * raffle.fee_bps_snapshot / BPS_DENOMINATOR
+    };
     raffle.fee_claimed = true;
     event::emit(Claimed { raffle: raffle.id.to_inner(), who: ctx.sender(), amount: fee, kind: 1 });
     coin::from_balance(raffle.escrow.split(fee), ctx)
