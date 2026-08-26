@@ -93,7 +93,7 @@ export default function OpengraphImage() {
                 style={{
                   display: 'flex',
                   flexGrow: 1,
-                  borderBottom: '3px dotted #9aa7b8',
+                  borderBottom: '3px dashed #9aa7b8',
                   margin: '0 22px',
                   height: 1,
                   transform: 'translateY(-6px)',
