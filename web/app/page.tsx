@@ -56,6 +56,10 @@ export default async function HomePage() {
   let delisted: ReadonlySet<string> = new Set();
   /** Competitions this platform has created. `null` unless read — never shown as a placeholder. */
   let drawCount: number | null = null;
+  // The fee is stated where a skeptical organiser first weighs the product, and it is read, not
+  // typed: a figure asserted in copy goes stale the day `set_fee_bps` runs, and a stale price on
+  // a trust product is indistinguishable from a dishonest one. A failed read renders no figure.
+  let feeBps: number | null = null;
 
   try {
     const [raffles, hidden, platform] = await Promise.all([
@@ -66,6 +70,7 @@ export default async function HomePage() {
     ]);
     delisted = hidden;
     drawCount = platform ? platform.rafflesCreated : null;
+    feeBps = platform ? platform.feeBps : null;
     list = raffles;
   } catch (e) {
     // The whole list failed, so there is no list. The panel below says so in its own words and does
@@ -121,6 +126,21 @@ export default async function HomePage() {
                 Entries are recorded on a public ledger. When sales close the list is sealed, the
                 winning number comes from the blockchain itself, and the result is there for anyone
                 to check — including you.
+              </p>
+              {/* The two questions a burned entrant asks before any other — who holds the money,
+                  and what does this cost — answered in the first screen rather than six sections
+                  down. The custody sentence is the product; the fee arrives from chain or not at
+                  all, because on this page an invented number would poison every claim above it. */}
+              <p className="lede">
+                Ticket money sits in the contract&rsquo;s escrow until the draw settles — the
+                organiser never holds the pot, and below the minimum every entrant is refunded
+                automatically.
+                {feeBps !== null && (
+                  <>
+                    {' '}The platform takes {(feeBps / 100).toFixed(1)}% of ticket sales at
+                    settlement, written into each competition when it is created, and nothing else.
+                  </>
+                )}
               </p>
             </div>
 
@@ -179,6 +199,19 @@ export default async function HomePage() {
                   New competitions appear here the moment an organiser creates one, listed with
                   the prize, the ticket price and the number sold, straight from the contract.
                 </p>
+                {/* An empty catalogue reads as a dead product to a first-time visitor, and the
+                    cure is not a promise but a record: the most recent settled draw, checkable
+                    line by line. Newest first because `readAllRaffles` returns them that way —
+                    the same ordering `for-organisers` relies on for its demonstration link. */}
+                {(() => {
+                  const lastDrawn = done.find((r) => r.state === STATE.DRAWN);
+                  return lastDrawn ? (
+                    <p className="muted">
+                      The last draw settled on chain —{' '}
+                      <a href={`/verify/${lastDrawn.id}`}>verify it yourself, line by line</a>.
+                    </p>
+                  ) : null;
+                })()}
                 <a className="go" href="/organiser">Run a competition</a>
               </section>
             )}

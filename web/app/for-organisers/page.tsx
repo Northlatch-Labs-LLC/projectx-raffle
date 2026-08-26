@@ -3,7 +3,7 @@
 import type { Metadata } from 'next';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
-import { delistedRaffleIds, readAllRaffles, type RaffleSummary } from '../chain/client';
+import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from '../chain/client';
 import { serverSuiClient } from '../chain/server';
 import { DEPLOYMENT, STATE } from '../chain/deployments';
 
@@ -94,8 +94,27 @@ async function latestDrawn(): Promise<RaffleSummary | null> {
   }
 }
 
+/**
+ * The current platform fee, read from chain, or nothing.
+ *
+ * This page is where an organiser decides whether to apply, and a page that pitches trust while
+ * staying silent on price reads as a page hiding one. The figure is read rather than written into
+ * the copy because `set_fee_bps` can change it; a failed read renders the section without a
+ * number rather than with a remembered one — the application flow shows the live figure again
+ * before anything is signed, so nobody prices a competition off this page alone.
+ */
+async function currentFeeBps(): Promise<number | null> {
+  try {
+    const client = serverSuiClient(revalidate);
+    const platform = await readPlatform(client, DEPLOYMENT.platformId);
+    return platform.feeBps;
+  } catch {
+    return null;
+  }
+}
+
 export default async function ForOrganisersPage() {
-  const demo = await latestDrawn();
+  const [demo, feeBps] = await Promise.all([latestDrawn(), currentFeeBps()]);
 
   const proofHref = demo ? `/verify/${demo.id}` : '/results';
   const proofLabel = demo
@@ -193,6 +212,27 @@ export default async function ForOrganisersPage() {
               </li>
             </ol>
           </div>
+        </section>
+
+        <section className="panel">
+          <p className="label">What it costs</p>
+          <h2>
+            {feeBps !== null
+              ? `${(feeBps / 100).toFixed(1)}% of ticket sales. Nothing else.`
+              : 'One fee, written into the contract.'}
+          </h2>
+          <p>
+            The platform fee is snapshotted into your competition when it is created and cannot be
+            raised on you afterwards — the contract enforces that, and takes the fee automatically
+            at settlement. There is no setup fee and no subscription, and a competition that raises
+            nothing pays nothing.
+          </p>
+          {feeBps === null && (
+            <p className="muted">
+              The current figure could not be read from chain just now. It is shown live on the
+              application page before anything is signed.
+            </p>
+          )}
         </section>
 
         <section className="panel">
