@@ -154,14 +154,14 @@ export async function generateMetadata(): Promise<Metadata> {
       // A search engine must not keep a copy of a page describing an outage.
       robots: { index: false, follow: true },
       openGraph: {
-        siteName: 'ProjectX Raffle',
+        siteName: 'ProtocolX',
         locale: 'en_US',
-        title: 'Every draw this platform has run — ProjectX Raffle',
+        title: 'Every draw this platform has run — ProtocolX',
         description,
       },
       twitter: {
         card: 'summary_large_image',
-        title: 'Every draw this platform has run — ProjectX Raffle',
+        title: 'Every draw this platform has run — ProtocolX',
         description,
       },
     };
@@ -179,7 +179,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    openGraph: { siteName: 'ProjectX Raffle', locale: 'en_US', type: 'website', title, description },
+    openGraph: { siteName: 'ProtocolX', locale: 'en_US', type: 'website', title, description },
     twitter: { card: 'summary_large_image', title, description },
   };
 }

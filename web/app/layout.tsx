@@ -15,7 +15,7 @@ const display = Archivo({ subsets: ['latin'], weight: ['500', '600', '700'], var
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const SITE = SITE_ORIGIN;
-const TITLE = 'ProjectX Raffle — the draw happens in public';
+const TITLE = 'ProtocolX — the draw happens in public';
 const DESCRIPTION =
   'Prize competitions whose draw can be re-derived from the blockchain by anyone. Entries are sealed when sales close and the winning number comes from Sui itself — no trust in the organiser or in ProjectX required.';
 
@@ -26,16 +26,16 @@ const DESCRIPTION =
  */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Raffle — ProjectX Protocol', template: '%s — ProjectX Raffle' },
+  title: { default: 'ProtocolX — the draw happens in public', template: '%s — ProtocolX' },
   description: DESCRIPTION,
-  applicationName: 'ProjectX Raffle',
+  applicationName: 'ProtocolX',
   // './' resolves against each page's own path. A literal '/' here is inherited by every route,
   // which told search engines /rules and /organiser were duplicates of the home page.
   alternates: { canonical: './' },
   authors: [{ name: 'Northlatch Labs LLC' }],
   openGraph: {
     type: 'website',
-    siteName: 'ProjectX Raffle',
+    siteName: 'ProtocolX',
     url: SITE,
     title: TITLE,
     description: DESCRIPTION,
@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var c=localStorage.getItem('px-theme');var d=c?c==='dark':!window.matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','dark')}`,
+            __html: `try{var c=localStorage.getItem('px-theme');var d=c?c==='dark':true;document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','dark')}`,
           }}
         />
       </head>
