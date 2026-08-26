@@ -2,7 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import { ImageResponse } from 'next/og';
 
-export const alt = 'ProjectX Raffle — the draw happens in public';
+export const alt = 'ProtocolX — the draw happens in public';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

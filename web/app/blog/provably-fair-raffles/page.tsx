@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: './' },
-  openGraph: { title: `${TITLE} — ProjectX Raffle`, description: DESCRIPTION, type: 'article' },
+  openGraph: { title: `${TITLE} — ProtocolX`, description: DESCRIPTION, type: 'article' },
 };
 
 const FAQ = [

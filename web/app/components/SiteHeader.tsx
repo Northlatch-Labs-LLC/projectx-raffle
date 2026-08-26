@@ -71,13 +71,13 @@ export function SiteHeader({ action }: { action?: React.ReactNode }) {
   return (
     <header className={`site-header ${lifted ? 'lifted' : ''}`}>
       <div className="site-header-inner">
-        <Link href="/" aria-label="ProjectX Raffle — home" className="brand">
+        <Link href="/" aria-label="ProtocolX — home" className="brand">
           <span className="brand-badge">
             <LogoMark className="h-[1.35rem] w-[1.35rem]" />
           </span>
           <span className="wordmark">
             <b>
-              Project<i>X</i>
+              Protocol<i>X</i>
             </b>
             <span>Raffle</span>
           </span>

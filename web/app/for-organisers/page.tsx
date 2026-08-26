@@ -60,15 +60,15 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
-    siteName: 'ProjectX Raffle',
+    siteName: 'ProtocolX',
     locale: 'en_US',
     type: 'website',
-    title: `${TITLE} — ProjectX Raffle`,
+    title: `${TITLE} — ProtocolX`,
     description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${TITLE} — ProjectX Raffle`,
+    title: `${TITLE} — ProtocolX`,
     description: DESCRIPTION,
   },
 };
@@ -242,7 +242,7 @@ export default async function ForOrganisersPage() {
 
         <section className="panel">
           <p className="label">The relationship, stated plainly</p>
-          <h2>You are the promoter. Northlatch supplies the draw.</h2>
+          <h2>You are the promoter. ProtocolX supplies the draw.</h2>
           <p className="muted">
             You run your competition in your own name, on your own account and at your own risk.
             You are the promoter, sponsor and operator for every legal purpose; you hold the prize

@@ -205,7 +205,7 @@ export default function CompetitionPage() {
         <SiteHeader action={<ConnectButton />} />
         <main>
           <section className="hero">
-            <p className="promoter">ProjectX Raffle</p>
+            <p className="promoter">ProtocolX</p>
             <h1>No competition is open right now.</h1>
             <p className="lede">{why}</p>
           </section>
@@ -540,7 +540,7 @@ export default function CompetitionPage() {
         )}
 
         <section className="panel guarantee">
-          <p className="label">The ProjectX guarantee</p>
+          <p className="label">The ProtocolX guarantee</p>
           <h2>The draw cannot be influenced, repeated, or quietly edited — by the organiser, or by us.</h2>
           <ol className="guarantees">
             <li><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards, and the closing transaction is timestamped on chain.</li>
