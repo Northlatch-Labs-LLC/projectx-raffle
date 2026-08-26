@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { LogoMark } from '../brand';
 import { MainnetPill } from './MainnetPill';
 import { ThemeToggle } from './ThemeToggle';
+import { WalletButton } from './WalletButton';
 import { useCapabilities } from '../chain/useCapabilities';
 import { ORIGINAL_PACKAGE_ID } from '../chain/deployments';
 
@@ -29,6 +30,13 @@ const NAV = [
  * The site header from projectxprotocol.dev, in plain CSS: sticky, transparent until scrolled,
  * then a blurred ground and a gradient hairline along the bottom edge. Same structure — logo
  * left, a nav pill centred, actions right.
+ */
+/**
+ * The wallet control is part of the header, not a per-page option. It used to arrive through the
+ * `action` prop, which only four pages passed — every other page shipped a header with no wallet
+ * button at all, so a visitor who connected on the homepage lost the control (and with it the
+ * ability to disconnect) the moment they navigated anywhere else. The prop stays for the two
+ * consoles that pass their own ConnectButton; its absence now means the default, not nothing.
  */
 export function SiteHeader({ action }: { action?: React.ReactNode }) {
   const pathname = usePathname();
@@ -117,7 +125,7 @@ export function SiteHeader({ action }: { action?: React.ReactNode }) {
             <MainnetPill />
           </span>
           <ThemeToggle />
-          {action}
+          {action ?? <WalletButton />}
         </div>
       </div>
 
