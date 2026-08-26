@@ -9,7 +9,10 @@ const compat = new FlatCompat({ baseDirectory: import.meta.dirname })
 const config = [
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
-    ignores: ['node_modules/**', '.next/**', 'tsconfig.tsbuildinfo'],
+    // next-env.d.ts is Next-generated and gains a triple-slash routes reference once a dev
+    // server or build has run — lint on a machine that ran one would fail while CI's fresh
+    // checkout passed. Generated files are not ours to lint.
+    ignores: ['node_modules/**', '.next/**', 'tsconfig.tsbuildinfo', 'next-env.d.ts'],
   },
   {
     rules: {
