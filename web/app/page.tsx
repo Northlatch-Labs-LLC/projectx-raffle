@@ -5,6 +5,7 @@ import { SiteFooter } from './components/SiteFooter';
 import { StackStrip } from './components/StackStrip';
 import { DrawArt } from './components/DrawArt';
 import { HeroBackdrop } from './components/HeroBackdrop';
+import { EscrowRail } from './components/EscrowRail';
 import { LiveGrid, ResultRail } from './components/CompetitionGrid';
 import { WalletButton } from './components/WalletButton';
 import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from './chain/client';
@@ -142,6 +143,30 @@ export default async function HomePage() {
                   </>
                 )}
               </p>
+              <EscrowRail className="hero-rail" />
+
+              {/* The proof strip: figures with sources, in the shape weir.social taught the
+                  estate — a read number, a mono value, and where it came from. The two chain
+                  figures render only when the Platform object answered; the zero is a fact
+                  about the contract's surface, not a measurement, and says so. */}
+              <dl className="proofstrip">
+                {drawCount !== null && (
+                  <div className="proof">
+                    <dd>{drawCount}</dd>
+                    <dt>competitions created · read from the Platform object</dt>
+                  </div>
+                )}
+                {feeBps !== null && (
+                  <div className="proof">
+                    <dd>{(feeBps / 100).toFixed(1)}%</dd>
+                    <dt>the whole fee · taken by the contract at settlement</dt>
+                  </div>
+                )}
+                <div className="proof">
+                  <dd>0</dd>
+                  <dt>ways an organiser can reach the pot before settlement</dt>
+                </div>
+              </dl>
             </div>
 
             {/* Two audiences arrive here and the page previously offered neither of them an action:
@@ -175,6 +200,17 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* The estate's dictionary voice — weir.social defines "weir"; this site defines the word
+            its whole promise hangs on. */}
+        <section className="defn" aria-label="Definition of escrow">
+          <p className="defn-word">es·crow · <i>n.</i></p>
+          <p className="defn-body">
+            money held by the mechanism itself while a promise settles. Not the organiser&rsquo;s,
+            not ours — the contract&rsquo;s, until the draw pays the winner or the refund pays
+            everyone back.
+          </p>
         </section>
 
         {error ? (

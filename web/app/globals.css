@@ -2009,3 +2009,155 @@ button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
 .decided { margin-top: 1.25rem; }
 .decided summary { cursor: pointer; color: var(--px-muted); font-size: 0.875rem; }
 .decided-row { opacity: 0.85; margin-top: 0.75rem; }
+
+/* === The Settlement Layer craft pass ==================================================
+   The flip changed values; this block adds the furniture that makes the identity read as
+   designed rather than merely un-glowed: the escrow rail, the contract bar, seal-style
+   labels, dotted-leader stat rows, and a type scale with more conviction. It sits at the
+   end of the file so its overrides win by order, not by specificity contests. */
+
+/* -- Type conviction ------------------------------------------------------------------ */
+.hero h1, .homehero h1 { font-weight: 700; letter-spacing: -0.035em; }
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--px-accent);
+}
+.bandhead h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.025em; }
+.panel .label, .label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--px-muted);
+}
+
+/* -- The contract bar ----------------------------------------------------------------- */
+.contractbar {
+  display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+  padding: 0.3rem 1rem;
+  border-top: 1px solid var(--edge);
+  background: var(--px-elevated);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; letter-spacing: 0.04em;
+}
+.cb-seal {
+  color: var(--px-prize);
+  border: 1px solid var(--px-prize);
+  border-radius: var(--r-pill);
+  padding: 0 0.45rem;
+  text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.62rem;
+  line-height: 1.5;
+}
+.cb-addr { color: var(--px-muted); text-decoration: none; }
+.cb-addr:hover { color: var(--px-accent); }
+@media (max-width: 640px) { .contractbar { display: none; } }
+
+/* -- The escrow rail ------------------------------------------------------------------ */
+.rail { display: flex; align-items: stretch; margin-top: 1.4rem; max-width: 33rem; }
+.rail-node {
+  display: grid; align-content: center; justify-items: center; gap: 0.1rem;
+  border: 1px solid var(--px-border); border-radius: var(--r-sm);
+  background: var(--px-panel);
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--px-text); text-align: center; white-space: nowrap;
+}
+.rail-node small {
+  font-size: 0.58rem; letter-spacing: 0.08em; color: var(--px-muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+.rail-contract { border: 1.5px solid var(--px-accent); padding: 0.65rem 1.1rem; }
+.rail-contract small { color: var(--px-prize); font-weight: 500; }
+.rail-link { flex: 1 1 2rem; min-width: 1.2rem; position: relative; }
+.rail-link::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%;
+  border-top: 1px dashed var(--px-muted);
+}
+.rail-link::after {
+  content: ''; position: absolute; right: 0; top: 50%;
+  width: 5px; height: 5px; transform: translateY(-50%) rotate(45deg);
+  border-top: 1.5px solid var(--px-muted); border-right: 1.5px solid var(--px-muted);
+}
+@media (max-width: 400px) { .rail-node { padding: 0.5rem 0.55rem; font-size: 0.64rem; } }
+
+/* -- Buttons with conviction ---------------------------------------------------------- */
+.go {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+  letter-spacing: 0.01em;
+}
+.go.ghost { border: 1px solid var(--px-accent); color: var(--px-accent); background: transparent; }
+.go.ghost:hover { background: rgba(36, 81, 179, 0.07); }
+
+/* -- Panels as ruled cells ------------------------------------------------------------ */
+.panel { border: 1px solid var(--px-border); }
+.panel.empty {
+  border: 1px dashed var(--px-border);
+  background: transparent;
+}
+.panel.empty h2 {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-muted); font-weight: 500;
+}
+
+/* -- Stats as ledger lines ------------------------------------------------------------ */
+.stat { position: relative; }
+.stat .k {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-muted);
+}
+.stat .v {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* -- Wordmark device ------------------------------------------------------------------ */
+/* The rule ends where the variable begins: a hairline under "Project", stopping dead at the X,
+   which keeps the custody accent. */
+.wordmark b { position: relative; }
+.wordmark b i, .wordmark i { color: var(--px-accent); font-style: normal; }
+.wordmark b::after {
+  content: ''; position: absolute; left: 0; right: 0.72em; bottom: -2px;
+  border-bottom: 1px solid var(--px-border);
+}
+
+/* -- Header: solid ground, ruled edge ------------------------------------------------- */
+.site-header.lifted { border-bottom: 1px solid var(--edge); }
+
+/* -- The proof strip and the dictionary voice ----------------------------------------- */
+/* Figures with sources, in the register weir.social set for the estate: a large mono value
+   over a small label that names where the number came from. */
+.proofstrip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1px; margin: 1.6rem 0 0; padding: 0;
+  background: var(--px-border);
+  border: 1px solid var(--px-border);
+  max-width: 40rem;
+}
+.proof { display: grid; gap: 0.3rem; margin: 0; padding: 1rem 1.1rem; background: var(--px-panel); }
+.proof dd {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 2rem; font-weight: 500; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--px-ink);
+}
+.proof dt {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--px-muted); line-height: 1.5;
+}
+
+.defn {
+  max-width: 34rem; margin: 0 auto; padding: 0.4rem 0 0.2rem;
+  border-left: 2px solid var(--px-accent);
+  padding-left: 1.2rem;
+}
+.defn-word {
+  margin: 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.05rem; color: var(--px-ink); letter-spacing: 0.02em;
+}
+.defn-word i { color: var(--px-muted); font-style: italic; }
+.defn-body { margin: 0.3rem 0 0; color: var(--px-muted); font-size: 0.95rem; line-height: 1.65; max-width: 55ch; }

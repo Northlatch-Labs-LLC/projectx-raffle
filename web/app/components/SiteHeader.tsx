@@ -9,6 +9,7 @@ import { LogoMark } from '../brand';
 import { MainnetPill } from './MainnetPill';
 import { ThemeToggle } from './ThemeToggle';
 import { useCapabilities } from '../chain/useCapabilities';
+import { ORIGINAL_PACKAGE_ID } from '../chain/deployments';
 
 /**
  * `needs` names the capability a link is worth showing for. Public entries have none: entering a
@@ -118,6 +119,23 @@ export function SiteHeader({ action }: { action?: React.ReactNode }) {
           <ThemeToggle />
           {action}
         </div>
+      </div>
+
+      {/* The contract bar: the product's address, worn on the outside. The original package id
+          is the contract's permanent identity (types never move across upgrades) and matches the
+          footer's "draw contract" link. Hidden from screen readers' landmark clutter — the footer
+          carries the same link with full context. */}
+      <div className="contractbar" aria-hidden="true">
+        <span className="cb-seal">Source-verified</span>
+        <a
+          className="cb-addr"
+          href={`https://suiscan.xyz/mainnet/object/${ORIGINAL_PACKAGE_ID}`}
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={-1}
+        >
+          {ORIGINAL_PACKAGE_ID.slice(0, 6)}…{ORIGINAL_PACKAGE_ID.slice(-4)} — the draw contract ↗
+        </a>
       </div>
 
       {menuOpen && (
