@@ -2316,3 +2316,24 @@ button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .footseal-glyph { width: 6px; height: 6px; background: var(--px-accent); display: inline-block; }
 .sitefoot, footer.sitefoot { border-bottom: 2px solid var(--px-accent); }
+
+/* -- Articles, FAQ rows, and the comparison table ------------------------------------- */
+.article .hero h1 { font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.6rem); max-width: 24ch; }
+.faq details, .article details { border-top: 1px solid var(--px-border); padding: 0.9rem 0; }
+.faq details:last-of-type, .article details:last-of-type { border-bottom: 1px solid var(--px-border); }
+.faq summary, .article summary {
+  cursor: pointer; font-family: var(--font-display), sans-serif;
+  font-weight: 600; font-size: 0.98rem; color: var(--px-text);
+}
+.faq summary::marker, .article summary::marker { color: var(--px-accent); }
+.faq details p, .article details p { margin: 0.6rem 0 0; color: var(--px-muted); font-size: 0.92rem; max-width: 62ch; }
+.tablewrap { overflow-x: auto; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 1rem; }
+table.cmp th, table.cmp td { border: 1px solid var(--px-border); padding: 0.65rem 0.8rem; text-align: left; vertical-align: top; }
+table.cmp thead th {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--px-muted);
+  background: var(--px-elevated);
+}
+table.cmp tbody th { font-weight: 500; color: var(--px-muted); background: var(--px-elevated); font-size: 0.84rem; }
+table.cmp td:last-child { color: var(--px-text); font-weight: 500; }

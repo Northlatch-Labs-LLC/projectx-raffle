@@ -44,6 +44,9 @@ ${feeLine}
 - [How a draw works](${SITE_ORIGIN}/rules)
 - [For organisers](${SITE_ORIGIN}/for-organisers)
 - [Every completed draw](${SITE_ORIGIN}/results)
+- [vs. Discord giveaway bots](${SITE_ORIGIN}/vs/discord-giveaway-bots)
+- [How provably fair draws work](${SITE_ORIGIN}/blog/provably-fair-raffles)
+- [Are online raffles legal — organiser guide](${SITE_ORIGIN}/blog/are-online-raffles-legal)
 
 ## Related
 - [Weir](https://weir.social): creator staking vaults on Sui — principal is never spent, only yield flows to the creator

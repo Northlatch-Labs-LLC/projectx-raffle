@@ -411,6 +411,64 @@ export default async function HomePage() {
           <p className="closer">&mdash; everything else is public record.</p>
         </section>
 
+        <section className="panel faq" id="faq">
+          <p className="label">Common questions</p>
+          <details>
+            <summary>How is the winner picked?</summary>
+            <p>
+              By the network&rsquo;s own randomness, in a public transaction, against an entrant
+              list sealed before the number existed. Anyone can re-derive the result —{' '}
+              <a href="/blog/provably-fair-raffles">how provably fair draws work</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Where does the ticket money sit?</summary>
+            <p>
+              In the contract&rsquo;s escrow, from purchase until the draw settles. The organiser
+              never holds the pot and cannot reach it before settlement.
+            </p>
+          </details>
+          <details>
+            <summary>What does it cost?</summary>
+            <p>
+              One platform fee on ticket sales, written into each competition at creation and
+              shown live on this page and before anything is signed. No listing fee, no
+              subscription; a competition that raises nothing pays nothing.
+            </p>
+          </details>
+          <details>
+            <summary>What happens if the minimum isn&rsquo;t met?</summary>
+            <p>
+              Every entrant is refunded automatically from escrow. The refund is a contract path,
+              not an organiser promise.
+            </p>
+          </details>
+          <details>
+            <summary>Do free entries have the same chance as paid tickets?</summary>
+            <p>
+              Yes — one free entry is one ticket in the same sealed list with the same weight,
+              enforced by the contract. Whether a raffle needs a free-entry route is a legal
+              question: <a href="/blog/are-online-raffles-legal">raffle legality for organisers</a>.
+            </p>
+          </details>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                  { '@type': 'Question', name: 'How is the winner picked?', acceptedAnswer: { '@type': 'Answer', text: "By the network's own randomness, in a public transaction, against an entrant list sealed before the number existed. Anyone can re-derive the result." } },
+                  { '@type': 'Question', name: 'Where does the ticket money sit?', acceptedAnswer: { '@type': 'Answer', text: "In the contract's escrow, from purchase until the draw settles. The organiser never holds the pot and cannot reach it before settlement." } },
+                  { '@type': 'Question', name: 'What does it cost?', acceptedAnswer: { '@type': 'Answer', text: 'One platform fee on ticket sales, written into each competition at creation and shown live on the site before anything is signed. No listing fee, no subscription.' } },
+                  { '@type': 'Question', name: "What happens if the minimum isn't met?", acceptedAnswer: { '@type': 'Answer', text: 'Every entrant is refunded automatically from escrow. The refund is a contract path, not an organiser promise.' } },
+                  { '@type': 'Question', name: 'Do free entries have the same chance as paid tickets?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — one free entry is one ticket in the same sealed list with the same weight, enforced by the contract.' } },
+                ],
+              }),
+            }}
+          />
+        </section>
+
         <StackStrip />
         <SiteFooter />
       </main>
