@@ -2337,3 +2337,127 @@ table.cmp thead th {
 }
 table.cmp tbody th { font-weight: 500; color: var(--px-muted); background: var(--px-elevated); font-size: 0.84rem; }
 table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
+
+/* === The locked direction ============================================================
+   Built once to the arbiter's ruling of 2026-08-26; structural restaging after this point
+   needs a written business reason. Motion is entrance-only, CSS-owned, and flattened
+   wholesale by prefers-reduced-motion. No atmosphere effects — restraint is the family
+   identity, held long enough to become one. */
+
+.home.locked { gap: 0; }
+.home.locked > .moment {
+  min-height: 88svh;
+  display: grid; align-content: center;
+  padding-block: clamp(5rem, 12vh, 9rem);
+}
+.home.locked > .band, .home.locked > .openledger, .home.locked > .inkband, .home.locked > .error {
+  margin-block: clamp(3rem, 8vh, 6rem);
+}
+.home.locked > .manifest { margin-block: 4rem 2rem; }
+
+/* Entrances: marked by the server, stamped by the observer, owned by the stylesheet. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] { opacity: 0; transform: translateY(26px); }
+  [data-reveal][data-in] {
+    opacity: 1; transform: none;
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .hero[data-reveal], .homehero-copy[data-reveal] { transform: none; }
+}
+
+/* Screen 2 — the rail as the subject. */
+.railscreen { text-align: center; justify-items: center; }
+.railscreen h2 { font-size: clamp(1.5rem, 3.4vw, 2.4rem); letter-spacing: -0.03em; margin: 0.7rem 0 0; }
+.railscreen .rail { margin-top: 2.6rem; max-width: 44rem; width: 100%; }
+.rail-large .rail-node { padding: 0.9rem 1.4rem; font-size: 0.84rem; }
+.rail-large .rail-contract { padding: 1.05rem 1.7rem; }
+.railcaption { max-width: 46ch; margin: 1.6rem auto 0; }
+
+/* Screen 3 — the draw performs. Sticky with script; a plain labelled figure without. */
+.scene { height: 220vh; }
+.scene-stick {
+  position: sticky; top: 0; min-height: 100svh;
+  display: grid; align-content: center; justify-items: center; gap: 1.4rem;
+  text-align: center;
+}
+.scene-art { width: min(56vh, 88vw); max-width: 26rem; }
+.scene-captions { display: grid; min-height: 2.2rem; }
+.scene-caption {
+  grid-area: 1 / 1; margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-text);
+  opacity: 0; transition: opacity 0.3s var(--ease);
+}
+.scene[data-phase='1'] .scene-caption[data-caption='1'],
+.scene[data-phase='2'] .scene-caption[data-caption='2'],
+.scene[data-phase='3'] .scene-caption[data-caption='3'] { opacity: 1; }
+/* No script, or reduced motion: the scene is a static figure with all three captions. */
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: auto; }
+  .scene-stick { position: static; min-height: 0; padding-block: 4rem; }
+  .scene-caption { opacity: 1; position: static; }
+  .scene-captions { display: flex; gap: 1.6rem; flex-wrap: wrap; justify-content: center; }
+}
+.scene:not([data-phase]) .scene-caption { opacity: 1; position: static; }
+.scene:not([data-phase]) .scene-captions { display: flex; gap: 1.6rem; flex-wrap: wrap; justify-content: center; }
+.scene-skip {
+  font-size: 0.85rem; color: var(--px-muted); text-decoration: none;
+}
+.scene-skip:hover { color: var(--px-accent); }
+
+/* Screen 4 — the receipt. */
+.receiptscreen { justify-items: center; text-align: center; }
+.receipt {
+  width: min(40rem, 100%); margin-top: 1.8rem; text-align: left;
+  border: 1px solid var(--px-border); border-radius: var(--r-sm);
+  background: var(--px-panel); padding: 1.6rem 1.8rem;
+  display: grid; gap: 1.1rem;
+}
+.receipt header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--px-border); padding-bottom: 0.8rem; }
+.receipt-k {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--px-muted);
+}
+.receipt-org { font-size: 0.9rem; color: var(--px-text); font-weight: 500; }
+.receipt-num {
+  margin: 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(3rem, 8vw, 4.5rem); line-height: 1; color: var(--px-prize);
+  font-variant-numeric: tabular-nums;
+}
+.receipt-rows { display: grid; gap: 0.1rem; }
+.receipt-rows li { display: flex; align-items: baseline; gap: 0.7rem; font-size: 0.9rem; }
+.receipt-rows li > span:first-child { color: var(--px-muted); flex-shrink: 0; }
+.receipt-rows .dots { flex: 1; border-bottom: 1px dotted var(--px-border); transform: translateY(-0.25em); min-width: 2rem; }
+.receipt-rows .val { font-family: var(--font-mono), ui-monospace, monospace; color: var(--px-text); text-align: right; }
+.receipt footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--px-border); padding-top: 0.9rem; flex-wrap: wrap; }
+.receipt-seal {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-prize); border: 1px solid var(--px-prize); border-radius: var(--r-pill);
+  padding: 0.2rem 0.7rem;
+}
+.receipt footer a { font-size: 0.88rem; }
+.ghostlink { margin-top: 1.4rem; font-size: 0.88rem; color: var(--px-muted); text-decoration: none; }
+.ghostlink:hover { color: var(--px-accent); }
+
+/* Screen 5 — the collapse-when-empty rule. */
+.openledger.collapsed { display: grid; gap: 1.4rem; justify-items: start; }
+.openledger.collapsed .go { width: auto; }
+
+/* Screen 6 — the guarantee. */
+.guaranteescreen { justify-items: center; text-align: center; }
+.g-sentence {
+  font-size: clamp(1.7rem, 4.4vw, 3.1rem); letter-spacing: -0.03em;
+  max-width: 22ch; text-wrap: balance; margin: 0;
+}
+.g-chips { list-style: none; margin: 2.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.g-chips a {
+  display: inline-block; padding: 0.45rem 0.9rem;
+  border: 1px solid var(--px-border); border-radius: var(--r-pill);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--px-muted); text-decoration: none;
+}
+.g-chips a:hover { border-color: var(--px-accent); color: var(--px-accent); }
