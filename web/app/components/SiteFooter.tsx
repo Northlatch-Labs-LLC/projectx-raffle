@@ -2,6 +2,8 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 'use client';
 
+import Link from 'next/link';
+
 import { LogoMark } from '../brand';
 import { useCapabilities } from '../chain/useCapabilities';
 
@@ -29,9 +31,9 @@ export function SiteFooter() {
 
         <nav aria-label="Footer">
           <p className="foothead">Competitions</p>
-          <a href="/">All competitions</a>
-          <a href="/rules">Competition rules</a>
-          <a href="/organiser/apply">Run a competition</a>
+          <Link href="/">All competitions</Link>
+          <Link href="/rules">Competition rules</Link>
+          <Link href="/organiser/apply">Run a competition</Link>
         </nav>
 
         <nav aria-label="Verify">
