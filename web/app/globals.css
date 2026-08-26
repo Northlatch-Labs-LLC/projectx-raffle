@@ -2161,3 +2161,158 @@ button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .defn-word i { color: var(--px-muted); font-style: italic; }
 .defn-body { margin: 0.3rem 0 0; color: var(--px-muted); font-size: 0.95rem; line-height: 1.65; max-width: 55ch; }
+
+/* === The lower-half pass: strata, ledger rows, receipts, manifest ====================
+   The scroll alternates ground instead of repeating panels: bare ledger ground, then a
+   full-bleed inverted band, bare again, a panel band for receipts, one compressed manifest
+   breath, and the footer rules the page off. Direction: design/settlement lower-half spec. */
+
+:root { --px-sect: 6rem; --px-band: 5rem; }
+.home { gap: var(--px-sect); }
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--px-muted);
+}
+.closer {
+  margin: 1.6rem 0 0; text-align: right;
+  font-size: 0.95rem; color: var(--px-text);
+}
+
+/* -- 1. The open ledger line ---------------------------------------------------------- */
+.openledger { display: grid; gap: 1.1rem; }
+.ol-row { display: flex; align-items: baseline; gap: 0.8rem; }
+.ol-k, .ol-v {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.05rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.ol-k { color: var(--px-ink); }
+.ol-v { color: var(--px-muted); }
+.ol-dots { flex: 1; border-bottom: 1px dotted var(--px-border); transform: translateY(-0.3em); min-width: 3rem; }
+.ol-note { margin: 0; max-width: 52ch; }
+.ol-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.ol-last { display: grid; gap: 0.25rem; text-decoration: none; }
+.ol-last-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 2.4rem; line-height: 1; color: var(--px-prize);
+  font-variant-numeric: tabular-nums;
+}
+.ol-last-src {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--px-faint);
+}
+.ol-last:hover .ol-last-src { color: var(--px-accent); }
+.ol-foot .go { width: auto; }
+
+/* -- 2. Steps: three nodes on one rail ------------------------------------------------ */
+.steplist { position: relative; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding-top: 0.2rem; }
+.steplist::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 2.05rem;
+  border-top: 1px solid var(--px-border);
+}
+.steplist li { border: none; background: none; padding: 0; display: grid; gap: 0.55rem; align-content: start; position: relative; }
+.stepnum {
+  width: auto; height: auto; border: none; border-radius: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem; color: var(--px-accent); letter-spacing: 0.08em;
+  display: block;
+}
+.stepnum::after {
+  content: ''; display: block; width: 8px; height: 8px;
+  background: var(--px-accent); margin-top: 0.55rem;
+}
+@media (max-width: 700px) {
+  .steplist { grid-template-columns: 1fr; }
+  .steplist::before { display: none; }
+}
+
+/* -- 3+4. The ink band: organiser pitch with the fee moment --------------------------- */
+/* Inverted stratum in both themes: ink on the paper theme, paper on the ink theme — the
+   contrast band is the point, and tokens keep it legible either way. */
+.inkband {
+  margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%);
+  background: var(--px-ink); color: var(--px-bg);
+  padding-block: var(--px-band);
+  border-block: 1px solid var(--px-border);
+}
+.inkband-inner {
+  display: grid; grid-template-columns: 7fr 5fr; gap: 3rem; align-items: start;
+  max-width: 60rem; margin-inline: auto;
+}
+.inkband .kicker { color: var(--px-bg); opacity: 0.55; }
+.inkband h2 { color: var(--px-bg); font-size: 1.9rem; letter-spacing: -0.025em; margin: 0.7rem 0 0; }
+.inkband-copy p:not(.kicker) { color: var(--px-bg); opacity: 0.78; max-width: 52ch; }
+.inkband .go { background: var(--px-bg); color: var(--px-ink); }
+.inkband .go.ghost { background: transparent; border-color: currentColor; color: var(--px-bg); }
+.feeproof { border-left: 2px solid var(--px-accent); padding-left: 1.4rem; }
+.fee-num {
+  margin: 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 4.5rem; font-weight: 500; line-height: 1; color: var(--px-bg);
+  font-variant-numeric: tabular-nums;
+}
+.fee-src {
+  margin: 0.6rem 0 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--px-bg); opacity: 0.6; line-height: 1.6;
+}
+@media (max-width: 760px) { .inkband-inner { grid-template-columns: 1fr; } .fee-num { font-size: 3.2rem; } }
+
+/* -- 5. Guarantees: the numbered ledger ----------------------------------------------- */
+.panel.guarantee { border: none; background: transparent; padding: 0; box-shadow: none; }
+.guarantees { list-style: none; margin: 1.8rem 0 0; padding: 0; counter-reset: gx; }
+.guarantees li {
+  counter-increment: gx;
+  display: grid; grid-template-columns: 6rem 1fr; gap: 1rem;
+  border-top: 1px solid var(--px-border);
+  padding-block: 1.7rem; margin: 0;
+}
+.guarantees li:last-child { border-bottom: 1px solid var(--px-border); }
+.guarantees li::before {
+  content: '0' counter(gx);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 3.4rem; font-weight: 300; line-height: 0.9;
+  color: var(--px-faint); opacity: 0.55;
+}
+.guarantees li b { display: block; font-family: var(--font-display), sans-serif; font-size: 1rem; color: var(--px-text); margin-bottom: 0.25rem; }
+@media (max-width: 560px) { .guarantees li { grid-template-columns: 3rem 1fr; } .guarantees li::before { font-size: 1.8rem; } }
+
+/* -- 6. Results: settlement receipts on a panel band ---------------------------------- */
+.band.results-band {
+  margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%);
+  background: var(--px-panel); border-block: 1px solid var(--px-border);
+  padding-block: var(--px-band);
+}
+.band.results-band .bandhead { max-width: 60rem; margin-inline: auto; }
+.band.results-band > :not(.bandhead) { max-width: 60rem; margin-inline: auto; }
+.ccard.result > a { background: var(--px-elevated); }
+
+/* -- 7. The manifest ------------------------------------------------------------------ */
+.manifest { padding-block: 0.4rem; text-align: center; position: relative; }
+.manifest::before, .manifest::after {
+  content: ''; position: absolute; left: 15%; right: 15%;
+  border-top: 1px solid var(--px-border);
+}
+.manifest::before { top: -1.2rem; }
+.manifest::after { bottom: -1.2rem; }
+.manifest p {
+  margin: 0; font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--px-muted);
+  line-height: 2;
+}
+.manifest .m-k { color: var(--px-faint); }
+.manifest .m-sep { color: var(--px-faint); }
+.manifest a { color: var(--px-muted); text-decoration: none; }
+.manifest a:hover { color: var(--px-text); text-decoration: underline; }
+
+/* -- 8. The closing seal -------------------------------------------------------------- */
+.footseal {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  margin: 3rem 0; padding: 0.35rem 0.9rem; width: fit-content; margin-inline: auto;
+  border: 1px solid var(--px-border); border-radius: var(--r-pill);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--px-muted);
+}
+.footseal-glyph { width: 6px; height: 6px; background: var(--px-accent); display: inline-block; }
+.sitefoot, footer.sitefoot { border-bottom: 2px solid var(--px-accent); }

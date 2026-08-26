@@ -74,6 +74,12 @@ export function SiteFooter() {
         not the promoter, sponsor or operator of anything on this site. A reader who assumes
         otherwise is the risk this whole migration exists to remove.
       */}
+      {/* The estate's closing seal — the page's last designed object before the legal lines,
+          and the footer's bottom edge rules the ledger off in the accent. */}
+      <p className="footseal" aria-hidden="true">
+        <span className="footseal-glyph" /> ProtocolX &mdash; settled on Sui
+      </p>
+
       <div className="sitefoot-bottom">
         <p>Draw software by Northlatch Labs LLC</p>
         <p className="fine">

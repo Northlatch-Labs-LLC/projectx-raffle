@@ -229,26 +229,36 @@ export default async function HomePage() {
                 <LiveGrid raffles={open} decimals={D} symbol={S} renderedAtMs={renderedAtMs} />
               </section>
             ) : (
-              <section className="panel empty">
-                <h2>No competition is open right now.</h2>
-                <p className="muted">
-                  New competitions appear here the moment an organiser creates one, listed with
-                  the prize, the ticket price and the number sold, straight from the contract.
+              /* The empty state as an unfilled ledger row, not a dashed void: the next line of
+                 the ledger is simply not written yet, and the last settled draw sits under it as
+                 the proof the ledger is real. Newest first because `readAllRaffles` returns them
+                 that way — the ordering `for-organisers` relies on for its demonstration link. */
+              <section className="openledger" id="open" aria-label="Open competitions">
+                <div className="ol-row" role="presentation">
+                  <span className="ol-k">Next competition</span>
+                  <span className="ol-dots" aria-hidden="true" />
+                  <span className="ol-v">Awaiting organiser</span>
+                </div>
+                <p className="muted ol-note">
+                  New competitions appear here the moment an organiser creates one — prize, ticket
+                  price and number sold, straight from the contract.
                 </p>
-                {/* An empty catalogue reads as a dead product to a first-time visitor, and the
-                    cure is not a promise but a record: the most recent settled draw, checkable
-                    line by line. Newest first because `readAllRaffles` returns them that way —
-                    the same ordering `for-organisers` relies on for its demonstration link. */}
                 {(() => {
                   const lastDrawn = done.find((r) => r.state === STATE.DRAWN);
-                  return lastDrawn ? (
-                    <p className="muted">
-                      The last draw settled on chain —{' '}
-                      <a href={`/verify/${lastDrawn.id}`}>verify it yourself, line by line</a>.
-                    </p>
-                  ) : null;
+                  return (
+                    <div className="ol-foot">
+                      {lastDrawn && lastDrawn.winningTicket !== null ? (
+                        <a className="ol-last" href={`/verify/${lastDrawn.id}`}>
+                          <span className="ol-last-num">#{lastDrawn.winningTicket}</span>
+                          <span className="ol-last-src">last settled draw · verify it line by line ↗</span>
+                        </a>
+                      ) : (
+                        <span />
+                      )}
+                      <a className="go" href="/organiser">Run a competition</a>
+                    </div>
+                  );
                 })()}
-                <a className="go" href="/organiser">Run a competition</a>
               </section>
             )}
 
@@ -274,6 +284,7 @@ export default async function HomePage() {
                   <p>The winning number comes from the network&rsquo;s own randomness. It does not exist until the draw runs, so nobody can know it beforehand.</p>
                 </li>
               </ol>
+              <p className="closer">&mdash; the prize never touches the organiser.</p>
             </section>
 
             {awaitingSeal.length > 0 && (
@@ -347,25 +358,35 @@ export default async function HomePage() {
 
             No regulatory claim is made here. It says what the mechanism does; their counsel can
             draw the conclusion. */}
-        <section className="panel orgpitch">
-          <div className="orgpitch-copy">
-            <p className="label">For competition organisers</p>
-            <h2>Your competition. Your licence. Sui Mainnet Draw.</h2>
-            <p>
-              You already run the competition and own the customer. The part that costs you
-              arguments — proving the draw was fair — is the part we replace. Entries are sealed
-              the moment sales close, the winning number comes from Sui itself, and the result is
-              re-derivable by anyone afterwards from a digest you can print in your own terms.
-            </p>
-          </div>
-          <div className="herocta orgcta">
-            <a className="go" href="/organiser">Start a competition</a>
-            <a className="go ghost" href="/rules">Read the draw rules</a>
+        <section className="inkband">
+          <div className="inkband-inner">
+            <div className="inkband-copy">
+              <p className="kicker">For competition organisers</p>
+              <h2>Run a draw no one has to trust you for.</h2>
+              <p>
+                You already run the competition and own the customer. The part that costs you
+                arguments — proving the draw was fair — is the part we replace: entries seal the
+                moment sales close, the winning number comes from Sui itself, and anyone can
+                re-derive the result afterwards.
+              </p>
+              <div className="herocta orgcta">
+                <a className="go" href="/organiser">Start a competition</a>
+                <a className="go ghost" href="/rules">Read the draw rules</a>
+              </div>
+            </div>
+            <div className="feeproof">
+              <p className="fee-num">{feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : '—'}</p>
+              <p className="fee-src">
+                {feeBps !== null
+                  ? 'of ticket sales · no listing fee · nothing else'
+                  : 'the fee could not be read from chain just now — it is shown live before you sign'}
+              </p>
+            </div>
           </div>
         </section>
 
         {done.length > 0 && (
-          <section className="band">
+          <section className="band results-band">
             <div className="bandhead">
               <h2>Results</h2>
               <p>
@@ -387,6 +408,7 @@ export default async function HomePage() {
             <li><b>Below its minimum, every entrant is refunded in full.</b> The contract holds the money until then, and the organiser cannot take it early.</li>
             <li><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it — absence delays a result, it cannot withhold one.</li>
           </ol>
+          <p className="closer">&mdash; everything else is public record.</p>
         </section>
 
         <StackStrip />
