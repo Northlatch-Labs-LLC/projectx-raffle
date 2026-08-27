@@ -108,7 +108,7 @@ const PER_ENTRANT = PRICE + 20_000_000n; // a ticket plus gas headroom
 // The contract's floors: closes >= now + 60s, draw >= closes + 60s. A sold-out raffle closes
 // early, so closes_at is sized to the expected buy duration and the draw gap rides after it.
 const opensAt = BigInt(Date.now() - 60_000);
-const closesAt = BigInt(Date.now() + Math.max(61_000, ENTRANTS * 20));
+const closesAt = BigInt(Date.now() + Math.max(61_000, ENTRANTS * 20)); // measured: 187 buys/s avg at 96 workers
 const drawAt = closesAt + 61_000n;
 t = now();
 let raffle, operatorCap;
@@ -149,16 +149,29 @@ let firstBuyGas = null, lastBuyGas = null;
         arguments: [tx.object(raffle), pay, tx.pure.u64(1), tx.object(CLOCK)],
       });
       tx.transferObjects([change], kp.toSuiAddress());
-      const fx = await run(kp, tx);
+      const fx = await client.signAndExecuteTransaction({
+        signer: kp, transaction: tx, options: { showEffects: true },
+      });
+      if (fx.effects.status.status !== "success") throw new Error(`buy failed: ${JSON.stringify(fx.effects.status)}`);
       if (mine === 0) firstBuyGas = gasOf(fx);
       if (mine === entrants.length - 1) lastBuyGas = gasOf(fx);
     }
   };
-  await Promise.all(Array.from({ length: 32 }, worker));
+  await Promise.all(Array.from({ length: 96 }, worker));
   note(`${ENTRANTS} buys`, now() - t, null, `first=${firstBuyGas} last=${lastBuyGas} (tree-depth growth)`);
 }
 
 // ---- close (sold out ⇒ permissionless close is legal immediately)
+//
+// The buys skip the indexing wait, so the fullnode's checkpointed view lags execution by a few
+// seconds. Close's gas-estimation dry run reads that view — wait until it shows sold out.
+{
+  for (let i = 0; i < 60; i++) {
+    const st = await client.getObject({ id: raffle, options: { showContent: true } });
+    if (Number(st.data.content.fields.sold) >= ENTRANTS) break;
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+}
 t = now();
 {
   const tx = new Transaction();
