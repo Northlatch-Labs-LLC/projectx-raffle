@@ -54,11 +54,12 @@ export default async function ForOrganisersPage() {
     <div className={`${s.page} ${v3Fonts}`}>
       <V3Nav active="organiser" />
       <V3Crumbs here="organiser" />
+      <main id="main">
 
       <header className={s.wrap} style={{ padding: '52px 32px 56px', textAlign: 'center' }}>
         <p className={s.kicker} style={{ marginBottom: 18 }}>For competition organisers</p>
         <h1 className={s.h1} style={{ fontSize: 'clamp(34px, 4.7vw, 56px)', margin: '0 auto 22px', maxWidth: '22ch' }}>
-          Your competition. Your licence. <em className={s.em}>A draw the whole room can check.</em>
+          Your competition. Your rules. <em className={s.em}>A draw the whole room can check.</em>
         </h1>
         <p className={s.body} style={{ fontSize: 17, margin: '0 auto 32px', maxWidth: '62ch' }}>
           You bring the prize, the audience, and the licence. The contract brings the rest —
@@ -80,16 +81,16 @@ export default async function ForOrganisersPage() {
               : 'the fee could not be read from chain just now — it is shown live before you sign'}
           </div>
         </div>
-        <div className={s.stat}><div className={s.statNum}>$0</div><div className={s.statLabel}>listing fee, subscription — a draw that raises nothing pays nothing</div></div>
-        <div className={s.stat}><div className={s.statNum} style={{ color: 'var(--v3-gold)' }}>8.24</div><div className={s.statLabel}>the CAP Code rule your draw will exceed — verifiably random, re-derivable</div></div>
+        <div className={s.stat}><div className={s.statNum}>0</div><div className={s.statLabel}>listing fees, subscriptions — a draw that raises nothing pays nothing</div></div>
+        <div className={s.stat}><div className={s.statNum} style={{ color: 'var(--v3-gold)' }}>8.24</div><div className={s.statLabel}>rule 8.24 of the UK&rsquo;s CAP Code — the standard your draw is measured against</div></div>
       </div>
 
       <section className={`${s.wrap} ${s.grid2even}`} style={{ paddingBlock: 80 }}>
         <div>
           <p className={s.kicker}>The rule your draw is measured against</p>
-          <h2 className={s.h2} style={{ marginBottom: 18 }}>The standard <em className={s.em}>you&rsquo;ll exceed.</em></h2>
+          <h2 className={s.h2} style={{ marginBottom: 18 }}>Evidence, <em className={s.em}>not screenshots.</em></h2>
           <p className={s.body} style={{ margin: '0 0 16px' }}>
-            <strong>CAP Code rule 8.24</strong> asks that winners be chosen by a computer process
+            <strong>Rule 8.24 of the UK&rsquo;s CAP Code</strong> — the advertising rules for prize promotions — asks that winners be chosen by a computer process
             producing <em>verifiably random</em> results — or by an independent person. Most
             organisers reach for screenshots. You&rsquo;ll hand your entrants a public blockchain
             record, re-derivable by anyone, indefinitely.
@@ -154,8 +155,25 @@ export default async function ForOrganisersPage() {
             <div className={s.mono} style={{ position: 'absolute', left: '38%', top: '81%', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-mint)' }}>OPEN · ANYONE</div>
             <div className={s.mono} style={{ position: 'absolute', left: '19%', top: '64.5%', fontSize: 9, color: 'var(--v3-soft)', opacity: 0.7 }}>absent · delays only</div>
             <div className={s.dotGreen} style={{ position: 'absolute', left: '52%', top: '65%', width: 11, height: 11, background: 'var(--v3-mint)' }} />
-            <div className={`${s.chip2} ${s.display}`} style={{ left: '74%', right: 'auto', top: '62%', width: '14%', height: '24%', borderRadius: 8, border: '1px solid var(--v3-edge)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontStyle: 'italic', fontSize: 24, color: 'var(--v3-mint)', opacity: 1 }}>X</div>
+            <div className={s.chip2} style={{ left: '74%', right: 'auto', top: '62%', width: '14%', height: '24%', borderRadius: 8, border: '1px solid var(--v3-edge)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 1 }}><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" /><circle cx="256" cy="256" r="76" fill="var(--v3-brand-seal)" /></svg></div>
           </div>
+        </div>
+      </section>
+
+      <section className={s.wrap} style={{ paddingBlock: 8 }}>
+        <div className={s.panel} style={{ padding: '34px 40px' }}>
+          <p className={s.kicker} style={{ marginBottom: 14 }}>What your entrants need</p>
+          <p className={s.body} style={{ margin: '0 0 14px', maxWidth: '72ch' }}>
+            Entries are paid in SUI, the coin of the chain the draw runs on, from a Sui wallet —
+            so a first-time entrant needs three things: a wallet app, a little SUI from an
+            exchange, and the answer to your competition&rsquo;s question. Wallets are free and
+            take minutes; your competition page walks entrants through it. Every paid competition
+            also carries the free entry route its rules describe, at equal weight.
+          </p>
+          <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--v3-soft)', margin: 0 }}>
+            If your audience is not crypto-native, plan for this in your promotion — the proof
+            your entrants get is what they are learning the wallet for.
+          </p>
         </div>
       </section>
 
@@ -180,12 +198,22 @@ export default async function ForOrganisersPage() {
             <p className={s.bText} style={{ fontSize: 14 }}>Approval writes your address to the platform&rsquo;s allowlist — public and permanent. Until then, the contract refuses to create a competition.</p>
           </div>
         </div>
+        <div className={s.panel} style={{ padding: '28px 34px', maxWidth: 760, margin: '0 auto 36px' }}>
+          <p className={s.kicker} style={{ marginBottom: 12 }}>What it costs you — all of it</p>
+          <div style={{ display: 'grid', gap: 10, fontSize: 14.5, lineHeight: 1.55, color: 'var(--v3-body)' }}>
+            <div className={s.item}><span className={s.itemNum}>01</span><span>The fee shown live above — locked into your competition at creation, taken by the contract at settlement. Nothing else: no listing fee, no subscription.</span></div>
+            <div className={s.item}><span className={s.itemNum}>02</span><span>Your legal name and contact are published on every competition you run — entrants must be able to see whose promise the prize is.</span></div>
+            <div className={s.item}><span className={s.itemNum}>03</span><span>The refund rule and the anyone-can-trigger draw are enforced against you by the same contract that protects your entrants.</span></div>
+            <div className={s.item}><span className={s.itemNum}>04</span><span>Applications are reviewed by hand by Northlatch Labs LLC, the operator named in the terms — you hear the outcome by email.</span></div>
+          </div>
+        </div>
         <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link className={s.btn} style={{ padding: '14px 28px' }} href="/organiser/apply">Apply to run competitions</Link>
           <Link className={s.btnGhost} style={{ padding: '13px 28px' }} href={proofHref}>See a completed draw, line by line</Link>
         </div>
       </section>
 
+      </main>
       <V3Footer lastSettlement={demo?.title ?? null} />
     </div>
   );

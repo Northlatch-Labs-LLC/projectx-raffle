@@ -44,6 +44,7 @@ export default function RulesPage() {
       <div className={`${s3.page} ${v3Fonts}`} style={{ display: 'flex', flexDirection: 'column' }}>
         <V3Nav active="rules" />
         <V3Crumbs here="rules" />
+      <main id="main">
 
         <section className={`${s3.wrap} ${s3.grid2}`} style={{ padding: '48px 32px 40px', width: '100%' }}>
           <div>
@@ -107,7 +108,8 @@ export default function RulesPage() {
           </div>
         </section>
 
-        <V3Footer lastSettlement={null} />
+        </main>
+      <V3Footer lastSettlement={null} />
       </div>
     );
   }
@@ -121,6 +123,7 @@ export default function RulesPage() {
     <div className={`${s3.page} ${v3Fonts}`}>
       <V3Nav active="rules" />
       <V3Crumbs here="rules" />
+      <main id="main">
       <main>
         <section className={s3.wrap} style={{ padding: '48px 32px 8px' }}>
           <p className={s3.kicker}>Competition rules</p>
@@ -136,7 +139,7 @@ export default function RulesPage() {
           <p>
             This competition is promoted and operated by <strong>{spec.organiserLegalName}</strong>,
             who is solely responsible for the prize, its delivery, and compliance with all applicable
-            law and licensing. ProjectX Protocol supplies the draw software and infrastructure, is not
+            law and licensing. The draw software and infrastructure are provided by Northlatch Labs LLC (operating as ProtocolX), which is not
             the promoter, does not hold the prize, and has no ability to select or alter the winner.
           </p>
 
@@ -148,12 +151,11 @@ export default function RulesPage() {
             before buying.
           </p>
           <p>
-            <strong>The contract does not record or check answers.</strong> A person able to
-            interact with the competition contract directly, without using this website, can enter
-            without answering — and their entry is valid.{' '}
-            {spec.organiserLegalName} regards the ability to do that as satisfying the skill
-            requirement more than the question does. Either you answer correctly and enter here, or
-            you transact with the contract yourself and take your place in the same draw.
+            <strong>The question is enforced by this website, not by the contract.</strong> A
+            person able to interact with the competition contract directly, without using this
+            website, can enter without answering — and their entry is valid under these rules.
+            Either you answer correctly and enter here, or you transact with the contract yourself
+            and take your place in the same draw.
           </p>
 
           <h2>3 · Tickets, price and limits</h2>
@@ -161,7 +163,7 @@ export default function RulesPage() {
             <li>Ticket price: <strong>{formatMinor(spec.ticketPriceMinor, DECIMALS, SYMBOL)}</strong> each.</li>
             <li>Total tickets available: <strong>{spec.totalTickets.toLocaleString()}</strong>.</li>
             <li>Maximum per person: <strong>{spec.maxPerEntrant.toLocaleString()}</strong> tickets, across paid and free entries combined.</li>
-            <li>Sales close: <strong>{new Date(spec.closesAtMs).toLocaleString()}</strong>. No entry is accepted after this moment — the contract refuses it.</li>
+            <li>Sales close: <strong>{new Date(spec.closesAtMs).toLocaleString()}</strong> (shown in your local time). No entry is accepted after this moment — the contract refuses it.</li>
             <li>Network fees: <strong>{spec.gasSponsored ? `paid by ${spec.organiserLegalName}` : 'paid by the entrant'}</strong>.</li>
           </ul>
 
@@ -197,16 +199,16 @@ export default function RulesPage() {
           </p>
 
           <h2>6 · The draw</h2>
-          <p>The draw takes place at or after <strong>{new Date(spec.drawAtMs).toLocaleString()}</strong>.</p>
+          <p>The draw takes place at or after <strong>{new Date(spec.drawAtMs).toLocaleString()}</strong> (shown in your local time).</p>
           <ol>
             <li>When sales close, the list of entries is sealed. Nothing can be added or removed.</li>
-            <li>The draw transaction obtains a random number from the Sui network’s randomness beacon. This number does not exist before the transaction executes and cannot be predicted or influenced by the promoter, by ProjectX Protocol, or by any entrant.</li>
+            <li>The draw transaction obtains a random number from the Sui network’s randomness beacon. This number does not exist before the transaction executes and cannot be predicted or influenced by the promoter, by ProtocolX, or by any entrant.</li>
             <li>That number selects one ticket from the sealed list. Every ticket has an equal chance.</li>
             <li>The result is written on chain once. The contract rejects any further attempt to draw, so a draw cannot be repeated or replaced.</li>
             <li>If the promoter has not triggered the draw within their exclusive window, <strong>any person may trigger it</strong>. The result cannot be indefinitely withheld.</li>
           </ol>
           <p className="muted">
-            There is no mechanism, for the promoter or for ProjectX Protocol, to void a result and
+            There is no mechanism, for the promoter or for ProtocolX, to void a result and
             draw again. Because entry through this website is impossible without a correct answer,
             no winner can be disqualified on that ground afterwards — the check happens before the
             money, not after the draw.
@@ -217,13 +219,13 @@ export default function RulesPage() {
             Every step above is a public transaction. Given the sealed entry list and the random
             number — both readable from the blockchain by anyone — the winning ticket is a
             calculation you can repeat independently, without trusting {spec.organiserLegalName} or
-            ProjectX Protocol. Nothing about the result rests on either party’s word.
+            ProtocolX. Nothing about the result rests on either party’s word.
           </p>
 
           <h2>8 · Prize</h2>
           <p>{spec.prizeDescription}</p>
           <p>
-            The prize is provided and delivered by {spec.organiserLegalName}. ProjectX Protocol never
+            The prize is provided and delivered by {spec.organiserLegalName}. ProtocolX never
             holds the prize and gives no warranty as to its description, condition or delivery.
           </p>
 
@@ -251,6 +253,7 @@ export default function RulesPage() {
           </ul>
           </div>
         </section>
+      </main>
       </main>
       <V3Footer lastSettlement={null} />
     </div>

@@ -13,7 +13,7 @@ import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 export const display = Fraunces({
   subsets: ['latin'],
   style: ['normal', 'italic'],
-  axes: ['opsz'],
+  axes: ['opsz', 'SOFT', 'WONK'],
   variable: '--v3-display',
 });
 

@@ -70,7 +70,9 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const sold = f ? Number(f.sold) : 0;
   const price = f ? Number(f.ticket_price) / 10 ** DEPLOYMENT.decimals : 0;
   const title = f?.title ?? 'A ProtocolX competition';
-  const promoter = f?.organiser_legal_name ?? 'ProjectX Protocol';
+  // No read, no claims: the card that cannot be revalidated must not invent a promoter
+  // or render zeros as figures — matching the verify card's refusal.
+  const promoter = f?.organiser_legal_name ?? null;
 
   return new ImageResponse(
     (
@@ -136,9 +138,11 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 15, letterSpacing: 3.4, color: '#6be8d8', marginBottom: 16 }}>
-            {promoter.toUpperCase()}
-          </div>
+          {promoter ? (
+            <div style={{ fontSize: 15, letterSpacing: 3.4, color: '#6be8d8', marginBottom: 16 }}>
+              {promoter.toUpperCase()}
+            </div>
+          ) : null}
           <div
             style={{
               fontSize: title.length > 44 ? 50 : 62,
@@ -161,7 +165,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                 {`drawn from ${sold.toLocaleString()}`}
               </div>
             </div>
-          ) : (
+          ) : f ? (
             <div style={{ display: 'flex', gap: 40, marginTop: 30, fontSize: 21, color: '#9fb8bd' }}>
               <div style={{ display: 'flex', gap: 9 }}>
                 <span style={{ color: '#e8f1f2', fontWeight: 600 }}>{price}</span>
@@ -171,6 +175,10 @@ export default async function Image({ params }: { params: Promise<{ id: string }
                 <span style={{ color: '#e8f1f2', fontWeight: 600 }}>{sold.toLocaleString()}</span>
                 <span>sold</span>
               </div>
+            </div>
+          ) : (
+            <div style={{ display: 'flex', marginTop: 30, fontSize: 21, color: '#9fb8bd' }}>
+              Open the page to read this competition straight from Sui mainnet.
             </div>
           )}
         </div>

@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import Link from 'next/link';
+import { ORIGINAL_PACKAGE_ID } from '../chain/deployments';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { WalletButton } from '../components/WalletButton';
 import s from '../v3.module.css';
@@ -12,30 +13,35 @@ import s from '../v3.module.css';
  */
 
 /** The original package id — permanent public identity of the draw contract (original ids never
- *  move across upgrades), linked everywhere the costume shows the contract. */
-export const ORIGINAL_PACKAGE = '0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a';
+ *  move across upgrades), linked everywhere the costume shows the contract. Imported from the
+ *  deployment config so the chrome cannot drift from the chain wiring. */
+export const ORIGINAL_PACKAGE = ORIGINAL_PACKAGE_ID;
 export const CONTRACT_URL = `https://suiscan.xyz/mainnet/object/${ORIGINAL_PACKAGE}`;
 export const CONTRACT_SHORT = '0x44a9…0a6a';
 
 export type V3Tab = 'competitions' | 'results' | 'rules' | 'organiser' | null;
 
 /**
- * The Draw Vault — the primary mark from Brand Assets v1. The vault frame is the contract, the
- * gold bar the sealed list, the four dots the entrants, the gold centre the winner randomness
- * picked: a dice-five. Inline rather than an <img> so the two sanctioned colourways (dark:
- * mint/gold, light: the brand file's deeper pair) ride the theme tokens with no second request;
- * the geometry is byte-identical to public/brand/protocolx-mark.svg.
+ * The Draw Vault — the mark from Brand Assets v1, rendered inline so the two sanctioned
+ * colourways (dark: mint/gold, light: the brand file's deeper pair) ride the theme tokens with
+ * no second request. The brand's own rule says below 32px only the simplified mark may appear —
+ * vault + winner, no seal bar, no entrant dots (the 16px favicon already obeys it) — so the nav,
+ * which renders at 26px, defaults to the simplified geometry; pass `full` only at 32px and up.
  */
-export function V3BrandMark() {
+export function V3BrandMark({ full = false }: { full?: boolean }) {
   return (
     <svg className={s.brandMark} viewBox="0 0 512 512" aria-hidden="true">
       <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" />
-      <rect x="196" y="28" width="120" height="40" rx="20" fill="var(--v3-brand-seal)" />
-      <circle cx="172" cy="172" r="34" fill="var(--v3-brand-vault)" />
-      <circle cx="340" cy="172" r="34" fill="var(--v3-brand-vault)" />
-      <circle cx="172" cy="340" r="34" fill="var(--v3-brand-vault)" />
-      <circle cx="340" cy="340" r="34" fill="var(--v3-brand-vault)" />
-      <circle cx="256" cy="256" r="54" fill="var(--v3-brand-seal)" />
+      {full && (
+        <>
+          <rect x="196" y="28" width="120" height="40" rx="20" fill="var(--v3-brand-seal)" />
+          <circle cx="172" cy="172" r="34" fill="var(--v3-brand-vault)" />
+          <circle cx="340" cy="172" r="34" fill="var(--v3-brand-vault)" />
+          <circle cx="172" cy="340" r="34" fill="var(--v3-brand-vault)" />
+          <circle cx="340" cy="340" r="34" fill="var(--v3-brand-vault)" />
+        </>
+      )}
+      <circle cx="256" cy="256" r={full ? 54 : 76} fill="var(--v3-brand-seal)" />
     </svg>
   );
 }
@@ -44,16 +50,19 @@ export function V3Nav({ active = null }: { active?: V3Tab }) {
   const cls = (tab: V3Tab) => (active === tab ? s.navActive : undefined);
   return (
     <nav className={s.nav}>
+      <a className={s.skip} href="#main">Skip to content</a>
       <Link className={s.navBrand} href="/"><V3BrandMark /><span>protocol<em>x</em><sup>raffle · on sui</sup></span></Link>
       {/* CSS-only disclosure: the checkbox precedes the links and the burger label so the
-          checked state can drive both through sibling selectors — no client JS in the nav. */}
+          checked state can drive both through sibling selectors — no client JS in the nav.
+          The checkbox is visually hidden but keeps its place in the tab order, so keyboard
+          and screen-reader users toggle the menu with Space; focus draws on the burger. */}
       <input className={s.navCheck} id="v3-nav-toggle" type="checkbox" aria-label="Open navigation" />
-      <label className={s.burger} htmlFor="v3-nav-toggle" aria-hidden="true"><span /><span /><span /></label>
+      <label className={s.burger} htmlFor="v3-nav-toggle"><span /><span /><span /></label>
       <div className={s.navLinks}>
         <Link className={cls('competitions')} href="/competitions">Competitions</Link>
         <Link className={cls('results')} href="/results">Results</Link>
         <Link className={cls('rules')} href="/rules">Rules</Link>
-        <Link className={cls('organiser')} href="/for-organisers">Organiser</Link>
+        <Link className={cls('organiser')} href="/for-organisers">For organisers</Link>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <span className={s.pill}><span className={s.dot} />sui mainnet</span>
@@ -69,7 +78,7 @@ export function V3Crumbs({ here }: { here: string }) {
     <div className={s.crumbs}>
       <Link href="/">home</Link>
       <span className={s.crumbSep}>›</span>
-      <span className={s.crumbHere}>{here}</span>
+      <span className={s.crumbHere} aria-current="page">{here}</span>
     </div>
   );
 }

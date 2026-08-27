@@ -426,7 +426,7 @@ export default function ApplyPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
                 />
-                <small>We send the outcome here. It is not published.</small>
+                <small>We send the outcome here; this address is not published. If you are approved, the contact email you give when creating a competition IS published on that competition&rsquo;s page — entrants must be able to reach the promoter.</small>
                 {show('organiserEmail') ? <em className="err">{show('organiserEmail')}</em> : null}
               </label>
             </section>

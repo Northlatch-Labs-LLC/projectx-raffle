@@ -14,7 +14,7 @@ import {
 } from '../chain/client';
 import { readSettlements, type Settlement } from '../chain/settlements';
 import { serverSuiClient } from '../chain/server';
-import { DEPLOYMENT, STATE } from '../chain/deployments';
+import { ORIGINAL_PACKAGE_ID, DEPLOYMENT, STATE } from '../chain/deployments';
 
 /**
  * Every draw this platform has run, in one list.
@@ -207,7 +207,7 @@ function ResultRow({ r, s }: { r: RaffleSummary; s: Settlement | undefined }) {
   return (
     <div className={s3.resultsRow}>
       <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <span className={s3.dotGreen} style={refunded ? { background: 'var(--v3-gold)', boxShadow: 'none' } : undefined} />
+        <span className={s3.dotGreen} />
         <span>
           <Link className={`${s3.clamp2} ${s3.wrapAny}`} href={`/verify/${r.id}`} title={r.title} style={{ display: '-webkit-box' }}>{r.title}</Link>
           <br />
@@ -215,9 +215,11 @@ function ResultRow({ r, s }: { r: RaffleSummary; s: Settlement | undefined }) {
         </span>
       </span>
       <span className={s3.mono} style={{ color: 'var(--v3-soft)', fontSize: 13 }}>
+        <span className={s3.cellLabel}>SETTLED</span>
         {settledAt ?? 'settling tx not read this time'}
       </span>
       <span className={s3.mono}>
+        <span className={s3.cellLabel}>ENTRIES</span>
         {refunded
           ? r.sold.toLocaleString()
           : s?.ticketsInDraw != null
@@ -225,6 +227,7 @@ function ResultRow({ r, s }: { r: RaffleSummary; s: Settlement | undefined }) {
             : r.sold.toLocaleString()}
       </span>
       <span className={s3.mono} style={{ color: refunded ? 'var(--v3-soft)' : 'var(--v3-gold)', fontSize: 13 }}>
+        <span className={s3.cellLabel}>OUTCOME</span>
         {refunded
           ? (r.sold < r.minTickets
               ? `refunded · ${r.sold.toLocaleString()} of ${r.minTickets.toLocaleString()} needed`
@@ -235,9 +238,12 @@ function ResultRow({ r, s }: { r: RaffleSummary; s: Settlement | undefined }) {
               ? `ticket #${number}`
               : '—'}
       </span>
-      <span className={`${s3.mono} ${s3.clamp2} ${s3.wrapAny}`} style={{ fontSize: 13 }} title={refunded ? undefined : r.prize}>{refunded ? 'refunds · in full' : r.prize}</span>
+      <span style={{ fontSize: 13 }}>
+        <span className={s3.cellLabel}>PRIZE</span>
+        <span className={`${s3.mono} ${s3.clamp2} ${s3.wrapAny}`} style={{ display: '-webkit-box' }} title={refunded ? undefined : r.prize}>{refunded ? 'refunds · in full' : r.prize}</span>
+      </span>
       <span style={{ textAlign: 'right' }}>
-        <Link className={s3.mono} style={{ fontSize: 13 }} href={`/verify/${r.id}`}>re-derive →</Link>
+        <Link className={s3.mono} style={{ fontSize: 13 }} href={`/verify/${r.id}`}>check it yourself →</Link>
       </span>
     </div>
   );
@@ -251,6 +257,7 @@ export default async function ResultsPage() {
       <div className={`${s3.page} ${v3Fonts}`}>
         <V3Nav active="results" />
         <V3Crumbs here="results" />
+      <main id="main">
         <section className={s3.wrap} style={{ padding: '48px 32px 36px' }}>
           <p className={s3.kicker}>Results</p>
           <h1 className={s3.h1} style={{ fontSize: 'clamp(34px, 4.5vw, 54px)' }}>Every settled draw leaves <em className={s3.em}>a public record.</em></h1>
@@ -258,18 +265,22 @@ export default async function ResultsPage() {
         <section className={s3.wrap} style={{ paddingBottom: 88 }}>
           <div className={s3.panel} style={{ padding: '40px 44px' }}>
             <strong>Could not reach the network</strong>
-            <p className={s3.body} style={{ margin: '8px 0 12px' }}>{result.detail}</p>
+            <details style={{ margin: '8px 0 12px', fontSize: 12, color: 'var(--v3-soft)' }}>
+              <summary style={{ cursor: 'pointer' }}>technical detail</summary>
+              <span className={s3.mono} style={{ fontSize: 11, overflowWrap: 'anywhere' }}>{result.detail}</span>
+            </details>
             <p className={s3.body} style={{ margin: 0, color: 'var(--v3-soft)' }}>
               This page is empty because the chain did not answer, and that is not the same as
               there being no draws. Every result it lists is a public object on Sui mainnet and is
               still there. Try again in a moment, or read the records without this site:{' '}
-              <a href={OBJ(DEPLOYMENT.packageId)} target="_blank" rel="noreferrer">the contract</a>
+              <a href={OBJ(ORIGINAL_PACKAGE_ID)} target="_blank" rel="noreferrer">the contract</a>
               {' · '}
               <a href={OBJ(DEPLOYMENT.platformId)} target="_blank" rel="noreferrer">the platform object</a>.
             </p>
           </div>
         </section>
-        <V3Footer lastSettlement={null} />
+        </main>
+      <V3Footer lastSettlement={null} />
       </div>
     );
   }
@@ -290,6 +301,7 @@ export default async function ResultsPage() {
     <div className={`${s3.page} ${v3Fonts}`} style={{ display: 'flex', flexDirection: 'column' }}>
       <V3Nav active="results" />
       <V3Crumbs here="results" />
+      <main id="main">
 
       <section className={s3.wrap} style={{ padding: '48px 32px 36px', width: '100%' }}>
         <p className={s3.kicker}>Results</p>
@@ -298,7 +310,7 @@ export default async function ResultsPage() {
         </h1>
         <p className={s3.body} style={{ margin: 0, maxWidth: '62ch' }}>
           {finished === 0
-            ? 'None, so far — and this page will say that until it is untrue rather than showing you an example of what one would look like.'
+            ? 'None yet. This page shows real draws only — never examples. The first one appears here the moment it settles.'
             : `The sealed list, the number, the winner, the payout — read from Sui mainnet, not from our records. ${finished === 1 ? 'One competition has' : `${finished} competitions have`} settled on this contract: draws and refunds alike, nothing selected, nothing flattering.`}
         </p>
       </section>
@@ -379,7 +391,7 @@ export default async function ResultsPage() {
           <p className={s3.body} style={{ color: 'var(--v3-soft)', fontSize: 13.5, marginTop: 24 }}>
             Nothing on this page depends on ProtocolX being honest: every figure is read from public
             objects and events on Sui mainnet at render. If this site disappeared tomorrow, none of
-            that would. <a href={OBJ(DEPLOYMENT.packageId)} target="_blank" rel="noreferrer">The contract</a>
+            that would. <a href={OBJ(ORIGINAL_PACKAGE_ID)} target="_blank" rel="noreferrer">The contract</a>
             {' · '}<a href={OBJ(DEPLOYMENT.platformId)} target="_blank" rel="noreferrer">the platform object</a>.
           </p>
         </div>
@@ -404,6 +416,7 @@ export default async function ResultsPage() {
         )}
       </section>
 
+      </main>
       <V3Footer lastSettlement={latest?.title ?? null} />
     </div>
   );

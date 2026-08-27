@@ -41,13 +41,13 @@ function SettledCard({ r, index }: { r: RaffleSummary; index: number }) {
       <div className={`${s.compSub} ${s.clamp1}`} title={r.organiserLegalName}>Promoter · {r.organiserLegalName}</div>
       <div className={s.compRows}>
         <div className={s.rRow}><span>Prize</span><span className={`${s.rVal} ${s.clamp2} ${s.wrapAny}`} title={r.prize}>{r.prize}</span></div>
-        <div className={s.rRow}><span>Entries</span><span className={`${s.rVal} ${s.mono}`}>{r.sold.toLocaleString()} · sealed at close</span></div>
+        <div className={s.rRow}><span>Entries</span><span className={`${s.rVal} ${s.mono}`}>{r.sold.toLocaleString()} · fixed at close</span></div>
         {r.winner && (
           <div className={s.rRow}><span>Winner</span><span className={`${s.rVal} ${s.mono} ${s.gold}`}>{r.winner.slice(0, 8)}…{r.winner.slice(-4)}</span></div>
         )}
       </div>
       <div className={s.compFoot}>
-        <Link className={s.mono} style={{ fontSize: 13 }} href={`/verify/${r.id}`}>Re-derive this draw →</Link>
+        <Link className={s.mono} style={{ fontSize: 13 }} href={`/verify/${r.id}`}>Check this result yourself →</Link>
       </div>
     </div>
   );
@@ -69,6 +69,26 @@ function OpenCard({ r, index, decimals, symbol }: { r: RaffleSummary; index: num
       </div>
       <div className={s.compFoot}>
         <Link className={s.btn} style={{ padding: '11px 20px', fontSize: 14 }} href={`/raffle/${r.id}`}>Enter this competition</Link>
+      </div>
+    </div>
+  );
+}
+
+function AwaitingCard({ r, index }: { r: RaffleSummary; index: number }) {
+  return (
+    <div className={`${s.compCard} ${s.compCardLive}`}>
+      <div className={s.compHead}>
+        <span>#{index} · SALES ENDED</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, color: 'var(--v3-gold)' }}><span className={s.dotGold} />Awaiting the draw</span>
+      </div>
+      <div className={`${s.compTitle} ${s.clamp2}`} title={r.title}>{r.title}</div>
+      <div className={`${s.compSub} ${s.clamp1}`} title={r.organiserLegalName}>Promoter · {r.organiserLegalName}</div>
+      <div className={s.compRows}>
+        <div className={s.rRow}><span>Prize</span><span className={`${s.rVal} ${s.clamp2} ${s.wrapAny}`} title={r.prize}>{r.prize}</span></div>
+        <div className={s.rRow}><span>Entries</span><span className={`${s.rVal} ${s.mono}`}>{r.sold.toLocaleString()} · fixed at close</span></div>
+      </div>
+      <div className={s.compFoot}>
+        <Link className={s.mono} style={{ fontSize: 13 }} href={`/raffle/${r.id}`}>View this competition →</Link>
       </div>
     </div>
   );
@@ -128,8 +148,15 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
     error = e instanceof Error ? e.message : String(e);
   }
 
-  const open = raffles.filter((r) => !delisted.has(r.id) && r.state === STATE.OPEN);
-  const settled = raffles.filter((r) => !delisted.has(r.id) && (r.state === STATE.DRAWN || r.state === STATE.REFUNDING));
+  const renderedAtMs = Date.now();
+  const listed = raffles.filter((r) => !delisted.has(r.id));
+  const open = listed.filter((r) => r.state === STATE.OPEN && renderedAtMs < r.closesAtMs);
+  // Sales ended but the seal or the draw hasn't landed yet — these must not vanish from the
+  // catalogue (the home page keeps them for the same reason), and must not sell entries.
+  const awaitingDraw = listed.filter(
+    (r) => (r.state === STATE.OPEN && renderedAtMs >= r.closesAtMs) || r.state === STATE.CLOSED,
+  );
+  const settled = listed.filter((r) => r.state === STATE.DRAWN || r.state === STATE.REFUNDING);
   const lastSettlement = settled.find((r) => r.state === STATE.DRAWN)?.title ?? null;
 
   const showOpen = filter !== 'settled';
@@ -145,6 +172,7 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
     <div className={`${s.page} ${v3Fonts}`} style={{ display: 'flex', flexDirection: 'column' }}>
       <V3Nav active="competitions" />
       <V3Crumbs here="competitions" />
+      <main id="main" style={{ flex: 1, display: 'flex', flexDirection: 'column', width: '100%' }}>
 
       <section className={s.wrap} style={{ padding: '48px 32px 32px', width: '100%' }}>
         <p className={s.kicker}>Verifiable prize competitions</p>
@@ -164,7 +192,15 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
         <section className={s.wrap} style={{ paddingBottom: 72, flex: 1, width: '100%' }}>
           <div className={s.panel} style={{ padding: '40px 44px' }}>
             <strong>Could not reach the network</strong>
-            <p className={s.body} style={{ margin: '8px 0 0' }}>{error}</p>
+            <p className={s.body} style={{ margin: '8px 0 0' }}>
+              The chain could not be read just now. Nothing is wrong with any competition — this
+              page simply cannot show live figures until the connection recovers. Refresh in a
+              moment.
+            </p>
+            <details style={{ marginTop: 10, fontSize: 12, color: 'var(--v3-soft)' }}>
+              <summary style={{ cursor: 'pointer' }}>technical detail</summary>
+              <span className={s.mono} style={{ fontSize: 11, overflowWrap: 'anywhere' }}>{error}</span>
+            </details>
           </div>
         </section>
       ) : (
@@ -172,10 +208,22 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
           {showOpen && open.map((r, i) => (
             <OpenCard key={r.id} r={r} index={i + 1} decimals={DEPLOYMENT.decimals} symbol={DEPLOYMENT.symbol} />
           ))}
-          {showSettled && settled.map((r, i) => (
-            <SettledCard key={r.id} r={r} index={i} />
+          {showOpen && awaitingDraw.map((r, i) => (
+            <AwaitingCard key={r.id} r={r} index={open.length + i + 1} />
           ))}
-          {showOpen && open.length === 0 && <NextCard />}
+          {showSettled && settled.map((r, i) => (
+            <SettledCard key={r.id} r={r} index={i + 1} />
+          ))}
+          {filter === 'settled' && settled.length === 0 && (
+            <div className={`${s.compCard} ${s.compCardLive}`} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <div className={s.compTitle} style={{ fontSize: 22, marginBottom: 8 }}>Nothing has settled yet.</div>
+              <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--v3-soft)', margin: 0 }}>
+                This page shows real draws only — never examples. The first settlement will appear
+                here the moment it happens.
+              </p>
+            </div>
+          )}
+          {showOpen && open.length === 0 && awaitingDraw.length === 0 && <NextCard />}
           <YoursCard />
         </section>
       )}
@@ -188,6 +236,7 @@ export default async function CompetitionsPage({ searchParams }: { searchParams:
         </div>
       </div>
 
+      </main>
       <V3Footer lastSettlement={lastSettlement} />
     </div>
   );

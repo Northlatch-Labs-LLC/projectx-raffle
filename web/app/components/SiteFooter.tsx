@@ -4,7 +4,7 @@
 
 import Link from 'next/link';
 
-import { LogoMark } from '../brand';
+import { DrawVaultMark } from './DrawVaultMark';
 import { useCapabilities } from '../chain/useCapabilities';
 
 export function SiteFooter() {
@@ -16,7 +16,7 @@ export function SiteFooter() {
       <div className="sitefoot-top">
         <div className="sitefoot-brand">
           <span className="brand-badge">
-            <LogoMark className="h-[1.35rem] w-[1.35rem]" />
+            <DrawVaultMark className="h-[1.35rem] w-[1.35rem]" />
           </span>
           <div>
             <b>

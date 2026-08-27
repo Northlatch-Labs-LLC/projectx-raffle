@@ -50,6 +50,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // The whole record of completed draws. Hourly because a draw settling adds a row, and a high
     // priority because it is the page that answers "has this platform actually run anything".
     { url: `${SITE}/results`, lastModified: now, changeFrequency: 'hourly', priority: 0.9 },
+    // The addressable catalogue — the first tab in the nav.
+    { url: `${SITE}/competitions`, lastModified: now, changeFrequency: 'hourly', priority: 0.9 },
     // The public organiser page. `/organiser` is the console and stays out of here — it is
     // wallet-gated and `noindex`, so listing it would ask a crawler to fetch a page that refuses
     // to be indexed. This is the one that is meant to be found.
@@ -65,11 +67,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const ids = await raffleIds();
   return [
     ...pages,
-    ...ids.map((id) => ({
-      url: `${SITE}/raffle/${id}`,
-      lastModified: now,
-      changeFrequency: 'hourly' as const,
-      priority: 0.8,
-    })),
+    ...ids.flatMap((id) => [
+      { url: `${SITE}/raffle/${id}`, lastModified: now, changeFrequency: 'hourly' as const, priority: 0.8 },
+      // The verification receipt is the page a settled draw is shared by.
+      { url: `${SITE}/verify/${id}`, lastModified: now, changeFrequency: 'hourly' as const, priority: 0.7 },
+    ]),
   ];
 }

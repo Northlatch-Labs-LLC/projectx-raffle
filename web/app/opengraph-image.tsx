@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import { ImageResponse } from 'next/og';
+import { DEPLOYMENT, RPC } from './chain/deployments';
 
 export const alt = 'ProtocolX — the raffle that runs in public';
 export const size = { width: 1200, height: 630 };
@@ -16,7 +17,32 @@ export const contentType = 'image/png';
  * not embedded — so the brand tokens are repeated here as literals (abyss #04161d · panel
  * #06202b · aqua #6be8d8 · gold #e8c476 · ice #e8f1f2 · mist #9fb8bd).
  */
-export default function OpengraphImage() {
+/** The fee is read live, like everywhere else on the site — the card never asserts a number
+ *  the contract doesn't back. A failed read drops the figure, not the honesty. */
+async function readFeePercent(): Promise<string | null> {
+  try {
+    const res = await fetch(RPC, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'sui_getObject',
+        params: [DEPLOYMENT.platformId, { showContent: true }],
+      }),
+    });
+    const j = (await res.json()) as { result?: { data?: { content?: { fields?: { fee_bps?: string | number } } } } };
+    const bps = j.result?.data?.content?.fields?.fee_bps;
+    if (bps == null) return null;
+    const n = Number(bps);
+    return Number.isFinite(n) ? `${(n / 100).toFixed(1)}%` : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function OpengraphImage() {
+  const fee = await readFeePercent();
   const rows = [
     { label: 'TICKET FUNDS', value: 'CONTRACT ESCROW' },
     { label: 'WINNER', value: 'DRAWN ON-CHAIN' },
@@ -122,7 +148,7 @@ export default function OpengraphImage() {
         {/* Fact rail. */}
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{ display: 'flex', fontSize: 19, letterSpacing: 1, color: '#9fb8bd' }}>
-            <span>Fee 2.9%, taken by the contract at settlement</span>
+            <span>{fee ? `Fee ${fee}, locked at creation, taken by the contract at settlement` : 'The fee is locked at creation, taken by the contract at settlement'}</span>
           </div>
           <div style={{ display: 'flex', flexGrow: 1 }} />
           <div style={{ display: 'flex', fontSize: 19, letterSpacing: 1, color: '#9fb8bd' }}>

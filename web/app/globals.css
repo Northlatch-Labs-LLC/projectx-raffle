@@ -2267,3 +2267,50 @@ table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
    breaks out to a readable width and re-centres on the page. */
 .defn .org-illus-wide { width: min(88vw, 940px); position: relative; left: 50%; transform: translateX(-50%); }
 .org-illus-step svg { width: min(100%, 240px); }
+
+/* The v3 costume's wrapper for old-token components (the live competition cards on the home
+   page): same structure, the Draw Vault palette. Token override only — no structural rules. */
+.v3cards {
+  --px-bg: #04161d;
+  --px-panel: #06202b;
+  --px-elevated: #082430;
+  --px-border: rgba(107, 232, 216, 0.16);
+  --px-accent: #6be8d8;
+  --px-accent-200: #a8f3e9;
+  --px-cyan: #6be8d8;
+  --px-cyan-light: #a8f3e9;
+  --px-violet: #6be8d8;
+  --px-prize: #4cbb8a;
+  --px-gold: #e8c476;
+  --px-danger: #e07a6a;
+  --px-text: #e8f1f2;
+  --px-muted: #b9cdd1;
+  --px-faint: #9fb8bd;
+  --px-ink: #e8f1f2;
+  --px-ink-2: #c8d9dc;
+  --px-panel-top: #06202b;
+  --px-panel-bottom: #06202b;
+  --px-field: #082430;
+}
+[data-theme='light'] .v3cards {
+  --px-bg: #eef5f5;
+  --px-panel: #ffffff;
+  --px-elevated: #ffffff;
+  --px-border: rgba(8, 114, 99, 0.18);
+  --px-accent: #087263;
+  --px-accent-200: #06655a;
+  --px-cyan: #087263;
+  --px-cyan-light: #06655a;
+  --px-violet: #087263;
+  --px-prize: #177245;
+  --px-gold: #8f5f14;
+  --px-danger: #b3261e;
+  --px-text: #06222b;
+  --px-muted: #33525a;
+  --px-faint: #4d6d74;
+  --px-ink: #06222b;
+  --px-ink-2: #274850;
+  --px-panel-top: #ffffff;
+  --px-panel-bottom: #ffffff;
+  --px-field: #ffffff;
+}

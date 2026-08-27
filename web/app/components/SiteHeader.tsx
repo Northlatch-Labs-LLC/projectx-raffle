@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { LogoMark } from '../brand';
+import { DrawVaultMark } from './DrawVaultMark';
 import { MainnetPill } from './MainnetPill';
 import { ThemeToggle } from './ThemeToggle';
 import { WalletButton } from './WalletButton';
@@ -18,7 +18,7 @@ import { ORIGINAL_PACKAGE_ID } from '../chain/deployments';
  * the wallet that can actually use them — the pages and the contract enforce that regardless.
  */
 const NAV = [
-  { href: '/', label: 'Competitions' },
+  { href: '/competitions', label: 'Competitions' },
   { href: '/results', label: 'Results' },
   { href: '/rules', label: 'Rules' },
   { href: '/for-organisers', label: 'Organiser' },
@@ -81,7 +81,7 @@ export function SiteHeader({ action }: { action?: React.ReactNode }) {
       <div className="site-header-inner">
         <Link href="/" aria-label="ProtocolX — home" className="brand">
           <span className="brand-badge">
-            <LogoMark className="h-[1.35rem] w-[1.35rem]" />
+            <DrawVaultMark className="h-[1.35rem] w-[1.35rem]" />
           </span>
           <span className="wordmark">
             <b>
@@ -93,7 +93,7 @@ export function SiteHeader({ action }: { action?: React.ReactNode }) {
 
         <nav className="navpill" aria-label="Primary">
           {links.map((l) => {
-            const active = l.href === '/' ? pathname === '/' : pathname.startsWith(l.href);
+            const active = pathname.startsWith(l.href);
             return (
               <Link key={l.href} href={l.href} className={active ? 'on' : ''} aria-current={active ? 'page' : undefined}>
                 {l.label}
@@ -149,7 +149,7 @@ export function SiteHeader({ action }: { action?: React.ReactNode }) {
         <div id="mobile-nav" className="mobilenav">
           <nav aria-label="Primary, mobile">
             {links.map((l) => {
-              const active = l.href === '/' ? pathname === '/' : pathname.startsWith(l.href);
+              const active = pathname.startsWith(l.href);
               return (
                 <Link key={l.href} href={l.href} className={active ? 'on' : ''} aria-current={active ? 'page' : undefined}>
                   {l.label}

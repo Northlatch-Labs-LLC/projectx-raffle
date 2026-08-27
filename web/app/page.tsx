@@ -6,7 +6,8 @@ import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } f
 import { serverSuiClient } from './chain/server';
 import { DEPLOYMENT, STATE } from './chain/deployments';
 import { v3Fonts } from './v3/fonts';
-import { CONTRACT_SHORT, CONTRACT_URL, V3BuiltOn, V3Footer, V3Nav } from './v3/Chrome';
+import { CONTRACT_SHORT, CONTRACT_URL, V3Footer, V3Nav } from './v3/Chrome';
+import { V3EmblemBorder } from './v3/Emblem';
 import s from './v3.module.css';
 
 /**
@@ -77,6 +78,7 @@ export default async function HomePage() {
     <div className={`${s.page} ${v3Fonts}`}>
 
       <V3Nav />
+      <main id="main">
 
       <div className={s.sourceRow}>
         <a href={CONTRACT_URL}>
@@ -90,12 +92,14 @@ export default async function HomePage() {
           <p className={s.kicker} style={{ marginBottom: 18 }}>Verifiable prize competitions</p>
           <h1 className={s.h1}>The raffle that runs <em className={s.em}>in public.</em></h1>
           <p className={s.body} style={{ fontSize: 18, margin: '0 0 30px', maxWidth: '52ch' }}>
-            Buy a ticket and watch your money the whole way. It sits in a vault everyone can see
-            until the draw — then the winner is paid on the spot, or every entrant gets a full
-            refund. No trust required, and nothing to take on faith.
+            Buy a ticket and watch your money the whole way. It sits in a vault everyone can
+            see, handled by the contract, never the organiser: at the draw the pot settles
+            instantly, and below the minimum every entrant claims a full refund. The prize is
+            the organiser&rsquo;s promise — we name them, so you know whose.
           </p>
           <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
-            <a className={s.btn} href="#organisers">Run a competition</a>
+            <a className={s.btn} href="/competitions">See open competitions</a>
+            <a className={s.btnGhost} href="#organisers">Run a competition</a>
             <a className={s.btnGhost} href="#how">How a draw works</a>
           </div>
         </div>
@@ -104,7 +108,7 @@ export default async function HomePage() {
           <div className={s.terminal}>
             <div className={s.sealBar} style={{ top: -7 }} />
             <div className={s.sealBar} style={{ bottom: -7 }} />
-            <div className={s.termHead}><span className={s.dot} />A draw, live on chain</div>
+            <div className={s.termHead}><span className={s.dot} />How a draw runs — a worked example</div>
             <div>
               <div className={s.line}>21:58:04 · entry #212 · 0x8f3c…1b2a → <span className={s.mint}>escrow</span></div>
               <div className={s.line} style={{ animationDelay: '1.4s' }}>21:59:41 · entry #213 · 0x77aa…9c02 → <span className={s.mint}>escrow</span></div>
@@ -124,20 +128,20 @@ export default async function HomePage() {
           <div className={s.stat}><div className={s.statNum}>{drawCount}</div><div className={s.statLabel}>competitions created · read from the chain</div></div>
         )}
         {fee !== null && (
-          <div className={s.stat}><div className={s.statNum}>{fee}</div><div className={s.statLabel}>the whole fee · locked at creation, never raised</div></div>
+          <div className={s.stat}><div className={s.statNum}>{fee}</div><div className={s.statLabel}>the whole fee · locked into each competition at creation</div></div>
         )}
-        <div className={s.stat}><div className={s.statNumMint}>0</div><div className={s.statLabel}>ways an organiser can touch the pot before settlement</div></div>
+        <div className={s.stat}><div className={s.statNumMint}>0</div><div className={s.statLabel}>functions that pay the organiser before settlement — <a href={CONTRACT_URL}>read the contract</a></div></div>
       </div>
 
       <div className={s.ticker}>
         <div className={s.tickerRow}>
-          <div className={s.tickerTag}><span className={s.dot} style={{ animationDuration: '1.6s' }} />LIVE · MAINNET</div>
+          <div className={s.tickerTag}><span className={s.dot} style={{ animationDuration: '1.6s' }} />HOW IT RUNS</div>
           <div className={s.tickerClip}>
             <div className={s.tickerTrack}>
               {[0, 1].map((i) => (
-                <span key={i} style={{ display: 'contents' }}>
+                <span key={i} style={{ display: 'inline-flex', gap: 48, paddingRight: 48 }}>
                   <span>entry #213 · 0x77aa…9c02 → <span className={s.mint}>escrow</span></span>
-                  <span>competition created · fee locked <span className={s.ink}>{fee ?? '—'}</span></span>
+                  <span>competition created · <span className={s.ink}>fee locked at creation</span></span>
                   <span>list sealed · <span className={s.gold}>214 entries</span></span>
                   <span>Sui randomness → <span className={s.ink}>ticket 147</span></span>
                   <span>winner 0x2ba9…77e4 · <span className={s.gold}>paid in the same motion</span></span>
@@ -167,7 +171,12 @@ export default async function HomePage() {
               <div className={s.nodeSub}>BUYS A TICKET</div>
             </div>
             <div className={s.node} style={{ width: 210 }}>
-              <div className={s.vault}><span className={s.vaultX}>X</span><div className={s.vaultDot} /></div>
+              {/* The Draw Vault emblem — the live contract's identity as the vault's border,
+                  per the Owner's direction: the contract node wears the brand, not a letter. */}
+              <div style={{ position: 'relative', width: 132, height: 132, margin: '-14px auto 8px' }}>
+                <V3EmblemBorder size={132} />
+                <div className={s.vaultDot} style={{ right: 8, bottom: 8 }} />
+              </div>
               <div className={s.nodeName} style={{ color: 'var(--v3-mint)' }}>The contract</div>
               <div className={s.nodeSub}>FUNDS LOCKED · VISIBLE TO ALL</div>
             </div>
@@ -255,13 +264,13 @@ export default async function HomePage() {
               <div className={s.receiptRows}>
                 <div className={s.rRow}><span>Competition</span><span className={`${s.rVal} ${s.clamp2}`} title={settledDemo.title}>{settledDemo.title}</span></div>
                 <div className={s.rRow}><span>Promoter</span><span className={`${s.rVal} ${s.clamp1}`} title={settledDemo.organiserLegalName}>{settledDemo.organiserLegalName}</span></div>
-                <div className={s.rRow}><span>Entries</span><span className={`${s.rVal} ${s.mono}`}>{settledDemo.sold.toLocaleString()} · sealed at close</span></div>
+                <div className={s.rRow}><span>Entries</span><span className={`${s.rVal} ${s.mono}`}>{settledDemo.sold.toLocaleString()} · fixed at close</span></div>
                 {settledDemo.winner && (
                   <div className={s.rRow}><span>Winner</span><span className={`${s.rVal} ${s.mono} ${s.gold}`}>{settledDemo.winner.slice(0, 8)}…{settledDemo.winner.slice(-4)}</span></div>
                 )}
                 <div className={s.rRow}><span>Prize</span><span className={`${s.rVal} ${s.clamp3} ${s.wrapAny}`} title={settledDemo.prize}>{settledDemo.prize}</span></div>
               </div>
-              <div className={s.receiptFoot}><Link href={`/verify/${settledDemo.id}`}>Re-derive this draw →</Link></div>
+              <div className={s.receiptFoot}><Link href={`/verify/${settledDemo.id}`}>Check this result yourself →</Link></div>
               <div className={s.sealBar} style={{ bottom: -7, width: '30%' }} />
             </div>
             <div className={s.receiptCaption}>PROTOCOLX · SETTLED ON SUI</div>
@@ -273,7 +282,15 @@ export default async function HomePage() {
         <section className={s.wrap} style={{ paddingBottom: 88 }}>
           <div className={s.panel} style={{ padding: '40px 44px' }}>
             <strong>Could not reach the network</strong>
-            <p className={s.body} style={{ margin: '8px 0 0' }}>{error}</p>
+            <p className={s.body} style={{ margin: '8px 0 0' }}>
+              The chain could not be read just now. Nothing is wrong with any competition — this
+              page simply cannot show live figures until the connection recovers. Refresh in a
+              moment.
+            </p>
+            <details style={{ marginTop: 10, fontSize: 12, color: 'var(--v3-soft)' }}>
+              <summary style={{ cursor: 'pointer' }}>technical detail</summary>
+              <span className={s.mono} style={{ fontSize: 11, overflowWrap: 'anywhere' }}>{error}</span>
+            </details>
           </div>
         </section>
       ) : open.length + awaitingSeal.length + sealed.length + other.length > 0 ? (
@@ -284,16 +301,16 @@ export default async function HomePage() {
                 <h2>Open now</h2>
                 <p>{open.length === 1 ? 'One competition is' : `${open.length} competitions are`} taking entries.</p>
               </div>
-              <LiveGrid raffles={open} decimals={D} symbol={S} renderedAtMs={renderedAtMs} />
+              <div className="v3cards"><LiveGrid raffles={open} decimals={D} symbol={S} renderedAtMs={renderedAtMs} /></div>
             </div>
           )}
           {awaitingSeal.length > 0 && (
             <div>
               <div className={s.bandHead}>
                 <h2>Sales closed, awaiting the seal</h2>
-                <p>Sealing the list is a separate transaction and anyone may send it — it does not wait for the organiser.</p>
+                <p>Sales have ended. Locking the final list is a step anyone can perform — it does not wait for the organiser.</p>
               </div>
-              <LiveGrid raffles={awaitingSeal} decimals={D} symbol={S} renderedAtMs={renderedAtMs} phase="awaiting-seal" />
+              <div className="v3cards"><LiveGrid raffles={awaitingSeal} decimals={D} symbol={S} renderedAtMs={renderedAtMs} phase="awaiting-seal" /></div>
             </div>
           )}
           {sealed.length > 0 && (
@@ -302,16 +319,16 @@ export default async function HomePage() {
                 <h2>Sealed, waiting to draw</h2>
                 <p>The entrant list is final and on chain. {sealed.length === 1 ? 'This draw runs' : 'These draws run'} at the time set at creation — not at anyone&rsquo;s discretion.</p>
               </div>
-              <LiveGrid raffles={sealed} decimals={D} symbol={S} renderedAtMs={renderedAtMs} phase="sealed" />
+              <div className="v3cards"><LiveGrid raffles={sealed} decimals={D} symbol={S} renderedAtMs={renderedAtMs} phase="sealed" /></div>
             </div>
           )}
           {other.length > 0 && (
             <div>
               <div className={s.bandHead}>
                 <h2>Other competitions</h2>
-                <p>In a state this page has no heading for — listed anyway; open one to read its state from the contract.</p>
+                <p>In an unusual state — shown anyway, so nothing is hidden. Open one to read its exact status from the contract.</p>
               </div>
-              <LiveGrid raffles={other} decimals={D} symbol={S} renderedAtMs={renderedAtMs} />
+              <div className="v3cards"><LiveGrid raffles={other} decimals={D} symbol={S} renderedAtMs={renderedAtMs} /></div>
             </div>
           )}
         </section>
@@ -369,7 +386,7 @@ export default async function HomePage() {
           <div className={s.bCard}>
             <div className={s.bIcon}><span className={s.mono} style={{ fontSize: 10, letterSpacing: '0.05em', color: 'var(--v3-mint)' }}>8.24</span></div>
             <div className={s.bTitle}>Compliance you can show</div>
-            <p className={s.bText}>CAP Code 8.24 asks for verifiably random. You link the on-chain record instead of writing assurances — evidence, not paperwork.</p>
+            <p className={s.bText}>Rule 8.24 of the UK&rsquo;s CAP Code — the advertising rules for prize promotions — asks for verifiably random. You link the on-chain record instead of writing assurances — evidence, not paperwork.</p>
           </div>
         </div>
       </section>
@@ -384,7 +401,7 @@ export default async function HomePage() {
             promises, and you get to be the organiser who showed them the whole machine.
           </p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-            <Link className={s.btn} href="/organiser">Start a competition</Link>
+            <Link className={s.btn} href="/organiser/apply">Apply to run competitions</Link>
             <Link className={s.btnGhost} href="/for-organisers">Why organisers switch</Link>
           </div>
         </div>
@@ -414,8 +431,8 @@ export default async function HomePage() {
       </section>
 
 
-      <V3BuiltOn />
 
+      </main>
       <V3Footer lastSettlement={settledDemo?.title ?? null} />
     </div>
   );

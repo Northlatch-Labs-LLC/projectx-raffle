@@ -500,6 +500,33 @@ export default function CompetitionPage() {
               <button className="go" disabled={blocker !== null || busy} onClick={() => void buy()}>
                 {busy ? 'Confirming…' : blocker ?? `Enter with ${quantity.toLocaleString()} ticket${quantity === 1 ? '' : 's'}`}
               </button>
+              {/* The persuaded no-crypto visitor's wall is this button. The ramp lives exactly
+                  where the block happens, and the free route is surfaced at the same moment. */}
+              {!account && (
+                <details className="muted" style={{ marginTop: 14, fontSize: 14, lineHeight: 1.6 }}>
+                  <summary style={{ cursor: 'pointer' }}>First time? The three things you need</summary>
+                  <ol style={{ margin: '10px 0 0', paddingLeft: 20 }}>
+                    <li>
+                      <strong>A Sui wallet</strong> — a free app that holds your coin and signs your
+                      entry. Two common choices:{' '}
+                      <a href="https://slush.app" target="_blank" rel="noreferrer">Slush</a> or{' '}
+                      <a href="https://surf.tech" target="_blank" rel="noreferrer">Surf</a>. Setup
+                      takes a few minutes; write the recovery phrase down on paper.
+                    </li>
+                    <li>
+                      <strong>A little SUI</strong> — the coin tickets are priced in, bought on a
+                      crypto exchange and sent to your wallet&rsquo;s address.
+                    </li>
+                    <li>
+                      <strong>The answer</strong> — then connect, answer the question above, and enter.
+                    </li>
+                  </ol>
+                  <p style={{ margin: '10px 0 0' }}>
+                    No wallet at all? Every competition also has a free entry route with equal
+                    weight — it is set out in <a href={`/rules?id=${raffleId}`}>this competition&rsquo;s rules</a>.
+                  </p>
+                </details>
+              )}
             </>
           )}
         </section>
@@ -554,7 +581,7 @@ export default function CompetitionPage() {
             <li><div><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it.</div></li>
           </ol>
           <p className="muted small">
-            ProjectX Protocol provides the draw software. We are not the promoter, we do not hold
+            ProtocolX (operated by Northlatch Labs LLC) provides the draw software. We are not the promoter, we do not hold
             the prize, and we cannot alter a competition once it is running.
           </p>
         </section>
