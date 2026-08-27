@@ -362,6 +362,13 @@
 .wrapAny { overflow-wrap: anywhere; }
 .rVal { max-width: 60%; }
 
+/* Brand page (/brand) — the grids from Brand Assets.dc.html. */
+.brandGridMark { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.brandGridRow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.brandSwatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+.brandGridType { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; }
+.brandGridVoice { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
 /* Hamburger — CSS-only disclosure; the checkbox precedes the links so :checked can
    drive the panel and the icon through sibling selectors. */
 .navCheck { display: none; }
@@ -370,6 +377,8 @@
 
 @media (max-width: 960px) {
   .hero, .grid2, .grid2rev, .grid2even { grid-template-columns: 1fr; gap: 36px; }
+  .brandGridMark, .brandGridRow, .brandGridType, .brandGridVoice { grid-template-columns: 1fr; }
+  .brandSwatches { grid-template-columns: repeat(2, 1fr); }
   .stats { grid-template-columns: 1fr; }
   .cards3 { grid-template-columns: 1fr; }
   .cards4 { grid-template-columns: repeat(2, 1fr); }

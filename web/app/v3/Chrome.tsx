@@ -130,6 +130,7 @@ export function V3Footer({ lastSettlement }: { lastSettlement: string | null }) 
           <span className={s.footColHead}>ProjectX Protocol</span>
           <a href="https://projectxprotocol.dev">The protocol</a>
           <a href="https://projectxprotocol.dev/interfaces">All interfaces</a>
+          <Link href="/brand">Brand assets</Link>
         </div>
       </div>
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px 26px' }}>
