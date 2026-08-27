@@ -1,6 +1,8 @@
 {
   "network": "mainnet",
-  "packageId": "0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a",
+  "originalPackageId": "0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a",
+  "currentPackageId": "0xb475146208b53d16c3498c9757d623386c17fc197df544386ed496a74e79f8ee",
+  "currentVersion": 6,
   "platformId": "0x34acee63ae42f4d1e644375703ea65c041c6469e8921c55a5c44abb899ba5a09",
   "platformCapId": "0xd117e54612f31b71ecef31b31e85315eb5c0e44510791a1d0aa100d63186bbab",
   "upgradeCapId": "0xe6ed11ed42f1edd23366e5f0832a7874665624dc91bfd0008d5e5c3259a4fed7",
@@ -8,22 +10,24 @@
   "deployedBy": "0xda784b6c20c5995f6b719a20a26eddee5ec971c8ecec890e61c8b4634dd1715d",
   "deployedByAlias": "ProjectX-Dev",
   "gasUsedMist": 69966800,
-  "deployedAt": "2026-08-08T00:00:00Z",
-  "stateOnArrival": {
-    "fee_bps": 0,
-    "paused": true,
-    "raffles_created": 0,
-    "treasury": 0,
-    "version": 1,
-    "note": "Read from chain immediately after publish. Fail-closed: no raffle can be created until BOTH a fee is set and the platform is unpaused, each a deliberate transaction. It is in this state now."
-  },
-  "notDone": [
-    "The fee is not set and the platform is not open. That is intentional \u2014 the fee in bps is an open decision (RAFFLE-V1.md section 9, question 1: what the operator's payment processor charges today). Setting it is a separate, deliberate transaction.",
-    "No raffle exists on mainnet.",
-    "The PlatformCap sits on a single hot key, ProjectX-Dev. It has `store` so it can move to a multisig without a code change, and it should before any real money is taken.",
-    "The refund path and the permissionless draw have never executed on chain, on any network.",
-    "Counsel has not reviewed section 2 of RAFFLE-V1.md. No real ticket may be sold before that happens."
+  "deployedAt": "2026-08-08T05:00:11Z",
+  "upgradeHistory": [
+    { "version": 1, "packageId": "0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a", "txDigest": "FLynpBQaiZiPAeg7S5mJy8TZ2MNPh5sQQSdh3qgdFwCk", "dateUtc": "2026-08-08T05:00:11Z", "sender": "ProjectX-Dev" },
+    { "version": 2, "packageId": "0xbbb5fc06754cdcded351f656ab51c27a8612d989af561ed9c4528f5c3dd3ea3c", "txDigest": "BDce2g9J6aMYfpu8JKbsW5bFrhZ9EJJfZD62dwvFoVvW", "dateUtc": "2026-08-11T09:37:41Z", "sender": "ProjectX-Dev" },
+    { "version": 3, "packageId": "0x83da77571ab5c5cab7719e750057505e9b1a315d60cdfc50a3d2f5d52ca12549", "txDigest": "4TTdP6SruWuD4Jq5ihvomBX4FxNd5YW6nBz9epnnsWo1", "dateUtc": "2026-08-14T00:26:24Z", "sender": "ProjectX-Dev" },
+    { "version": 4, "packageId": "0xf7475c7c2161c1eadf364f9e0d2212476dc20a235736e14c0aab02128aca448f", "txDigest": "EGzNaZd4V7usx7x1PnEAvy5csersvaFjsNkxHDJzkekL", "dateUtc": "2026-08-14T01:14:27Z", "sender": "ProjectX-Dev" },
+    { "version": 5, "packageId": "0xa2a7df934bdb2f8dfe56fe35cd084b71fbc07057b36b74e1a7617fa8042a96e7", "txDigest": "BwSct853C6Xg4iTSjGgisXDsqEx9tpD9tjBeT1KsgegH", "dateUtc": "2026-08-26T04:57:16Z", "sender": "multisig" },
+    { "version": 6, "packageId": "0xb475146208b53d16c3498c9757d623386c17fc197df544386ed496a74e79f8ee", "txDigest": "D2zXQHXmi2Lwbm4i1XsDEJch8p4aorzJsCsLQES82us9", "dateUtc": "2026-08-26T05:41:10Z", "sender": "multisig" }
   ],
+  "custody": {
+    "platformCapOwner": "0xda784b6c20c5995f6b719a20a26eddee5ec971c8ecec890e61c8b4634dd1715d",
+    "platformCapOwnerAlias": "ProjectX-Dev (hot key)",
+    "upgradeCapOwner": "0x00e734d54be45c002579f36698823eaf2410b59eb30a398fd6c8af9e1b111605",
+    "upgradeCapOwnerAlias": "2-of-3 multisig",
+    "upgradeCapTransferTx": "AACngKUZKLcp8bVXdtCSJGP1cmkbJNAJxTMnimd6za7t",
+    "upgradeCapTransferDate": "2026-08-15T16:04:27Z"
+  },
+  "recordNote": "Refreshed 2026-08-26 from on-chain reads (Sui mainnet GraphQL): full v1-v6 upgrade history and current cap owners verified against chain state. The PlatformCap remains on the single hot key ProjectX-Dev; moving it to the multisig is still an open action that should happen before any real money is taken.",
   "compositionDefence": {
     "status": "VERIFIED on testnet, 8 Aug 2026",
     "rule": "Commands following a command with Random can only be TransferObjects or MergeCoins",
