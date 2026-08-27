@@ -1,5 +1,6 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+import Link from 'next/link';
 import { IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import { LiveGrid } from './components/CompetitionGrid';
 import { WalletButton } from './components/WalletButton';
@@ -85,12 +86,12 @@ export default async function HomePage() {
     <div className={`${s.page} ${sans.variable} ${mono.variable}`}>
 
       <nav className={s.nav}>
-        <a className={s.navBrand} href="/">protocol<em>x</em><sup>raffle · on sui</sup></a>
+        <Link className={s.navBrand} href="/">protocol<em>x</em><sup>raffle · on sui</sup></Link>
         <div className={s.navLinks}>
           <a href="#open">Competitions</a>
-          <a href="/results">Results</a>
-          <a href="/rules">Rules</a>
-          <a href="/for-organisers">Organiser</a>
+          <Link href="/results">Results</Link>
+          <Link href="/rules">Rules</Link>
+          <Link href="/for-organisers">Organiser</Link>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span className={s.pill}><span className={s.dot} />sui mainnet</span>
@@ -248,7 +249,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-        <div style={{ marginTop: 24 }}><a href="/rules" style={{ fontSize: 15 }}>Read the full mechanism →</a></div>
+        <div style={{ marginTop: 24 }}><Link href="/rules" style={{ fontSize: 15 }}>Read the full mechanism →</Link></div>
       </section>
 
       {settledDemo && (
@@ -260,7 +261,7 @@ export default async function HomePage() {
               Every settled draw leaves a public record — the sealed list, the number, the winner,
               the payout. Open it tonight or in ten years; it re-derives the same way every time.
             </p>
-            <a href="/results" style={{ fontSize: 15 }}>All results →</a>
+            <Link href="/results" style={{ fontSize: 15 }}>All results →</Link>
           </div>
           <div className={s.panel} style={{ padding: '36px 40px' }}>
             <div className={s.receiptCard}>
@@ -279,7 +280,7 @@ export default async function HomePage() {
                 )}
                 <div className={s.rRow}><span>Prize</span><span className={s.rVal}>{settledDemo.prize}</span></div>
               </div>
-              <div className={s.receiptFoot}><a href={`/verify/${settledDemo.id}`}>Re-derive this draw →</a></div>
+              <div className={s.receiptFoot}><Link href={`/verify/${settledDemo.id}`}>Re-derive this draw →</Link></div>
               <div className={s.sealBar} style={{ bottom: -7, width: '30%' }} />
             </div>
             <div className={s.receiptCaption}>PROTOCOLX · SETTLED ON SUI</div>
@@ -400,8 +401,8 @@ export default async function HomePage() {
             promises, and you get to be the organiser who showed them the whole machine.
           </p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-            <a className={s.btn} href="/organiser">Start a competition</a>
-            <a className={s.btnGhost} href="/for-organisers">Why organisers switch</a>
+            <Link className={s.btn} href="/organiser">Start a competition</Link>
+            <Link className={s.btnGhost} href="/for-organisers">Why organisers switch</Link>
           </div>
         </div>
         <div style={{ display: 'grid', gap: 16 }}>
@@ -456,8 +457,8 @@ export default async function HomePage() {
           <div className={s.footCol}>
             <span className={s.footColHead}>Competitions</span>
             <a href="#open">All competitions</a>
-            <a href="/rules">Competition rules</a>
-            <a href="/for-organisers">Run a competition</a>
+            <Link href="/rules">Competition rules</Link>
+            <Link href="/for-organisers">Run a competition</Link>
           </div>
           <div className={s.footCol}>
             <span className={s.footColHead}>Verify</span>
@@ -473,10 +474,10 @@ export default async function HomePage() {
         <div className={s.footLegal}>
           <span>ProtocolX — settled on Sui · Draw software by Northlatch Labs LLC</span>
           <span className={s.spacer} />
-          <a href="/legal/organiser-terms">Organiser Terms</a>
-          <a href="/legal/participant-terms">Participant Terms</a>
-          <a href="/legal/privacy">Privacy</a>
-          <a href="/legal/excluded-jurisdictions">Excluded Jurisdictions</a>
+          <Link href="/legal/organiser-terms">Organiser Terms</Link>
+          <Link href="/legal/participant-terms">Participant Terms</Link>
+          <Link href="/legal/privacy">Privacy</Link>
+          <Link href="/legal/excluded-jurisdictions">Excluded Jurisdictions</Link>
           <span>© 2026 Northlatch Labs LLC</span>
         </div>
       </footer>
