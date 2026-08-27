@@ -94,7 +94,12 @@ jobs:
         working-directory: sui-contracts
         run: |
           EXPECTED="$(tr -d '[:space:]' < ci-expected-digest)"
-          ACTUAL="$(sui move build --dump-bytecode-as-base64 2>/dev/null | python3 -c "import json,sys; print(bytes(json.load(sys.stdin)['digest']).hex())")"
+          # Build first, on its own, with stderr visible: a build failure must fail this step
+          # with the compiler's error in the log, not surface as a JSON parse error over empty
+          # stdout — that opaque shape is exactly how this gate's first real run died.
+          sui move build --dump-bytecode-as-base64 > build-dump.json
+          ACTUAL="$(python3 -c "import json; print(bytes(json.load(open('build-dump.json'))['digest']).hex())")"
+          rm -f build-dump.json
           if [ "$ACTUAL" = "$EXPECTED" ]; then
             echo "digest-guard: OK ($ACTUAL)"
           else
