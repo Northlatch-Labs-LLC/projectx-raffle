@@ -104,6 +104,24 @@ jobs:
           # here: the flag changes nothing about the digest, verified against
           # ci-expected-digest with the same pinned CLI.
           sui move build --dump-bytecode-as-base64 --no-tree-shaking > build-dump.json
+          # The pinned CLI has produced an empty dump with exit code 0 on fresh runners while
+          # the same version dumps fine elsewhere. An empty dump is a failure; before dying,
+          # re-run with debug logging and probe the fullnode so the log says why.
+          if [ ! -s build-dump.json ]; then
+            echo "digest-guard: dump was empty despite exit 0 — rerunning with debug logging"
+            RUST_LOG=debug RUST_BACKTRACE=1 sui move build --dump-bytecode-as-base64 --no-tree-shaking --force > build-dump.json 2> dump-debug.log || echo "retry exit=$?"
+            echo "retry dump size: $(wc -c < build-dump.json)"
+            echo "--- last 60 lines of debug log:"
+            tail -n 60 dump-debug.log
+            echo "--- mainnet fullnode probe:"
+            curl -s -m 10 -X POST https://fullnode.mainnet.sui.io:443 -H 'Content-Type: application/json' \
+              -d '{"jsonrpc":"2.0","id":1,"method":"sui_getChainIdentifier","params":[]}' || echo "fullnode unreachable"
+            echo
+            if [ ! -s build-dump.json ]; then
+              echo "digest-guard: dump still empty — failing"
+              exit 1
+            fi
+          fi
           ACTUAL="$(python3 -c "import json; print(bytes(json.load(open('build-dump.json'))['digest']).hex())")"
           rm -f build-dump.json
           if [ "$ACTUAL" = "$EXPECTED" ]; then
