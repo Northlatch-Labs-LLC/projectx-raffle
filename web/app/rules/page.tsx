@@ -56,11 +56,11 @@ export default function RulesPage() {
           <section className="panel guarantee">
             <p className="label">What is the same for every competition</p>
             <ol className="guarantees">
-              <li><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards.</li>
-              <li><b>The winning number comes from the blockchain,</b> and does not exist until the draw transaction runs.</li>
-              <li><b>The draw happens once.</b> A second attempt is rejected by the contract.</li>
-              <li><b>A free entry weighs exactly what a paid ticket weighs.</b> That is enforced by the contract, not by the promoter.</li>
-              <li><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it.</li>
+              <li><div><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards.</div></li>
+              <li><div><b>The winning number comes from the blockchain,</b> and does not exist until the draw transaction runs.</div></li>
+              <li><div><b>The draw happens once.</b> A second attempt is rejected by the contract.</div></li>
+              <li><div><b>A free entry weighs exactly what a paid ticket weighs.</b> That is enforced by the contract, not by the promoter.</div></li>
+              <li><div><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it.</div></li>
             </ol>
           </section>
           <SiteFooter />

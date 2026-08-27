@@ -73,19 +73,25 @@ export default function VsBotsPage() {
           </div>
           <ol className="guarantees">
             <li>
+              <div>
               <b>They cannot hold money.</b> A bot has no escrow. The moment entries cost
               something, the pot sits in the organiser&rsquo;s wallet on the organiser&rsquo;s
               word — which is exactly the arrangement that ends in an accusation thread.
+              </div>
             </li>
             <li>
+              <div>
               <b>They cannot prove the draw.</b> The winner is computed on a server nobody can
               inspect and announced by an account everybody has to trust. A screenshot of the
               result is a picture of a claim, not evidence of one.
+              </div>
             </li>
             <li>
+              <div>
               <b>They cannot refund.</b> If a paid raffle undersells, refunds are a manual
               promise. On chain, a raffle that misses its minimum lets every entrant claim a
               full refund from the contract — the failure mode is money back, not money gone.
+              </div>
             </li>
           </ol>
           <p className="closer">&mdash; a bot picks names. A contract settles money.</p>

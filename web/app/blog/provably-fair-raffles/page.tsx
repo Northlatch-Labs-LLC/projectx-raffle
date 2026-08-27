@@ -76,21 +76,27 @@ export default function ProvablyFairPage() {
           </div>
           <ol className="guarantees">
             <li>
+              <div>
               <b>Sui native randomness — what this platform uses.</b> The number comes from the
               network&rsquo;s own randomness beacon, produced inside consensus: no extra oracle to
               pay or trust, and the network refuses any transaction that tries to act on a
               random result after peeking at it. Its scope is Sui — which is where these raffles
               live.
+              </div>
             </li>
             <li>
+              <div>
               <b>Oracle VRF (Chainlink and similar).</b> A random number delivered by an outside
               network with a cryptographic proof. Portable across chains and battle-tested;
               the trade is an external dependency and a fee per request.
+              </div>
             </li>
             <li>
+              <div>
               <b>drand and public randomness beacons.</b> Free, public, verifiable randomness
               published on a schedule. Excellent for anything that can wait for the next round;
               awkward when the draw must be triggered by contract state rather than a clock.
+              </div>
             </li>
           </ol>
           <p className="closer">&mdash; the source matters less than the seal. A perfect number drawn over a changeable list proves nothing.</p>

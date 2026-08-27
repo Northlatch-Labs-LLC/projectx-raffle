@@ -78,23 +78,29 @@ export default function RaffleLegalityPage() {
           </div>
           <ol className="guarantees">
             <li>
+              <div>
               <b>Sweepstakes: the free-entry route.</b> Many jurisdictions treat a scheme as a
               sweepstakes rather than a lottery when there is a genuine, equally-weighted way to
               enter without paying. This platform enforces the equal weight — a free entry is one
               ticket in the same sealed list as a paid one — but whether your route satisfies your
               regulator is a legal question, not a technical one.
+              </div>
             </li>
             <li>
+              <div>
               <b>Where the entrant sits, not just where you do.</b> Online sale reaches every
               jurisdiction an entrant can open a browser in. Several restrict online raffle
               ticket sales specifically; organisers commonly exclude jurisdictions in their terms
               — this site publishes its own excluded list for the same reason.
+              </div>
             </li>
             <li>
+              <div>
               <b>Crypto wrinkles.</b> Tokens as prizes, tickets priced in a volatile asset, and
               cross-border settlement can each pull in additional rules — securities, money
               transmission, tax — that a cash raffle never meets. None of them are answered by
               the draw being fair.
+              </div>
             </li>
           </ol>
           <p className="closer">&mdash; the chain proves the draw. It does not classify the scheme.</p>
