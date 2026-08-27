@@ -136,6 +136,12 @@ export function V3Footer({ lastSettlement }: { lastSettlement: string | null }) 
           <Link href="/results">All results</Link>
         </div>
         <div className={s.footCol}>
+          <span className={s.footColHead}>Reading</span>
+          <Link href="/blog/are-online-raffles-legal">Are online raffles legal?</Link>
+          <Link href="/blog/provably-fair-raffles">Provably fair raffles</Link>
+          <Link href="/vs/discord-giveaway-bots">vs. Discord giveaway bots</Link>
+        </div>
+        <div className={s.footCol}>
           <span className={s.footColHead}>ProjectX Protocol</span>
           <a href="https://projectxprotocol.dev">The protocol</a>
           <a href="https://projectxprotocol.dev/interfaces">All interfaces</a>

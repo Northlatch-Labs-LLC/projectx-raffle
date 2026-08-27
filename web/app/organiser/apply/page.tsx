@@ -5,8 +5,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ConnectButton, useCurrentAccount, useSignPersonalMessage } from '@mysten/dapp-kit';
 
-import { SiteHeader } from '../../components/SiteHeader';
-import { SiteFooter } from '../../components/SiteFooter';
+import { V3Footer, V3Nav } from '../../v3/Chrome';
+import { v3Fonts } from '../../v3/fonts';
+import v3s from '../../v3.module.css';
 import {
   validateApplication,
   hasApplicationErrors,
@@ -172,8 +173,8 @@ export default function ApplyPage() {
 
   if (submitted) {
     return (
-      <>
-        <SiteHeader />
+      <div className={`${v3s.page} ${v3Fonts}`}>
+        <V3Nav />
         <main className="wrap">
           <section className="panel notice">
             <h1>Application received</h1>
@@ -195,14 +196,14 @@ export default function ApplyPage() {
             </p>
           </section>
         </main>
-        <SiteFooter />
-      </>
+        <V3Footer lastSettlement={null} />
+      </div>
     );
   }
 
   return (
-    <>
-      <SiteHeader />
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
       <main className="wrap">
         <section className="hero">
           <p className="promoter">Organisers</p>
@@ -507,7 +508,7 @@ export default function ApplyPage() {
           </>
         ) : null}
       </main>
-      <SiteFooter />
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

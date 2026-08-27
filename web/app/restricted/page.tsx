@@ -1,8 +1,9 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata } from 'next';
-import { SiteHeader } from '../components/SiteHeader';
-import { SiteFooter } from '../components/SiteFooter';
+import { V3Footer, V3Nav } from '../v3/Chrome';
+import { v3Fonts } from '../v3/fonts';
+import v3s from '../v3.module.css';
 
 export const metadata: Metadata = {
   title: 'Not available in your location',
@@ -19,9 +20,9 @@ export const metadata: Metadata = {
  */
 export default function RestrictedPage() {
   return (
-    <>
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-2xl px-5 py-20 sm:px-8">
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
+      <main id="main" className="mx-auto w-full max-w-2xl px-5 py-20 sm:px-8">
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--px-ink)]">
           Not available in your location
         </h1>
@@ -43,7 +44,7 @@ export default function RestrictedPage() {
           .
         </p>
       </main>
-      <SiteFooter />
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

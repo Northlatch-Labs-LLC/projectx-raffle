@@ -12,14 +12,15 @@ import { useEffect, useId, useState } from 'react';
  * when the visitor has not asked for reduced motion; the server renders the still emblem, which
  * is byte-equivalent to the shipped SVG files in /public/brand.
  *
- * The ring string is copied exactly from the asset files (the address is the designer's
- * 20-byte trim of the original package id — its length is tuned to close the ring seamlessly,
- * so it must not be edited independently of the letter-spacing). Two textPaths a full path-length
+ * The ring carries the FULL original package id — an address on this brand must resolve on an
+ * explorer, so the designer's 20-byte trim was replaced and the type retuned (font-size and
+ * letter-spacing measured against each path's true length in-browser, IBM Plex Mono loaded), so
+ * the ring still closes seamlessly. Editing the string means re-measuring the spacing. Two textPaths a full path-length
  * apart make the loop continuous. Colours ride the same brand tokens as V3BrandMark, so the
  * light theme gets the sanctioned light colourway.
  */
 
-const RING = 'SUI MAINNET · 0x44A9E92E005B9375750045304268EA57E86F8A16 · SEALED · DRAWN · SETTLED · ';
+const RING = 'SUI MAINNET · 0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a · SEALED · DRAWN · SETTLED · ';
 const RING_FONT = "var(--v3-mono), 'IBM Plex Mono', Menlo, monospace";
 
 /** True once the client knows motion is welcome; false on the server and under reduced motion. */
@@ -73,7 +74,7 @@ export function V3EmblemBorder({ size = 230 }: { size?: number }) {
           fill="none"
         />
       </defs>
-      <RingText pathId={pathId} fontSize={19} spacing={3.91} fill="var(--v3-brand-vault)" dur="60s" motion={motion} />
+      <RingText pathId={pathId} fontSize={16} spacing={3.016} fill="var(--v3-brand-vault)" dur="60s" motion={motion} />
       <rect x="196" y="36" width="120" height="38" rx="19" fill="var(--v3-brand-seal)" />
       <circle cx="178" cy="178" r="36" fill="var(--v3-brand-vault)" />
       <circle cx="334" cy="178" r="36" fill="var(--v3-brand-vault)" />
@@ -98,7 +99,7 @@ export function V3EmblemOrbit({ size = 230 }: { size?: number }) {
         />
       </defs>
       <g opacity={0.7}>
-        <RingText pathId={pathId} fontSize={21} spacing={4.85} fill="var(--v3-brand-vault)" dur="60s" motion={motion} />
+        <RingText pathId={pathId} fontSize={18} spacing={3.582} fill="var(--v3-brand-vault)" dur="60s" motion={motion} />
       </g>
       <g transform="translate(256,256) scale(0.62) translate(-256,-256)">
         <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" strokeDasharray="46 17" />

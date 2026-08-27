@@ -1,8 +1,9 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata } from 'next';
-import { SiteHeader } from '../../components/SiteHeader';
-import { SiteFooter } from '../../components/SiteFooter';
+import { V3Footer, V3Nav } from '../../v3/Chrome';
+import { v3Fonts } from '../../v3/fonts';
+import v3s from '../../v3.module.css';
 
 /**
  * The trust pillar. Every claim here is mechanism, not marketing: the page explains the three
@@ -38,9 +39,9 @@ const FAQ = [
 
 export default function ProvablyFairPage() {
   return (
-    <>
-      <SiteHeader />
-      <main className="home article">
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
+      <main id="main" className="home article">
         <section className="hero">
           <p className="eyebrow">The mechanism</p>
           <h1>What makes a raffle provably fair?</h1>
@@ -141,7 +142,7 @@ export default function ProvablyFairPage() {
           }}
         />
       </main>
-      <SiteFooter />
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

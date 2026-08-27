@@ -5,13 +5,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'next/navigation';
 import {
-  ConnectButton,
   useCurrentAccount,
   useSignAndExecuteTransaction,
   useSuiClient,
 } from '@mysten/dapp-kit';
-import { SiteHeader } from '../../components/SiteHeader';
-import { SiteFooter } from '../../components/SiteFooter';
+import { V3Footer, V3Nav } from '../../v3/Chrome';
+import { v3Fonts } from '../../v3/fonts';
+import v3s from '../../v3.module.css';
 import { StackStrip } from '../../components/StackStrip';
 import {
   availableBulkOptions,
@@ -201,9 +201,9 @@ export default function CompetitionPage() {
       ? 'No competition is running on Sui mainnet yet.'
       : loadError ?? 'Could not read the competition.';
     return (
-      <>
-        <SiteHeader action={<ConnectButton />} />
-        <main>
+      <div className={`${v3s.page} ${v3Fonts}`}>
+        <V3Nav />
+        <main id="main">
           <section className="hero">
             <p className="promoter">ProtocolX</p>
             <h1>No competition is open right now.</h1>
@@ -218,7 +218,8 @@ export default function CompetitionPage() {
           </section>
           <StackStrip />
         </main>
-      </>
+        <V3Footer lastSettlement={null} />
+      </div>
     );
   }
 
@@ -252,10 +253,10 @@ export default function CompetitionPage() {
     : null;
 
   return (
-    <>
-      <SiteHeader action={<ConnectButton />} />
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
 
-      <main>
+      <main id="main">
         {/* Stated on the competition itself, not only by its absence from the homepage.
             The page keeps working: entrants who paid can still read their entry, the sealed list
             and the winning number, and can still claim a refund. Withdrawing a listing is ProtocolX
@@ -638,9 +639,8 @@ export default function CompetitionPage() {
         </section>
 
         <StackStrip />
-
-        <SiteFooter />
       </main>
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

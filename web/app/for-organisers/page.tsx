@@ -102,19 +102,26 @@ export default async function ForOrganisersPage() {
           </p>
         </div>
         <div className={s.panel} style={{ aspectRatio: '3/2', position: 'relative', overflow: 'hidden' }}>
-          <div className={s.chip2} style={{ left: '8%', right: 'auto', top: '26%', width: '18%', height: '40%', borderRadius: 6, background: 'linear-gradient(170deg, var(--v3-ghost), var(--v3-raise-3))', border: '1px solid var(--v3-ghost)', transform: 'rotate(-9deg)', opacity: 0.5 }}>
-            <div style={{ position: 'absolute', inset: '18% 16%', background: 'repeating-linear-gradient(180deg, var(--v3-ghost) 0 3px, transparent 3px 12px)' }} />
-          </div>
-          <div className={s.mono} style={{ position: 'absolute', left: '10%', bottom: '9%', fontSize: 10, letterSpacing: '0.18em', color: 'var(--v3-soft)', opacity: 0.6 }}>SCREENSHOT</div>
-          <div style={{ position: 'absolute', left: '34%', right: '6%', top: '74%', height: 2, background: 'linear-gradient(90deg, var(--v3-mint-tint), var(--v3-mint), var(--v3-mint-tint))' }} />
-          <div className={s.dotGreen} style={{ position: 'absolute', left: '44%', top: '74%', width: 10, height: 10, background: 'var(--v3-mint)', transform: 'translateY(-4px)' }} />
-          <div className={s.dotGreen} style={{ position: 'absolute', left: '78%', top: '74%', width: 10, height: 10, background: 'var(--v3-mint)', transform: 'translateY(-4px)', animationDelay: '1.5s' }} />
-          <div style={{ position: 'absolute', left: '42%', top: '14%', width: '40%', height: '56%', borderRadius: 12, background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', border: '1px solid var(--v3-edge)' }}>
-            <div style={{ position: 'absolute', inset: '14% 12%', background: 'repeating-linear-gradient(180deg, var(--v3-edge) 0 2px, transparent 2px 13px)', opacity: 0.75 }} />
-            <div style={{ position: 'absolute', left: '18%', bottom: -9, width: '14%', height: 8, borderRadius: 2, background: 'var(--v3-gold)' }} />
-            <div style={{ position: 'absolute', right: '18%', bottom: -9, width: '14%', height: 8, borderRadius: 2, background: 'var(--v3-gold)' }} />
-          </div>
-          <div className={s.mono} style={{ position: 'absolute', left: '46%', bottom: '9%', fontSize: 10, letterSpacing: '0.18em', color: 'var(--v3-mint)' }}>PROTOCOLX ON-CHAIN RECORD ✓</div>
+          {/* Vector: the screenshot era against the on-chain record. */}
+          <svg viewBox="0 0 300 200" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
+            <g transform="rotate(-9 52 90)" opacity={0.55}>
+              <rect x={24} y={52} width={56} height={76} rx={6} fill="var(--v3-raise-3)" stroke="var(--v3-ghost)" />
+              {[66, 78, 90, 102, 114].map((y) => (
+                <line key={y} x1={32} y1={y} x2={72} y2={y} stroke="var(--v3-ghost)" strokeWidth="3" strokeLinecap="round" />
+              ))}
+            </g>
+            <text x={30} y={182} fontSize={10} letterSpacing={2} fill="var(--v3-soft)" opacity={0.6} style={{ fontFamily: "var(--v3-mono), monospace" }}>SCREENSHOT</text>
+            <line x1={100} y1={148} x2={282} y2={148} stroke="var(--v3-mint)" strokeWidth="2" strokeLinecap="round" opacity={0.7} />
+            <circle cx={132} cy={148} r={5} fill="var(--v3-mint)" />
+            <circle cx={234} cy={148} r={5} fill="var(--v3-mint)" />
+            <rect x={126} y={28} width={120} height={112} rx={12} fill="var(--v3-mint-tint-2)" stroke="var(--v3-edge)" />
+            {[52, 68, 84, 100, 116].map((y) => (
+              <line key={y} x1={142} y1={y} x2={230} y2={y} stroke="var(--v3-edge)" strokeWidth="2" strokeLinecap="round" opacity={0.75} />
+            ))}
+            <rect x={146} y={134} width={17} height={9} rx={2} fill="var(--v3-gold)" />
+            <rect x={209} y={134} width={17} height={9} rx={2} fill="var(--v3-gold)" />
+            <text x={138} y={182} fontSize={10} letterSpacing={2} fill="var(--v3-mint)" style={{ fontFamily: "var(--v3-mono), monospace" }}>PROTOCOLX ON-CHAIN RECORD ✓</text>
+          </svg>
         </div>
       </section>
 
@@ -134,28 +141,37 @@ export default async function ForOrganisersPage() {
             </p>
           </div>
           <div className={s.panel} style={{ aspectRatio: '4/3', position: 'relative', overflow: 'hidden' }}>
-            <div className={s.mono} style={{ position: 'absolute', left: '6%', top: '5%', fontSize: 10, letterSpacing: '0.16em', color: 'var(--v3-green)' }}>01 · BELOW MINIMUM — EVERY ENTRANT REFUNDED</div>
-            <div className={s.mono} style={{ position: 'absolute', left: '8%', top: '22%', width: '15%', height: '20%', borderRadius: 8, border: '1px solid var(--v3-gold-edge)', background: 'var(--v3-raise-3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-gold)' }}>ORGANISER</div>
-            <div style={{ position: 'absolute', left: '23%', top: '31%', width: '8%', height: 2, background: 'repeating-linear-gradient(90deg, var(--v3-gold-edge) 0 5px, transparent 5px 10px)' }} />
-            <div style={{ position: 'absolute', left: '30.5%', top: '26%', width: 2, height: '12%', background: 'var(--v3-gold)' }} />
-            <div className={s.mono} style={{ position: 'absolute', left: '32%', top: '28%', fontSize: 11, color: 'var(--v3-gold)' }}>✕</div>
-            <div className={s.mono} style={{ position: 'absolute', left: '8%', top: '44%', fontSize: 9, letterSpacing: '0.08em', color: 'var(--v3-gold)', opacity: 0.75 }}>no path to the pot</div>
-            <div className={`${s.chip1} ${s.mono}`} style={{ left: '38%', top: '16%', width: '16%', height: '26%', borderRadius: 10, border: '1px solid var(--v3-edge)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-mint)', opacity: 1 }}>ESCROW</div>
-            {[22, 29, 36].map((top, i) => (
-              <div key={top} style={{ position: 'absolute', left: '54%', top: `${top}%`, width: '28%', height: 2, background: 'repeating-linear-gradient(90deg, var(--v3-green) 0 6px, transparent 6px 12px)', opacity: 0.7, animationDelay: `${i * 0.5}s` }} />
-            ))}
-            {[19.5, 26.5, 33.5].map((top) => (
-              <div key={top} style={{ position: 'absolute', left: '83.5%', top: `${top}%`, width: 10, height: 10, borderRadius: '50%', background: 'var(--v3-green)' }} />
-            ))}
-            <div className={s.mono} style={{ position: 'absolute', left: '87.5%', top: '26%', fontSize: 9, letterSpacing: '0.1em', color: 'var(--v3-green)', writingMode: 'vertical-rl', opacity: 0.8 }}>ENTRANTS</div>
-            <div style={{ position: 'absolute', left: '6%', right: '6%', top: '50%', height: 1, background: 'var(--v3-line)' }} />
-            <div className={s.mono} style={{ position: 'absolute', left: '6%', top: '55%', fontSize: 10, letterSpacing: '0.16em', color: 'var(--v3-mint)' }}>02 · AFTER THE WINDOW — ANYONE CAN TRIGGER THE DRAW</div>
-            <div style={{ position: 'absolute', left: '8%', right: '30%', top: '76%', height: 3, borderRadius: 2, background: 'linear-gradient(90deg, var(--v3-gold) 0 44%, var(--v3-mint) 44%)' }} />
-            <div className={s.mono} style={{ position: 'absolute', left: '8%', top: '81%', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-gold)', opacity: 0.8 }}>ORGANISER WINDOW</div>
-            <div className={s.mono} style={{ position: 'absolute', left: '38%', top: '81%', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-mint)' }}>OPEN · ANYONE</div>
-            <div className={s.mono} style={{ position: 'absolute', left: '19%', top: '64.5%', fontSize: 9, color: 'var(--v3-soft)', opacity: 0.7 }}>absent · delays only</div>
-            <div className={s.dotGreen} style={{ position: 'absolute', left: '52%', top: '65%', width: 11, height: 11, background: 'var(--v3-mint)' }} />
-            <div className={s.chip2} style={{ left: '74%', right: 'auto', top: '62%', width: '14%', height: '24%', borderRadius: 8, border: '1px solid var(--v3-edge)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 1 }}><svg viewBox="0 0 512 512" width="30" height="30" aria-hidden="true"><rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" /><circle cx="256" cy="256" r="76" fill="var(--v3-brand-seal)" /></svg></div>
+            {/* Vector: no path to the pot; the draw needs no one. */}
+            <svg viewBox="0 0 400 300" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
+              <text x={24} y={26} fontSize={10} letterSpacing={1.6} fill="var(--v3-green)" style={{ fontFamily: "var(--v3-mono), monospace" }}>01 · BELOW MINIMUM — EVERY ENTRANT REFUNDED</text>
+              <rect x={28} y={56} width={64} height={44} rx={8} fill="var(--v3-raise-3)" stroke="var(--v3-gold-edge)" />
+              <text x={60} y={82} textAnchor="middle" fontSize={9} letterSpacing={1.2} fill="var(--v3-gold)" style={{ fontFamily: "var(--v3-mono), monospace" }}>ORGANISER</text>
+              <line x1={92} y1={78} x2={126} y2={78} stroke="var(--v3-gold-edge)" strokeWidth="2" strokeDasharray="5 5" />
+              <line x1={126} y1={64} x2={126} y2={92} stroke="var(--v3-gold)" strokeWidth="2.5" />
+              <text x={134} y={83} fontSize={12} fill="var(--v3-gold)" style={{ fontFamily: "var(--v3-mono), monospace" }}>✕</text>
+              <text x={28} y={118} fontSize={9} fill="var(--v3-gold)" opacity={0.8} style={{ fontFamily: "var(--v3-mono), monospace" }}>no path to the pot</text>
+              <rect x={158} y={48} width={72} height={60} rx={10} fill="var(--v3-mint-tint-2)" stroke="var(--v3-edge)" />
+              <text x={194} y={82} textAnchor="middle" fontSize={9} letterSpacing={1.2} fill="var(--v3-mint)" style={{ fontFamily: "var(--v3-mono), monospace" }}>ESCROW</text>
+              {[58, 78, 98].map((y) => (
+                <g key={y}>
+                  <line x1={230} y1={y} x2={330} y2={y} stroke="var(--v3-green)" strokeWidth="2" strokeDasharray="6 6" opacity={0.7} />
+                  <circle cx={340} cy={y} r={5} fill="var(--v3-green)" />
+                </g>
+              ))}
+              <text x={356} y={98} fontSize={9} letterSpacing={1} fill="var(--v3-green)" opacity={0.85} transform="rotate(90 356 62)" style={{ fontFamily: "var(--v3-mono), monospace" }}>ENTRANTS</text>
+              <line x1={24} y1={150} x2={376} y2={150} stroke="var(--v3-line)" strokeWidth="1" />
+              <text x={24} y={176} fontSize={10} letterSpacing={1.6} fill="var(--v3-mint)" style={{ fontFamily: "var(--v3-mono), monospace" }}>02 · AFTER THE WINDOW — ANYONE CAN TRIGGER THE DRAW</text>
+              <rect x={28} y={222} width={110} height={5} rx={2.5} fill="var(--v3-gold)" />
+              <rect x={138} y={222} width={140} height={5} rx={2.5} fill="var(--v3-mint)" />
+              <circle cx={206} cy={198} r={5.5} fill="var(--v3-mint)" />
+              <text x={28} y={244} fontSize={9} letterSpacing={1.2} fill="var(--v3-gold)" opacity={0.85} style={{ fontFamily: "var(--v3-mono), monospace" }}>ORGANISER WINDOW</text>
+              <text x={148} y={244} fontSize={9} letterSpacing={1.2} fill="var(--v3-mint)" style={{ fontFamily: "var(--v3-mono), monospace" }}>OPEN · ANYONE</text>
+              <text x={72} y={200} fontSize={9} fill="var(--v3-soft)" opacity={0.75} style={{ fontFamily: "var(--v3-mono), monospace" }}>absent · delays only</text>
+              <g transform="translate(322 214) scale(0.11) translate(-256 -256)">
+                <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" />
+                <circle cx="256" cy="256" r="76" fill="var(--v3-brand-seal)" />
+              </g>
+            </svg>
           </div>
         </div>
       </section>

@@ -57,6 +57,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // to be indexed. This is the one that is meant to be found.
     { url: `${SITE}/for-organisers`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE}/rules`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    // Editorial pages — linked from the footer's Reading column.
+    { url: `${SITE}/blog/are-online-raffles-legal`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${SITE}/blog/provably-fair-raffles`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${SITE}/vs/discord-giveaway-bots`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
     // Legal routes, added by the migration (Task R2). `/organiser` is deliberately absent while
     // public creation is closed, and `/restricted` is a redirect target rather than a page.
     { url: `${SITE}/legal/organiser-terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },

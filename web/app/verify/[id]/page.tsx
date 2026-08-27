@@ -3,8 +3,9 @@
 import { cache } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SiteHeader } from '../../components/SiteHeader';
-import { SiteFooter } from '../../components/SiteFooter';
+import { V3Footer, V3Nav } from '../../v3/Chrome';
+import { v3Fonts } from '../../v3/fonts';
+import v3s from '../../v3.module.css';
 import {
   RaffleNotFound,
   readRaffle,
@@ -213,9 +214,9 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
   if (!result.ok) {
     const { failure } = result;
     return (
-      <>
-        <SiteHeader />
-        <main className="home">
+      <div className={`${v3s.page} ${v3Fonts}`}>
+        <V3Nav />
+        <main id="main" className="home">
           <section className="panel">
             {failure.kind === 'unreachable' ? (
               <>
@@ -255,8 +256,8 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
             </div>
           </section>
         </main>
-        <SiteFooter />
-      </>
+        <V3Footer lastSettlement={null} />
+      </div>
     );
   }
 
@@ -278,9 +279,9 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
       : null;
 
   return (
-    <>
-      <SiteHeader />
-      <main className="home">
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
+      <main id="main" className="home">
         <section className="hero">
           <p className="eyebrow">Public verification</p>
           <h1>{raffle.spec.title}</h1>
@@ -405,7 +406,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
           </div>
         </section>
       </main>
-      <SiteFooter />
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }
