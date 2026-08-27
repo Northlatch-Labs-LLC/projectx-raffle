@@ -13,7 +13,9 @@ import { SuiClient } from '@mysten/sui/client';
 import { Transaction } from '@mysten/sui/transactions';
 
 const RPC = 'https://rpc-mainnet.suiscan.xyz';
-const PKG = '0xbbb5fc06754cdcded351f656ab51c27a8612d989af561ed9c4528f5c3dd3ea3c';
+// Must track app/chain/deployments.ts DEPLOYMENT.packageId — a stale id here dry-runs
+// superseded bytecode and reports success for code nobody runs anymore (v6, 2026-08-26).
+const PKG = '0xb475146208b53d16c3498c9757d623386c17fc197df544386ed496a74e79f8ee';
 const ORIG = '0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a';
 const COIN = '0x2::sui::SUI';
 
