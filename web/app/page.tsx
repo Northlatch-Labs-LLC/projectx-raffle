@@ -253,13 +253,13 @@ export default async function HomePage() {
                 <span className={s.settled}><span className={s.dotGreen} />Settled ✓</span>
               </div>
               <div className={s.receiptRows}>
-                <div className={s.rRow}><span>Competition</span><span className={s.rVal}>{settledDemo.title}</span></div>
-                <div className={s.rRow}><span>Promoter</span><span className={s.rVal}>{settledDemo.organiserLegalName}</span></div>
+                <div className={s.rRow}><span>Competition</span><span className={`${s.rVal} ${s.clamp2}`} title={settledDemo.title}>{settledDemo.title}</span></div>
+                <div className={s.rRow}><span>Promoter</span><span className={`${s.rVal} ${s.clamp1}`} title={settledDemo.organiserLegalName}>{settledDemo.organiserLegalName}</span></div>
                 <div className={s.rRow}><span>Entries</span><span className={`${s.rVal} ${s.mono}`}>{settledDemo.sold.toLocaleString()} · sealed at close</span></div>
                 {settledDemo.winner && (
                   <div className={s.rRow}><span>Winner</span><span className={`${s.rVal} ${s.mono} ${s.gold}`}>{settledDemo.winner.slice(0, 8)}…{settledDemo.winner.slice(-4)}</span></div>
                 )}
-                <div className={s.rRow}><span>Prize</span><span className={s.rVal}>{settledDemo.prize}</span></div>
+                <div className={s.rRow}><span>Prize</span><span className={`${s.rVal} ${s.clamp3} ${s.wrapAny}`} title={settledDemo.prize}>{settledDemo.prize}</span></div>
               </div>
               <div className={s.receiptFoot}><Link href={`/verify/${settledDemo.id}`}>Re-derive this draw →</Link></div>
               <div className={s.sealBar} style={{ bottom: -7, width: '30%' }} />

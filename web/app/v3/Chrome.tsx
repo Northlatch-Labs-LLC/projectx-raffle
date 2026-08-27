@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import Link from 'next/link';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { WalletButton } from '../components/WalletButton';
 import s from '../v3.module.css';
 
@@ -23,6 +24,10 @@ export function V3Nav({ active = null }: { active?: V3Tab }) {
   return (
     <nav className={s.nav}>
       <Link className={s.navBrand} href="/">protocol<em>x</em><sup>raffle · on sui</sup></Link>
+      {/* CSS-only disclosure: the checkbox precedes the links and the burger label so the
+          checked state can drive both through sibling selectors — no client JS in the nav. */}
+      <input className={s.navCheck} id="v3-nav-toggle" type="checkbox" aria-label="Open navigation" />
+      <label className={s.burger} htmlFor="v3-nav-toggle" aria-hidden="true"><span /><span /><span /></label>
       <div className={s.navLinks}>
         <Link className={cls('competitions')} href="/competitions">Competitions</Link>
         <Link className={cls('results')} href="/results">Results</Link>
@@ -31,6 +36,7 @@ export function V3Nav({ active = null }: { active?: V3Tab }) {
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <span className={s.pill}><span className={s.dot} />sui mainnet</span>
+        <ThemeToggle />
         <WalletButton />
       </div>
     </nav>

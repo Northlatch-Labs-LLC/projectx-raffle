@@ -58,6 +58,59 @@
   --v3-x11: rgba(8, 36, 48, 0.35);
 }
 
+
+/* The daylight palette — same tokens, second world. The site's existing ThemeToggle
+   drives data-theme on <html>; dark stays the default (the pre-paint script in
+   layout.tsx). Every token above is redefined here so no dark value can leak into
+   the light page. */
+:root[data-theme='light'] .page {
+  --v3-bg: #eef5f5;
+  --v3-panel: #ffffff;
+  --v3-raise: rgba(6, 32, 43, 0.04);
+  --v3-raise-2: rgba(6, 32, 43, 0.03);
+  --v3-raise-3: #ffffff;
+  --v3-ink: #06222b;
+  --v3-body: #33525a;
+  --v3-bright: #274850;
+  --v3-soft: #4d6d74;
+  --v3-mint: #0b8f7f;
+  --v3-mint-2: #0a7a6d;
+  --v3-gold: #a8721c;
+  --v3-green: #177245;
+  --v3-line: rgba(11, 143, 127, 0.16);
+  --v3-line-2: rgba(11, 143, 127, 0.18);
+  --v3-line-3: rgba(11, 143, 127, 0.24);
+  --v3-edge: rgba(11, 143, 127, 0.4);
+  --v3-edge-2: rgba(11, 143, 127, 0.5);
+  --v3-mint-tint: rgba(11, 143, 127, 0.07);
+  --v3-mint-tint-2: rgba(11, 143, 127, 0.12);
+  --v3-gold-tint: rgba(168, 114, 28, 0.1);
+  --v3-gold-edge: rgba(168, 114, 28, 0.35);
+  --v3-ghost: rgba(6, 34, 43, 0.3);
+  --v3-soft-line: rgba(77, 109, 116, 0.35);
+  --v3-glow: rgba(11, 143, 127, 0.06);
+  --v3-y-glow: rgba(11, 143, 127, 0.1);
+  --v3-y-shimmer: rgba(11, 143, 127, 0.12);
+  --v3-y-ctabg: rgba(11, 143, 127, 0.03);
+  --v3-y-rows: rgba(6, 32, 43, 0.03);
+  --v3-y-hl: rgba(11, 143, 127, 0.05);
+  --v3-y-dash: rgba(77, 109, 116, 0.3);
+  --v3-y-goldline: rgba(168, 114, 28, 0.3);
+  --v3-y-pill: rgba(11, 143, 127, 0.3);
+  --v3-x0: rgba(11, 143, 127, 0);
+  --v3-x1: rgba(11, 143, 127, 0.12);
+  --v3-x2: rgba(11, 143, 127, 0.14);
+  --v3-x3: rgba(11, 143, 127, 0.15);
+  --v3-x4: rgba(11, 143, 127, 0.18);
+  --v3-x5: rgba(11, 143, 127, 0.2);
+  --v3-x6: rgba(11, 143, 127, 0.35);
+  --v3-x7: rgba(11, 143, 127, 0.45);
+  --v3-x8: rgba(168, 114, 28, 0.15);
+  --v3-x9: rgba(168, 114, 28, 0.35);
+  --v3-x10: rgba(23, 114, 69, 0.1);
+  --v3-x11: rgba(6, 32, 43, 0.06);
+}
+
 .page {
   min-height: 100vh;
   background: radial-gradient(1200px 600px at 70% -10%, var(--v3-glow), transparent 60%), var(--v3-bg);
@@ -267,6 +320,15 @@
 .footLegal a { color: var(--v3-soft); }
 .spacer { flex: 1; }
 
+/* Long content never blows a layout open: titles and value cells clamp with an
+   ellipsis (the full text is one click away on the record itself), and long
+   unbroken strings wrap instead of overflowing. */
+.clamp1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wrapAny { overflow-wrap: anywhere; }
+.rVal { max-width: 60%; }
+
 /* keyframes — the comp's ambient theatre */
 @keyframes lineIn { 0% { opacity: 0; transform: translateY(6px); } 4% { opacity: 1; transform: translateY(0); } 88% { opacity: 1; } 96% { opacity: 0; } 100% { opacity: 0; } }
 @keyframes coinGo { 0% { left: 8%; opacity: 0; background: var(--v3-mint); } 6% { opacity: 1; } 30% { left: 48%; } 48% { left: 48%; background: var(--v3-mint); } 52% { background: var(--v3-gold); } 78% { left: 86%; opacity: 1; background: var(--v3-gold); } 84% { opacity: 0; } 100% { left: 86%; opacity: 0; } }
@@ -283,16 +345,45 @@
   .page *, .page *::before, .page *::after { animation: none !important; }
 }
 
+/* Long content never blows a layout open: titles and value cells clamp with an
+   ellipsis (the full text is on the record itself), and unbroken strings wrap. */
+.clamp1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wrapAny { overflow-wrap: anywhere; }
+.rVal { max-width: 60%; }
+
+/* Hamburger — CSS-only disclosure; the checkbox precedes the links so :checked can
+   drive the panel and the icon through sibling selectors. */
+.navCheck { display: none; }
+.burger { display: none; width: 40px; height: 40px; border: 1px solid var(--v3-line-3); border-radius: 8px; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; }
+.burger span { display: block; width: 18px; height: 2px; border-radius: 1px; background: var(--v3-ink); transition: transform 0.2s, opacity 0.2s; }
+
 @media (max-width: 960px) {
-  .hero, .grid2 { grid-template-columns: 1fr; gap: 36px; }
+  .hero, .grid2, .grid2rev, .grid2even { grid-template-columns: 1fr; gap: 36px; }
   .stats { grid-template-columns: 1fr; }
   .cards3 { grid-template-columns: 1fr; }
   .cards4 { grid-template-columns: repeat(2, 1fr); }
   .cols5 { grid-template-columns: repeat(2, 1fr); }
-  .navLinks { display: none; }
   .escrowRow { flex-direction: column; align-items: center; gap: 28px; }
   .escrowTrack, .coin { display: none; }
   .nextPanel { flex-direction: column; align-items: flex-start; }
+
+  .nav { position: relative; flex-wrap: nowrap; gap: 10px; padding-inline: 20px; }
+  .navBrand { font-size: 18px; }
+  .navBrand sup { display: none; }
+  .pill { display: none; }
+  .burger { display: flex; margin-left: auto; }
+  .nav button { padding: 8px 12px; font-size: 13px; }
+  .navLinks {
+    display: none; position: absolute; left: 16px; right: 16px; top: calc(100% - 4px);
+    background: var(--v3-panel); border: 1px solid var(--v3-line-3); border-radius: 12px;
+    padding: 14px 18px; flex-direction: column; gap: 14px; z-index: 40;
+  }
+  .navCheck:checked ~ .navLinks { display: flex; }
+  .navCheck:checked ~ .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navCheck:checked ~ .burger span:nth-child(2) { opacity: 0; }
+  .navCheck:checked ~ .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 }
 @media (max-width: 560px) {
   .cards4, .cols5 { grid-template-columns: 1fr; }

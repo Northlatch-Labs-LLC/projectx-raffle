@@ -37,10 +37,10 @@ function SettledCard({ r, index }: { r: RaffleSummary; index: number }) {
         <span>#{index} · SETTLED DRAW</span>
         <span className={s.settled}><span className={s.dotGreen} />Settled ✓</span>
       </div>
-      <div className={s.compTitle}>{r.title}</div>
-      <div className={s.compSub}>Promoter · {r.organiserLegalName}</div>
+      <div className={`${s.compTitle} ${s.clamp2}`} title={r.title}>{r.title}</div>
+      <div className={`${s.compSub} ${s.clamp1}`} title={r.organiserLegalName}>Promoter · {r.organiserLegalName}</div>
       <div className={s.compRows}>
-        <div className={s.rRow}><span>Prize</span><span className={s.rVal}>{r.prize}</span></div>
+        <div className={s.rRow}><span>Prize</span><span className={`${s.rVal} ${s.clamp2} ${s.wrapAny}`} title={r.prize}>{r.prize}</span></div>
         <div className={s.rRow}><span>Entries</span><span className={`${s.rVal} ${s.mono}`}>{r.sold.toLocaleString()} · sealed at close</span></div>
         {r.winner && (
           <div className={s.rRow}><span>Winner</span><span className={`${s.rVal} ${s.mono} ${s.gold}`}>{r.winner.slice(0, 8)}…{r.winner.slice(-4)}</span></div>
@@ -60,10 +60,10 @@ function OpenCard({ r, index, decimals, symbol }: { r: RaffleSummary; index: num
         <span>#{index} · OPEN</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, color: 'var(--v3-mint)' }}><span className={s.dot} />Taking entries</span>
       </div>
-      <div className={s.compTitle}>{r.title}</div>
-      <div className={s.compSub}>Promoter · {r.organiserLegalName}</div>
+      <div className={`${s.compTitle} ${s.clamp2}`} title={r.title}>{r.title}</div>
+      <div className={`${s.compSub} ${s.clamp1}`} title={r.organiserLegalName}>Promoter · {r.organiserLegalName}</div>
       <div className={s.compRows}>
-        <div className={s.rRow}><span>Prize</span><span className={s.rVal}>{r.prize}</span></div>
+        <div className={s.rRow}><span>Prize</span><span className={`${s.rVal} ${s.clamp2} ${s.wrapAny}`} title={r.prize}>{r.prize}</span></div>
         <div className={s.rRow}><span>Ticket</span><span className={`${s.rVal} ${s.mono}`}>{formatMinor(r.ticketPriceMinor, decimals, symbol)}</span></div>
         <div className={s.rRow}><span>Sold</span><span className={`${s.rVal} ${s.mono}`}>{r.sold.toLocaleString()} / {r.totalTickets.toLocaleString()}</span></div>
       </div>

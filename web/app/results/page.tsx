@@ -209,7 +209,7 @@ function ResultRow({ r, s }: { r: RaffleSummary; s: Settlement | undefined }) {
       <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <span className={s3.dotGreen} style={refunded ? { background: 'var(--v3-gold)', boxShadow: 'none' } : undefined} />
         <span>
-          <Link href={`/verify/${r.id}`}>{r.title}</Link>
+          <Link className={`${s3.clamp2} ${s3.wrapAny}`} href={`/verify/${r.id}`} title={r.title} style={{ display: '-webkit-box' }}>{r.title}</Link>
           <br />
           <small style={{ color: 'var(--v3-soft)' }}>{r.organiserLegalName}</small>
         </span>
@@ -235,7 +235,7 @@ function ResultRow({ r, s }: { r: RaffleSummary; s: Settlement | undefined }) {
               ? `ticket #${number}`
               : '—'}
       </span>
-      <span className={s3.mono} style={{ fontSize: 13 }}>{refunded ? 'refunds · in full' : r.prize}</span>
+      <span className={`${s3.mono} ${s3.clamp2} ${s3.wrapAny}`} style={{ fontSize: 13 }} title={refunded ? undefined : r.prize}>{refunded ? 'refunds · in full' : r.prize}</span>
       <span style={{ textAlign: 'right' }}>
         <Link className={s3.mono} style={{ fontSize: 13 }} href={`/verify/${r.id}`}>re-derive →</Link>
       </span>
