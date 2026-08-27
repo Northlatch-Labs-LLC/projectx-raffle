@@ -1,48 +1,23 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata } from 'next';
-import { IBM_Plex_Mono, Newsreader, Space_Grotesk } from 'next/font/google';
-import { SiteHeader } from '../components/SiteHeader';
-import { SiteFooter } from '../components/SiteFooter';
+import Link from 'next/link';
 import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from '../chain/client';
 import { serverSuiClient } from '../chain/server';
 import { DEPLOYMENT, STATE } from '../chain/deployments';
-import { Slot } from './Slot';
-import {
-  AdmissionStepper,
-  BypassDiagram,
-  GuaranteeGlyphs,
-  HeroConvergence,
-  ReceiptTablet,
-  RelationshipDiagram,
-  RulesComparison,
-  TuesdayTimeline,
-} from './illustrations';
-import styles from './pg.module.css';
+import { v3Fonts } from '../v3/fonts';
+import { V3Crumbs, V3Footer, V3Nav } from '../v3/Chrome';
+import s from '../v3.module.css';
 
 /**
- * The organiser argument, in the approved "Precision Glass" design.
- *
- * Implements the Claude Design comp `For Organisers - Precision Glass.dc.html` (Owner-directed,
- * 2026-08-27): serif display over the site's night ground, eight art slots, and the argument
- * compressed to what each section can carry beside an image. The comp's own nav and footer were
- * mocks of the site chrome, so the real `SiteHeader`/`SiteFooter` stay; everything between them
- * is the comp.
- *
- * What survives from the previous page unchanged, because it is correctness rather than styling:
- * the metadata; the five-minute revalidate; the live fee read (the comp hard-coded 2.9% — the
- * number here is read from chain, and a failed read renders the section without one); and the
- * completed-draw link chosen from chain at render. The legal posture also survives: this page
+ * The organiser argument in the v3 costume, per the approved comp `Organiser.dc.html`
+ * (Owner-directed 2026-08-27; it supersedes the Precision Glass revision, whose implementation
+ * remains in this directory for reuse). The legal posture survives every redesign: this page
  * describes a mechanism, claims no approval, and never says using it makes anyone compliant.
- *
- * Art slots render generated artwork from `public/for-organisers/<id>.*` when present and the
- * section's vector diagram otherwise — see `Slot.tsx`.
+ * The fee is read from chain — the comp's 2.9% is replaced by the live figure — and the
+ * completed-draw link is chosen from chain at render.
  */
 export const revalidate = 300;
-
-const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], weight: ['300', '400', '500'], variable: '--pg-serif' });
-const sans = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--pg-sans' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--pg-mono' });
 
 const TITLE = 'Verifiable draws for prize competition operators';
 const DESCRIPTION =
@@ -55,235 +30,163 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: `${TITLE} — ProtocolX`, description: DESCRIPTION },
 };
 
-/** Newest drawn, never-delisted competition to point at, or null (see previous revision). */
-async function latestDrawn(): Promise<RaffleSummary | null> {
+async function loadChain(): Promise<{ demo: RaffleSummary | null; feeBps: number | null }> {
   try {
     const client = serverSuiClient(revalidate);
-    const [list, hidden] = await Promise.all([
+    const [list, hidden, platform] = await Promise.all([
       readAllRaffles(client, DEPLOYMENT),
       delistedRaffleIds(client, DEPLOYMENT),
+      readPlatform(client, DEPLOYMENT.platformId).catch(() => null),
     ]);
-    return list.raffles.find((r) => r.state === STATE.DRAWN && !hidden.has(r.id)) ?? null;
+    const demo = list.raffles.find((r) => r.state === STATE.DRAWN && !hidden.has(r.id)) ?? null;
+    return { demo, feeBps: platform ? platform.feeBps : null };
   } catch {
-    return null;
-  }
-}
-
-/** The live platform fee, or null — the page shows the section without a number rather than a stale one. */
-async function currentFeeBps(): Promise<number | null> {
-  try {
-    const client = serverSuiClient(revalidate);
-    const platform = await readPlatform(client, DEPLOYMENT.platformId);
-    return platform.feeBps;
-  } catch {
-    return null;
+    return { demo: null, feeBps: null };
   }
 }
 
 export default async function ForOrganisersPage() {
-  const [demo, feeBps] = await Promise.all([latestDrawn(), currentFeeBps()]);
+  const { demo, feeBps } = await loadChain();
+  const fee = feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : null;
   const proofHref = demo ? `/verify/${demo.id}` : '/results';
 
   return (
-    <>
-      <SiteHeader />
-      <main className={`${styles.page} ${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <div className={`${s.page} ${v3Fonts}`}>
+      <V3Nav active="organiser" />
+      <V3Crumbs here="organiser" />
 
-        <header className={styles.wrap} style={{ padding: '56px 32px 40px', textAlign: 'center' }}>
-          <p className={styles.kicker} style={{ marginBottom: 18 }}>For competition organisers</p>
-          <h1 className={`${styles.serif} ${styles.h1}`} style={{ maxWidth: '20ch', marginInline: 'auto' }}>
-            Your competition. Your licence. <em className={styles.accent}>A draw the whole room can check.</em>
-          </h1>
-          <p className={styles.lede}>
-            You bring the prize, the audience, and the licence. The contract brings the rest —
-            escrowed funds, a sealed list, an on-chain draw, and a receipt every entrant can
-            re-derive for themselves.
+      <header className={s.wrap} style={{ padding: '52px 32px 56px', textAlign: 'center' }}>
+        <p className={s.kicker} style={{ marginBottom: 18 }}>For competition organisers</p>
+        <h1 className={s.h1} style={{ fontSize: 'clamp(34px, 4.7vw, 56px)', margin: '0 auto 22px', maxWidth: '22ch' }}>
+          Your competition. Your licence. <em className={s.em}>A draw the whole room can check.</em>
+        </h1>
+        <p className={s.body} style={{ fontSize: 17, margin: '0 auto 32px', maxWidth: '62ch' }}>
+          You bring the prize, the audience, and the licence. The contract brings the rest —
+          escrowed funds, a sealed list, an on-chain draw, and a receipt every entrant can
+          re-derive. You stay the promoter; the machinery makes meeting your rules easy to show.
+        </p>
+        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <a className={s.btn} href="#apply">Apply to run competitions</a>
+          <Link className={s.btnGhost} href="/results">Every draw we have run</Link>
+        </div>
+      </header>
+
+      <div className={s.stats}>
+        <div className={s.stat}>
+          <div className={s.statNumMint}>{fee ?? '—'}</div>
+          <div className={s.statLabel}>
+            {fee !== null
+              ? 'the whole fee · locked at creation · never raised on you'
+              : 'the fee could not be read from chain just now — it is shown live before you sign'}
+          </div>
+        </div>
+        <div className={s.stat}><div className={s.statNum}>$0</div><div className={s.statLabel}>listing fee, subscription — a draw that raises nothing pays nothing</div></div>
+        <div className={s.stat}><div className={s.statNum} style={{ color: 'var(--v3-gold)' }}>8.24</div><div className={s.statLabel}>the CAP Code rule your draw will exceed — verifiably random, re-derivable</div></div>
+      </div>
+
+      <section className={`${s.wrap} ${s.grid2even}`} style={{ paddingBlock: 80 }}>
+        <div>
+          <p className={s.kicker}>The rule your draw is measured against</p>
+          <h2 className={s.h2} style={{ marginBottom: 18 }}>The standard <em className={s.em}>you&rsquo;ll exceed.</em></h2>
+          <p className={s.body} style={{ margin: '0 0 16px' }}>
+            <strong>CAP Code rule 8.24</strong> asks that winners be chosen by a computer process
+            producing <em>verifiably random</em> results — or by an independent person. Most
+            organisers reach for screenshots. You&rsquo;ll hand your entrants a public blockchain
+            record, re-derivable by anyone, indefinitely.
           </p>
-          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
-            <a className={styles.btnPrimary} href="/organiser/apply">Apply to run competitions</a>
-            <a className={styles.btnGhost} href="/results">Every draw we have run</a>
+          <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--v3-soft)', margin: 0 }}>
+            This page describes a mechanism, not legal advice — rule 8.24 applies to your
+            competition, and your counsel applies it. The{' '}
+            <Link href="/legal/organiser-terms">Organiser Terms</Link> set out what you warrant as promoter.
+          </p>
+        </div>
+        <div className={s.panel} style={{ aspectRatio: '3/2', position: 'relative', overflow: 'hidden' }}>
+          <div className={s.chip2} style={{ left: '8%', right: 'auto', top: '26%', width: '18%', height: '40%', borderRadius: 6, background: 'linear-gradient(170deg, var(--v3-ghost), var(--v3-raise-3))', border: '1px solid var(--v3-ghost)', transform: 'rotate(-9deg)', opacity: 0.5 }}>
+            <div style={{ position: 'absolute', inset: '18% 16%', background: 'repeating-linear-gradient(180deg, var(--v3-ghost) 0 3px, transparent 3px 12px)' }} />
           </div>
-          <div style={{ maxWidth: 1024, margin: '0 auto' }}>
-            <Slot id="pg-hero" ratio="16/9" alt="Everything both parties bring converges into one verifiable receipt" fallback={<HeroConvergence />} />
+          <div className={s.mono} style={{ position: 'absolute', left: '10%', bottom: '9%', fontSize: 10, letterSpacing: '0.18em', color: 'var(--v3-soft)', opacity: 0.6 }}>SCREENSHOT</div>
+          <div style={{ position: 'absolute', left: '34%', right: '6%', top: '74%', height: 2, background: 'linear-gradient(90deg, var(--v3-mint-tint), var(--v3-mint), var(--v3-mint-tint))' }} />
+          <div className={s.dotGreen} style={{ position: 'absolute', left: '44%', top: '74%', width: 10, height: 10, background: 'var(--v3-mint)', transform: 'translateY(-4px)' }} />
+          <div className={s.dotGreen} style={{ position: 'absolute', left: '78%', top: '74%', width: 10, height: 10, background: 'var(--v3-mint)', transform: 'translateY(-4px)', animationDelay: '1.5s' }} />
+          <div style={{ position: 'absolute', left: '42%', top: '14%', width: '40%', height: '56%', borderRadius: 12, background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', border: '1px solid var(--v3-edge)' }}>
+            <div style={{ position: 'absolute', inset: '14% 12%', background: 'repeating-linear-gradient(180deg, var(--v3-edge) 0 2px, transparent 2px 13px)', opacity: 0.75 }} />
+            <div style={{ position: 'absolute', left: '18%', bottom: -9, width: '14%', height: 8, borderRadius: 2, background: 'var(--v3-gold)' }} />
+            <div style={{ position: 'absolute', right: '18%', bottom: -9, width: '14%', height: 8, borderRadius: 2, background: 'var(--v3-gold)' }} />
           </div>
-        </header>
+          <div className={s.mono} style={{ position: 'absolute', left: '46%', bottom: '9%', fontSize: 10, letterSpacing: '0.18em', color: 'var(--v3-mint)' }}>PROTOCOLX ON-CHAIN RECORD ✓</div>
+        </div>
+      </section>
 
-        <section className={`${styles.wrap} ${styles.grid2}`} style={{ paddingBlock: 72 }}>
+      <section className={s.gband}>
+        <div className={`${s.wrap} ${s.grid2even}`} style={{ paddingBlock: 72 }}>
           <div>
-            <p className={styles.kicker}>The rule your draw is measured against</p>
-            <h2 className={`${styles.serif} ${styles.h2}`}>The standard <em className={styles.accent}>you&rsquo;ll exceed.</em></h2>
-            <p className={styles.body}>
-              <strong>CAP Code rule 8.24</strong> asks that winners be chosen by a computer process
-              producing <em>verifiably random</em> results — or by an independent person.
-            </p>
-            <p className={styles.body}>
-              Most organisers reach for screenshots. You&rsquo;ll hand your entrants a public
-              blockchain record — the sealed list, the number from Sui&rsquo;s own beacon, the
-              settlement — each step re-derivable by anyone, indefinitely.
-            </p>
-            <p className={styles.small}>
-              This page describes a mechanism, not legal advice — rule 8.24 applies to your
-              competition, and your counsel applies it. The{' '}
-              <a href="/legal/organiser-terms">Organiser Terms</a> set out what you warrant as promoter.
-            </p>
-          </div>
-          <Slot id="pg-standard" ratio="3/2" alt="A screenshot floats unanchored; a verifiable draw hangs on two public timestamps" fallback={<RulesComparison />} />
-        </section>
-
-        <section className={styles.wrap} style={{ paddingBottom: 72, textAlign: 'center' }}>
-          <p className={styles.kicker}>A competition, on a Tuesday</p>
-          <h2 className={`${styles.serif} ${styles.h2}`} style={{ margin: '0 auto 32px', maxWidth: '24ch' }}>
-            Created. Filled. Sealed. Drawn. <em className={styles.accent}>Remembered.</em>
-          </h2>
-          <div style={{ maxWidth: 1024, margin: '0 auto 28px' }}>
-            <Slot id="pg-timeline" ratio="3/2" alt="A competition from creation to settlement in five stations" fallback={<TuesdayTimeline />} />
-          </div>
-          <div className={styles.cols5} style={{ maxWidth: 1024, margin: '0 auto' }}>
-            <div style={{ display: 'grid', gap: 6 }}>
-              <span className={styles.itemNum} style={{ paddingTop: 0 }}>01</span>
-              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>Created — the fee is snapshotted, the doors open</span>
-            </div>
-            <div style={{ display: 'grid', gap: 6 }}>
-              <span className={styles.itemNum} style={{ paddingTop: 0 }}>02</span>
-              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>Every coin goes straight into escrow, in glass</span>
-            </div>
-            <div style={{ display: 'grid', gap: 6 }}>
-              <span className={styles.itemNum} style={{ paddingTop: 0 }}>03</span>
-              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>Free entries slip in beside the paid — equal weight</span>
-            </div>
-            <div style={{ display: 'grid', gap: 6 }}>
-              <span className={`${styles.itemNum} ${styles.gold}`} style={{ paddingTop: 0 }}>04</span>
-              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>At close, the list is sealed and published</span>
-            </div>
-            <div style={{ display: 'grid', gap: 6 }}>
-              <span className={styles.itemNum} style={{ paddingTop: 0 }}>05</span>
-              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>The chain picks, pays, and keeps the receipt</span>
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.band}>
-          <div className={`${styles.wrap} ${styles.grid2even}`} style={{ paddingBlock: 72 }}>
-            <Slot id="pg-guarantees" ratio="4/3" alt="Four guarantees as four objects" fallback={<GuaranteeGlyphs />} />
-            <div>
-              <h2 className={`${styles.serif} ${styles.h2}`} style={{ marginBottom: 14 }}>
-                Four things only a contract <em className={styles.accent}>can prove.</em>
-              </h2>
-              <p className={styles.small} style={{ fontSize: 15, marginBottom: 26 }}>
-                A recorded draw proves a number was read out. A certificate proves somebody signed
-                one. The contract settles all four — without being trusted.
-              </p>
-              <div style={{ display: 'grid', gap: 18 }}>
-                <div className={styles.item}><span className={styles.itemNum}>01</span><span><strong>The list was final before the number existed.</strong> An earlier draw isn&rsquo;t a rule someone followed — it&rsquo;s a transaction that would have failed.</span></div>
-                <div className={styles.item}><span className={styles.itemNum}>02</span><span><strong>The draw cannot be re-run.</strong> A second attempt is rejected — and &ldquo;draw, cancel if I lose&rdquo; never executes, refused by the network itself.</span></div>
-                <div className={styles.item}><span className={`${styles.itemNum} ${styles.gold}`}>03</span><span><strong>Nothing can be added after close.</strong> A late ticket isn&rsquo;t a policy breach; it&rsquo;s a failed transaction.</span></div>
-                <div className={styles.item}><span className={`${styles.itemNum} ${styles.green}`}>04</span><span><strong>A free entry weighs what a paid ticket weighs.</strong> Enforced by the contract, not promised by the promoter — the part your free-entry route depends on.</span></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className={`${styles.wrap} ${styles.grid2rev}`} style={{ paddingBlock: 72 }}>
-          <Slot id="pg-roles" ratio="3/2" alt="Two structures, deliberate space, one bright interface between them" fallback={<RelationshipDiagram />} />
-          <div>
-            <p className={styles.kicker}>The relationship, stated plainly</p>
-            <h2 className={`${styles.serif} ${styles.h2}`}>You are the promoter. <em className={styles.accent}>ProtocolX supplies the draw.</em></h2>
-            <p className={styles.body}>
-              You run your competition in your own name, at your own risk — you hold the prize and
-              you award it. Northlatch Labs licenses the software that records entries, selects the
-              winner by on-chain randomness and publishes the result. It never holds entry fees or
-              prizes, and has no ability to pick or alter a winner.
-            </p>
-            <p className={styles.small} style={{ fontSize: 14 }}>
-              That line is never blurred: your competition page names you as promoter, and the
-              generated rules say the same. In full in the{' '}
-              <a href="/legal/organiser-terms">Organiser Terms</a>.
-            </p>
-          </div>
-        </section>
-
-        <section className={`${styles.wrap} ${styles.grid2even}`} style={{ paddingBottom: 72 }}>
-          <div>
-            <p className={styles.kicker}>Two the contract enforces against you</p>
-            <h2 className={`${styles.serif} ${styles.h2}`}>The system works even when <em className={styles.accent}>you do nothing.</em></h2>
+            <p className={s.kicker}>Two the contract enforces against you</p>
+            <h2 className={s.h2} style={{ fontSize: 38, marginBottom: 18 }}>The system works even when <em className={s.em}>you do nothing.</em></h2>
             <div style={{ display: 'grid', gap: 18, marginBottom: 16 }}>
-              <div className={styles.item} style={{ fontSize: 15 }}><span className={`${styles.itemNum} ${styles.green}`}>01</span><span><strong>Below the minimum, every entrant is refunded in full</strong> — claimed directly from the contract. Taking the float early isn&rsquo;t available to you; a refund can&rsquo;t be withheld.</span></div>
-              <div className={styles.item} style={{ fontSize: 15 }}><span className={styles.itemNum}>02</span><span><strong>The draw does not need you.</strong> After your window, anyone may trigger it. An absent organiser delays a result — they cannot withhold one.</span></div>
+              <div className={s.item} style={{ fontSize: 15 }}><span className={`${s.itemNum} ${s.green}`}>01</span><span><strong>Below the minimum, every entrant is refunded in full</strong> — claimed directly from the contract. Taking the float early isn&rsquo;t available to you; a refund can&rsquo;t be withheld.</span></div>
+              <div className={s.item} style={{ fontSize: 15 }}><span className={s.itemNum}>02</span><span><strong>The draw does not need you.</strong> After your window, anyone may trigger it. An absent organiser delays a result — they cannot withhold one.</span></div>
             </div>
-            <p className={styles.small}>
-              If either is a problem for how you run competitions, this is the wrong service —
-              better to learn that from a page than from a draw.
+            <p style={{ fontSize: 13, lineHeight: 1.6, color: 'var(--v3-soft)', margin: 0 }}>
+              Both are written into the same contract as the guarantees your entrants get. If
+              either is a problem for how you run competitions, this is the wrong service — better
+              to learn that from a page than from a draw.
             </p>
           </div>
-          <Slot id="pg-bypasses" ratio="4/3" alt="Refunds and the draw both route around a passive organiser" fallback={<BypassDiagram />} />
-        </section>
-
-        <section className={styles.bandTop}>
-          <div className={styles.wrap} style={{ paddingBlock: 72, textAlign: 'center' }}>
-            <p className={styles.kicker}>Admission</p>
-            <h2 className={`${styles.serif} ${styles.h2}`} style={{ margin: '0 auto 32px', maxWidth: '26ch' }}>
-              Every organiser here is a named, <em className={styles.accent}>registered entity.</em>
-            </h2>
-            <div style={{ maxWidth: 980, margin: '0 auto 28px' }}>
-              <Slot id="pg-admission" ratio="3/2" alt="Apply, be checked, be admitted on chain" fallback={<AdmissionStepper />} />
-            </div>
-            <div className={styles.cols3} style={{ maxWidth: 980, margin: '0 auto' }}>
-              <div style={{ display: 'grid', gap: 8 }}>
-                <span className={styles.itemNum} style={{ paddingTop: 0 }}>01 · You apply</span>
-                <span style={{ fontSize: 14, lineHeight: 1.55, color: '#b6c3da' }}>Your registered entity, the register you&rsquo;re listed in, and the wallet you&rsquo;ll create competitions from.</span>
-              </div>
-              <div style={{ display: 'grid', gap: 8 }}>
-                <span className={`${styles.itemNum} ${styles.green}`} style={{ paddingTop: 0 }}>02 · We check</span>
-                <span style={{ fontSize: 14, lineHeight: 1.55, color: '#b6c3da' }}>Your entity against the register, and the licence position for your jurisdiction. Reviewed by hand.</span>
-              </div>
-              <div style={{ display: 'grid', gap: 8 }}>
-                <span className={`${styles.itemNum} ${styles.gold}`} style={{ paddingTop: 0 }}>03 · Admitted on chain</span>
-                <span style={{ fontSize: 14, lineHeight: 1.55, color: '#b6c3da' }}>Approval writes your address to the platform&rsquo;s allowlist — public and permanent. Until then, the contract refuses.</span>
-              </div>
-            </div>
+          <div className={s.panel} style={{ aspectRatio: '4/3', position: 'relative', overflow: 'hidden' }}>
+            <div className={s.mono} style={{ position: 'absolute', left: '6%', top: '5%', fontSize: 10, letterSpacing: '0.16em', color: 'var(--v3-green)' }}>01 · BELOW MINIMUM — EVERY ENTRANT REFUNDED</div>
+            <div className={s.mono} style={{ position: 'absolute', left: '8%', top: '22%', width: '15%', height: '20%', borderRadius: 8, border: '1px solid var(--v3-gold-edge)', background: 'var(--v3-raise-3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-gold)' }}>ORGANISER</div>
+            <div style={{ position: 'absolute', left: '23%', top: '31%', width: '8%', height: 2, background: 'repeating-linear-gradient(90deg, var(--v3-gold-edge) 0 5px, transparent 5px 10px)' }} />
+            <div style={{ position: 'absolute', left: '30.5%', top: '26%', width: 2, height: '12%', background: 'var(--v3-gold)' }} />
+            <div className={s.mono} style={{ position: 'absolute', left: '32%', top: '28%', fontSize: 11, color: 'var(--v3-gold)' }}>✕</div>
+            <div className={s.mono} style={{ position: 'absolute', left: '8%', top: '44%', fontSize: 9, letterSpacing: '0.08em', color: 'var(--v3-gold)', opacity: 0.75 }}>no path to the pot</div>
+            <div className={`${s.chip1} ${s.mono}`} style={{ left: '38%', top: '16%', width: '16%', height: '26%', borderRadius: 10, border: '1px solid var(--v3-edge)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-mint)', opacity: 1 }}>ESCROW</div>
+            {[22, 29, 36].map((top, i) => (
+              <div key={top} style={{ position: 'absolute', left: '54%', top: `${top}%`, width: '28%', height: 2, background: 'repeating-linear-gradient(90deg, var(--v3-green) 0 6px, transparent 6px 12px)', opacity: 0.7, animationDelay: `${i * 0.5}s` }} />
+            ))}
+            {[19.5, 26.5, 33.5].map((top) => (
+              <div key={top} style={{ position: 'absolute', left: '83.5%', top: `${top}%`, width: 10, height: 10, borderRadius: '50%', background: 'var(--v3-green)' }} />
+            ))}
+            <div className={s.mono} style={{ position: 'absolute', left: '87.5%', top: '26%', fontSize: 9, letterSpacing: '0.1em', color: 'var(--v3-green)', writingMode: 'vertical-rl', opacity: 0.8 }}>ENTRANTS</div>
+            <div style={{ position: 'absolute', left: '6%', right: '6%', top: '50%', height: 1, background: 'var(--v3-line)' }} />
+            <div className={s.mono} style={{ position: 'absolute', left: '6%', top: '55%', fontSize: 10, letterSpacing: '0.16em', color: 'var(--v3-mint)' }}>02 · AFTER THE WINDOW — ANYONE CAN TRIGGER THE DRAW</div>
+            <div style={{ position: 'absolute', left: '8%', right: '30%', top: '76%', height: 3, borderRadius: 2, background: 'linear-gradient(90deg, var(--v3-gold) 0 44%, var(--v3-mint) 44%)' }} />
+            <div className={s.mono} style={{ position: 'absolute', left: '8%', top: '81%', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-gold)', opacity: 0.8 }}>ORGANISER WINDOW</div>
+            <div className={s.mono} style={{ position: 'absolute', left: '38%', top: '81%', fontSize: 9, letterSpacing: '0.12em', color: 'var(--v3-mint)' }}>OPEN · ANYONE</div>
+            <div className={s.mono} style={{ position: 'absolute', left: '19%', top: '64.5%', fontSize: 9, color: 'var(--v3-soft)', opacity: 0.7 }}>absent · delays only</div>
+            <div className={s.dotGreen} style={{ position: 'absolute', left: '52%', top: '65%', width: 11, height: 11, background: 'var(--v3-mint)' }} />
+            <div className={`${s.chip2} ${s.display}`} style={{ left: '74%', right: 'auto', top: '62%', width: '14%', height: '24%', borderRadius: 8, border: '1px solid var(--v3-edge)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', display: 'flex', alignItems: 'center', justifyContent: 'center', fontStyle: 'italic', fontSize: 24, color: 'var(--v3-mint)', opacity: 1 }}>X</div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="receipt" className={`${styles.wrap} ${styles.grid2even}`} style={{ paddingBlock: 80 }}>
-          <div>
-            <p className={styles.kicker}>The part you can check before you decide</p>
-            <h2 className={`${styles.serif} ${styles.h2}`}>See it proven, <em className={styles.accent}>then run yours.</em></h2>
-            <p className={styles.body} style={{ marginBottom: 12 }}>
-              {demo ? (
-                <>
-                  Every claim on this page is visible in a draw this service has already run —{' '}
-                  <strong>{demo.title}</strong>, promoted by {demo.organiserLegalName}. The sealing
-                  transaction, the draw transaction, the times of both, every entry in between —
-                  read from Sui mainnet, not from our records.
-                </>
-              ) : (
-                <>
-                  No competition has been drawn on this service yet, so there is no completed
-                  record to show you and this page will not invent one. The results page says
-                  exactly that, and it will list the first draw the moment it settles.
-                </>
-              )}
-            </p>
-            <div style={{ display: 'flex', gap: 16, alignItems: 'center', margin: '22px 0 28px', background: 'rgba(20,31,49,.7)', border: '1px solid rgba(126,162,236,.16)', borderRadius: 12, padding: '18px 22px' }}>
-              <div className={styles.serif} style={{ fontSize: 38, color: '#7ea2ec', fontVariantNumeric: 'tabular-nums' }}>
-                {feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : '—'}
-              </div>
-              <div style={{ fontSize: 13, color: '#8fa1bd', lineHeight: 1.5 }}>
-                of ticket sales — the whole fee, snapshotted at creation, never raised on you. No
-                listing fee, no subscription; a competition that raises nothing pays nothing.
-                {feeBps === null && ' The current figure could not be read from chain just now; it is shown live on the application page before anything is signed.'}
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-              <a className={styles.btnPrimary} href="/organiser/apply">Apply to run competitions</a>
-              <a className={styles.btnGhost} href={proofHref}>A completed draw, line by line</a>
-            </div>
+      <section id="apply" className={s.wrap} style={{ paddingBlock: 80 }}>
+        <div style={{ textAlign: 'center', marginBottom: 40 }}>
+          <p className={s.kicker}>Admission</p>
+          <h2 className={s.h2} style={{ margin: '0 auto', maxWidth: '26ch' }}>
+            Every organiser here is a named, <em className={s.em}>registered entity.</em>
+          </h2>
+        </div>
+        <div className={s.cards3} style={{ marginBottom: 36 }}>
+          <div className={s.bCard} style={{ padding: 26 }}>
+            <div className={s.mono} style={{ fontSize: 12, letterSpacing: '0.14em', color: 'var(--v3-mint)', marginBottom: 12 }}>01 · YOU APPLY</div>
+            <p className={s.bText} style={{ fontSize: 14 }}>Your registered entity, the register you&rsquo;re listed in, and the wallet you&rsquo;ll create competitions from.</p>
           </div>
-          <Slot id="pg-receipt" ratio="4/3" alt="The receipt as a single precious artifact" fallback={<ReceiptTablet />} />
-        </section>
+          <div className={s.bCard} style={{ padding: 26, borderColor: 'rgba(76, 187, 138, 0.25)' }}>
+            <div className={s.mono} style={{ fontSize: 12, letterSpacing: '0.14em', color: 'var(--v3-green)', marginBottom: 12 }}>02 · WE CHECK · BY HAND</div>
+            <p className={s.bText} style={{ fontSize: 14 }}>Your entity against the register you named, and the licence position for your jurisdiction. Reviewed by hand.</p>
+          </div>
+          <div className={s.bCard} style={{ padding: 26, borderColor: 'var(--v3-gold-edge)' }}>
+            <div className={s.mono} style={{ fontSize: 12, letterSpacing: '0.14em', color: 'var(--v3-gold)', marginBottom: 12 }}>03 · ADMITTED ON CHAIN</div>
+            <p className={s.bText} style={{ fontSize: 14 }}>Approval writes your address to the platform&rsquo;s allowlist — public and permanent. Until then, the contract refuses to create a competition.</p>
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link className={s.btn} style={{ padding: '14px 28px' }} href="/organiser/apply">Apply to run competitions</Link>
+          <Link className={s.btnGhost} style={{ padding: '13px 28px' }} href={proofHref}>See a completed draw, line by line</Link>
+        </div>
+      </section>
 
-      </main>
-      <SiteFooter />
-    </>
+      <V3Footer lastSettlement={demo?.title ?? null} />
+    </div>
   );
 }

@@ -5,8 +5,9 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useSuiClient } from '@mysten/dapp-kit';
-import { SiteHeader } from '../components/SiteHeader';
-import { SiteFooter } from '../components/SiteFooter';
+import { v3Fonts } from '../v3/fonts';
+import { V3Crumbs, V3Footer, V3Nav } from '../v3/Chrome';
+import s3 from '../v3.module.css';
 import { readRaffle, type ChainRaffle } from '../chain/client';
 import { DEPLOYMENT, presentationFor } from '../chain/deployments';
 import { formatMinor } from '../domain/raffle';
@@ -40,32 +41,74 @@ export default function RulesPage() {
 
   if (!raffle) {
     return (
-      <>
-        <SiteHeader />
-        <main>
-          <section className="hero">
-            <p className="promoter">Competition rules</p>
-            <h1>Rules are written per competition.</h1>
-            <p className="lede">
+      <div className={`${s3.page} ${v3Fonts}`} style={{ display: 'flex', flexDirection: 'column' }}>
+        <V3Nav active="rules" />
+        <V3Crumbs here="rules" />
+
+        <section className={`${s3.wrap} ${s3.grid2}`} style={{ padding: '48px 32px 40px', width: '100%' }}>
+          <div>
+            <p className={s3.kicker}>Competition rules</p>
+            <h1 className={s3.h1} style={{ fontSize: 'clamp(34px, 4.3vw, 52px)', marginBottom: 18 }}>
+              Rules are written <em className={s3.em}>per competition.</em>
+            </h1>
+            <p className={s3.body} style={{ margin: '0 0 26px', maxWidth: '56ch' }}>
               Every competition sets its own price, limits, closing time and free entry routes, so
-              its rules are generated from that competition’s own settings rather than stated once
-              here. Open a competition and follow its rules link.
+              its rules are generated from that competition&rsquo;s own settings rather than stated
+              once here. Open a competition and follow its rules link.
             </p>
-            <Link className="go" href="/">See the competitions</Link>
-          </section>
-          <section className="panel guarantee">
-            <p className="label">What is the same for every competition</p>
-            <ol className="guarantees">
-              <li><div><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards.</div></li>
-              <li><div><b>The winning number comes from the blockchain,</b> and does not exist until the draw transaction runs.</div></li>
-              <li><div><b>The draw happens once.</b> A second attempt is rejected by the contract.</div></li>
-              <li><div><b>A free entry weighs exactly what a paid ticket weighs.</b> That is enforced by the contract, not by the promoter.</div></li>
-              <li><div><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it.</div></li>
-            </ol>
-          </section>
-          <SiteFooter />
-        </main>
-      </>
+            <Link className={s3.btn} href="/competitions">See the competitions</Link>
+          </div>
+          <div className={s3.panel} style={{ aspectRatio: '4/3', position: 'relative', overflow: 'hidden' }}>
+            {(['PRICE', 'CLOSE TIME', 'LIMITS'] as const).map((label, i) => (
+              <div key={label} className={s3.mono} style={{ position: 'absolute', left: '8%', top: `${16 + i * 20}%`, width: '26%', height: '14%', borderRadius: 8, border: '1px solid var(--v3-edge)', background: 'var(--v3-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, letterSpacing: '0.1em', color: 'var(--v3-soft)' }}>{label}</div>
+            ))}
+            <div className={s3.mono} style={{ position: 'absolute', left: '8%', top: '76%', width: '26%', height: '14%', borderRadius: 8, border: '1px solid var(--v3-green)', background: 'rgba(76,187,138,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, letterSpacing: '0.1em', color: 'var(--v3-green)' }}>FREE ROUTE</div>
+            {[23, 43, 63, 83].map((top, i) => (
+              <div key={top} className={s3.beam} style={{ left: '37%', top: `${top}%`, width: '12%', height: 2, background: i === 3 ? 'linear-gradient(90deg, rgba(76,187,138,0.2), var(--v3-green))' : 'linear-gradient(90deg, var(--v3-mint-tint), var(--v3-mint))', animationDelay: `${i * 0.5}s` }} />
+            ))}
+            <div className={s3.chip1} style={{ left: '52%', top: '18%', width: '36%', height: '66%', borderRadius: 12, border: '1px solid var(--v3-edge-2)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel) 75%)', opacity: 1 }}>
+              <div style={{ position: 'absolute', inset: '12% 12%', background: 'repeating-linear-gradient(180deg, var(--v3-edge) 0 2px, transparent 2px 12px)', opacity: 0.4 }} />
+              <div className={s3.display} style={{ position: 'absolute', left: '50%', top: '42%', transform: 'translate(-50%,-50%)', fontStyle: 'italic', fontSize: 44, color: 'var(--v3-edge)' }}>X</div>
+              <div className={s3.mono} style={{ position: 'absolute', left: '50%', bottom: '10%', transform: 'translateX(-50%)', fontSize: 9, letterSpacing: '0.14em', color: 'var(--v3-soft)', whiteSpace: 'nowrap' }}>GENERATED RULES</div>
+            </div>
+            <div className={s3.mono} style={{ position: 'absolute', left: '8%', top: '5%', fontSize: 10, letterSpacing: '0.16em', color: 'var(--v3-soft)', opacity: 0.7 }}>THE COMPETITION&rsquo;S SETTINGS</div>
+          </div>
+        </section>
+
+        <section className={s3.wrap} style={{ padding: '24px 32px 88px', width: '100%', flex: 1 }}>
+          <p className={s3.kicker}>What is the same for every competition</p>
+          <h2 className={s3.h2} style={{ fontSize: 38, marginBottom: 32 }}>Five things no organiser <em className={s3.em}>can change.</em></h2>
+          <div style={{ display: 'grid', gap: 14 }}>
+            <div className={s3.invRow}>
+              <span className={`${s3.invNum} ${s3.gold}`}>01</span>
+              <div><strong style={{ fontSize: 16 }}>The entrant list is sealed when sales close.</strong><span style={{ fontSize: 14, color: 'var(--v3-soft)' }}> Nothing can be added afterwards — a late ticket is a failed transaction, not a policy breach.</span></div>
+              <span className={s3.invMark} style={{ width: 14, height: 14, borderRadius: '50%', background: 'var(--v3-gold)' }} />
+            </div>
+            <div className={s3.invRow}>
+              <span className={`${s3.invNum} ${s3.mint}`}>02</span>
+              <div><strong style={{ fontSize: 16 }}>The winning number comes from the blockchain,</strong><span style={{ fontSize: 14, color: 'var(--v3-soft)' }}> and does not exist until the draw transaction runs — no one can know it early, including us.</span></div>
+              <span className={s3.invMark}><span className={s3.dotGreen} style={{ background: 'var(--v3-mint)', width: 14, height: 14 }} /></span>
+            </div>
+            <div className={s3.invRow}>
+              <span className={`${s3.invNum} ${s3.mint}`}>03</span>
+              <div><strong style={{ fontSize: 16 }}>The draw happens once.</strong><span style={{ fontSize: 14, color: 'var(--v3-soft)' }}> A second attempt is rejected by the contract — &ldquo;draw again&rdquo; is not a request the machine understands.</span></div>
+              <span className={`${s3.invMark} ${s3.mono} ${s3.mint}`} style={{ fontSize: 13 }}>×1</span>
+            </div>
+            <div className={s3.invRow}>
+              <span className={`${s3.invNum} ${s3.green}`}>04</span>
+              <div><strong style={{ fontSize: 16 }}>A free entry weighs exactly what a paid ticket weighs.</strong><span style={{ fontSize: 14, color: 'var(--v3-soft)' }}> Enforced by the contract, not by the promoter.</span></div>
+              <span className={`${s3.invMark} ${s3.mono} ${s3.green}`} style={{ fontSize: 13 }}>=</span>
+            </div>
+            <div className={s3.invRow}>
+              <span className={`${s3.invNum} ${s3.mint}`}>05</span>
+              <div><strong style={{ fontSize: 16 }}>The draw does not need the organiser.</strong><span style={{ fontSize: 14, color: 'var(--v3-soft)' }}> After the draw time, anyone can trigger it — an absent organiser delays a result, never withholds one.</span></div>
+              <span className={s3.invMark} style={{ width: 14, height: 14, borderRadius: '50%', border: '1.5px solid var(--v3-mint)' }} />
+            </div>
+          </div>
+        </section>
+
+        <V3Footer lastSettlement={null} />
+      </div>
     );
   }
 
@@ -75,19 +118,20 @@ export default function RulesPage() {
   const SYMBOL = deployment.symbol;
 
   return (
-    <>
-      <SiteHeader />
+    <div className={`${s3.page} ${v3Fonts}`}>
+      <V3Nav active="rules" />
+      <V3Crumbs here="rules" />
       <main>
-        <section className="hero">
-          <p className="promoter">Competition rules</p>
-          <h1>{spec.title}</h1>
-          <p className="lede">
+        <section className={s3.wrap} style={{ padding: '48px 32px 8px' }}>
+          <p className={s3.kicker}>Competition rules</p>
+          <h1 className={s3.h1} style={{ fontSize: 'clamp(30px, 4vw, 46px)', marginBottom: 14 }}>{spec.title}</h1>
+          <p className={s3.body} style={{ margin: 0, maxWidth: '62ch' }}>
             Promoted by <strong>{spec.organiserLegalName}</strong>. These rules are generated from
             this competition’s own settings, so they cannot describe something the contract does not do.
           </p>
         </section>
 
-        <section className="panel rules">
+        <section className={`${s3.wrap} ${s3.prose}`} style={{ padding: '16px 32px 48px' }}>
           <h2>1 · The promoter</h2>
           <p>
             This competition is promoted and operated by <strong>{spec.organiserLegalName}</strong>,
@@ -191,8 +235,9 @@ export default function RulesPage() {
           </p>
         </section>
 
-        <section className="panel disclaimer">
-          <p className="label">What these rules rest on</p>
+        <section className={s3.wrap} style={{ padding: '0 32px 72px' }}>
+          <div className={s3.panel} style={{ padding: '28px 32px' }}>
+          <p className={s3.kicker}>What these rules rest on</p>
           <ul>
             <li>
               <strong>These rules describe <code>raffle_v1</code> as deployed on Sui mainnet.</strong>{' '}
@@ -204,10 +249,10 @@ export default function RulesPage() {
             </li>
             <li><strong>These rules are not legal advice</strong> and have not been reviewed by a lawyer. A promoter must have their own counsel review them before running a real competition.</li>
           </ul>
+          </div>
         </section>
-
-        <SiteFooter />
       </main>
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

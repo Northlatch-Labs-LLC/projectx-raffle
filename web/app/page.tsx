@@ -1,12 +1,12 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import Link from 'next/link';
-import { IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import { LiveGrid } from './components/CompetitionGrid';
-import { WalletButton } from './components/WalletButton';
 import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from './chain/client';
 import { serverSuiClient } from './chain/server';
 import { DEPLOYMENT, STATE } from './chain/deployments';
+import { v3Fonts } from './v3/fonts';
+import { CONTRACT_SHORT, CONTRACT_URL, V3BuiltOn, V3Footer, V3Nav } from './v3/Chrome';
 import s from './v3.module.css';
 
 /**
@@ -28,15 +28,6 @@ import s from './v3.module.css';
  * read.
  */
 export const revalidate = 30;
-
-const sans = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], style: ['normal', 'italic'], variable: '--v3-sans' });
-const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--v3-mono' });
-
-/** The original package id — the contract's permanent public identity (an original id never
- *  moves across upgrades, unlike `DEPLOYMENT.packageId`), shown and linked for verification. */
-const ORIGINAL_PACKAGE = '0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a';
-const CONTRACT_URL = `https://suiscan.xyz/mainnet/object/${ORIGINAL_PACKAGE}`;
-const CONTRACT_SHORT = '0x44a9…0a6a';
 
 export default async function HomePage() {
   const client = serverSuiClient(revalidate);
@@ -83,21 +74,9 @@ export default async function HomePage() {
   const fee = feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : null;
 
   return (
-    <div className={`${s.page} ${sans.variable} ${mono.variable}`}>
+    <div className={`${s.page} ${v3Fonts}`}>
 
-      <nav className={s.nav}>
-        <Link className={s.navBrand} href="/">protocol<em>x</em><sup>raffle · on sui</sup></Link>
-        <div className={s.navLinks}>
-          <a href="#open">Competitions</a>
-          <Link href="/results">Results</Link>
-          <Link href="/rules">Rules</Link>
-          <Link href="/for-organisers">Organiser</Link>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span className={s.pill}><span className={s.dot} />sui mainnet</span>
-          <WalletButton />
-        </div>
-      </nav>
+      <V3Nav />
 
       <div className={s.sourceRow}>
         <a href={CONTRACT_URL}>
@@ -175,6 +154,8 @@ export default async function HomePage() {
         <p className={s.kicker}>Where the money lives</p>
         <h2 className={s.h2}>Your money waits <em className={s.em}>in glass.</em></h2>
         <div className={`${s.panel} ${s.escrowPanel}`}>
+          <div className={s.chip3} style={{ left: '6%', right: 'auto', top: '12%', width: '8%', height: '14%', opacity: 0.5 }} />
+          <div className={s.chip2} style={{ right: '6%', top: '70%', width: '9%', height: '13%', opacity: 0.5 }} />
           <div className={s.escrowTrack} />
           <div className={s.coin} />
           <div className={s.escrowRow}>
@@ -337,7 +318,9 @@ export default async function HomePage() {
       ) : (
         <section id="open" className={s.wrap} style={{ paddingBottom: 88 }}>
           <div className={`${s.panel} ${s.nextPanel}`}>
-            <div style={{ flex: 1 }}>
+            <div className={s.chip3} style={{ right: '4%', left: 'auto', top: '14%', width: '8%', height: '20%' }} />
+            <div className={s.chip2} style={{ right: '10%', top: 'auto', bottom: '14%', width: '6%', height: '16%' }} />
+            <div style={{ flex: 1, position: 'relative' }}>
               <div className={s.nextKicker}><span className={s.dotGold} />Next competition · being prepared</div>
               <div className={s.nextTitle}>When it opens, every ticket is on the chain <em className={s.em}>from the first entry.</em></div>
               <div style={{ fontSize: 14, color: 'var(--v3-soft)' }}>Watch this space — or be the one who runs it.</div>
@@ -430,57 +413,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className={s.stack}>
-        <div className={s.stackRow}>
-          <span className={s.stackLabel}>BUILT ON</span>
-          <a className={s.stackChip} href="https://sui.io"><span className={s.stackKey}>S</span>Sui</a>
-          <a className={s.stackChip} href="https://docs.sui.io/guides/developer/advanced/randomness-onchain"><span className={s.stackKey}>R</span>Sui Randomness</a>
-          <a className={s.stackChip} href="https://move-language.github.io/move/"><span className={s.stackKey}>M</span>Move</a>
-          <a className={s.stackChip} href="https://docs.sui.io/standards/wallet-standard"><span className={s.stackKey}>W</span>Wallet Standard</a>
-          <a className={s.stackChip} href="https://suiscan.xyz"><span className={s.stackKey}>↗</span>Suiscan</a>
-          <a className={s.stackChip} href="https://projectxprotocol.dev/builders#api"><span className={s.stackKey}>PX</span>ProjectX API</a>
-        </div>
-      </div>
 
-      <footer className={s.footer}>
-        <div className={s.footLive}>
-          <span className={s.footLiveTag}><span className={s.dot} style={{ animationDuration: '1.6s' }} />LIVE · SUI MAINNET</span>
-          {settledDemo && <span>last settlement · {settledDemo.title}</span>}
-          <span className={s.spacer} />
-          <a href={CONTRACT_URL}>contract {CONTRACT_SHORT} ↗</a>
-        </div>
-        <div className={s.footCols}>
-          <div className={s.footBrandCol}>
-            <div className={s.navBrand} style={{ fontSize: 20, marginBottom: 10 }}>protocol<em>x</em><sup>raffle · on sui</sup></div>
-            <p className={s.bText} style={{ maxWidth: '38ch' }}>Draw infrastructure for competition organisers. The winner is chosen on chain, in public, from a list sealed before the draw begins.</p>
-          </div>
-          <div className={s.footCol}>
-            <span className={s.footColHead}>Competitions</span>
-            <a href="#open">All competitions</a>
-            <Link href="/rules">Competition rules</Link>
-            <Link href="/for-organisers">Run a competition</Link>
-          </div>
-          <div className={s.footCol}>
-            <span className={s.footColHead}>Verify</span>
-            <a href={CONTRACT_URL}>The draw contract</a>
-            <a href="https://suiscan.xyz">Suiscan explorer</a>
-          </div>
-          <div className={s.footCol}>
-            <span className={s.footColHead}>ProjectX Protocol</span>
-            <a href="https://projectxprotocol.dev">The protocol</a>
-            <a href="https://projectxprotocol.dev/interfaces">All interfaces</a>
-          </div>
-        </div>
-        <div className={s.footLegal}>
-          <span>ProtocolX — settled on Sui · Draw software by Northlatch Labs LLC</span>
-          <span className={s.spacer} />
-          <Link href="/legal/organiser-terms">Organiser Terms</Link>
-          <Link href="/legal/participant-terms">Participant Terms</Link>
-          <Link href="/legal/privacy">Privacy</Link>
-          <Link href="/legal/excluded-jurisdictions">Excluded Jurisdictions</Link>
-          <span>© 2026 Northlatch Labs LLC</span>
-        </div>
-      </footer>
+      <V3BuiltOn />
+
+      <V3Footer lastSettlement={settledDemo?.title ?? null} />
     </div>
   );
 }
