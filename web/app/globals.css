@@ -2252,3 +2252,18 @@ table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
 .hero .eyebrow { color: var(--px-accent); }
 
 .hint { font-family: var(--font-mono), monospace; font-size: 0.8125rem; color: var(--px-faint); margin: 0; }
+
+/* -- /for-organisers section illustrations --------------------------------------------
+   Static SVG diagrams that depict each section's stated mechanism (illustrations.tsx).
+   Deliberately motionless per the Owner's direction for this page; they inherit both
+   themes through the --px-* tokens they are drawn with. Widths are caps, not layouts:
+   the drawings are block-centred inside the existing text column. */
+.org-illus { margin: 30px auto 6px; width: 100%; justify-self: stretch; }
+.org-illus svg { display: block; margin: 0 auto; height: auto; }
+.org-illus-hero svg { width: min(100%, 620px); }
+.org-illus-mid svg { width: min(100%, 560px); }
+.org-illus-wide svg { width: 100%; }
+/* The story block is a deliberately narrow definition column (34rem); its timeline
+   breaks out to a readable width and re-centres on the page. */
+.defn .org-illus-wide { width: min(88vw, 940px); position: relative; left: 50%; transform: translateX(-50%); }
+.org-illus-step svg { width: min(100%, 240px); }

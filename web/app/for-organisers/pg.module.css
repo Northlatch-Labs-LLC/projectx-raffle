@@ -1,0 +1,102 @@
+/* Copyright (c) 2026 Northlatch Labs LLC. All rights reserved. */
+/* Built-by: @projectx.sui /|\ · Co-authored-by: Claude */
+
+/* Precision Glass — page-scoped layout for /for-organisers.
+   Implements the approved Claude Design comp ("For Organisers - Precision Glass").
+   The comp is desktop-first inline-styled; this module carries only what inline
+   styles cannot: hover states, responsive collapses, and the type ramp. */
+
+/* Precision Glass palette — the one place a literal colour is a definition, not a use.
+   The comp commits to the night look on both themes; that is a design decision recorded
+   here, not an oversight, and changing it means changing these tokens only. */
+:root .page {
+  --pg-bg: #0e1726;
+  --pg-glow: rgba(126, 162, 236, 0.08);
+  --pg-ink: #e9eef4;
+  --pg-body: #b6c3da;
+  --pg-soft: #8fa1bd;
+  --pg-bright: #c5d1e6;
+  --pg-accent: #7ea2ec;
+  --pg-accent-2: #a9c2f4;
+  --pg-gold: #e0a455;
+  --pg-green: #4cbb8a;
+  --pg-line: rgba(126, 162, 236, 0.14);
+  --pg-line-2: rgba(126, 162, 236, 0.16);
+  --pg-panel: rgba(20, 31, 49, 0.5);
+  --pg-panel-2: rgba(20, 31, 49, 0.55);
+  --pg-panel-3: rgba(20, 31, 49, 0.7);
+  --pg-ghost: rgba(233, 238, 244, 0.25);
+}
+
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 560px at 60% -8%, var(--pg-glow), transparent 60%),
+    var(--pg-bg);
+  color: var(--pg-ink);
+  font-family: var(--pg-sans), 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.page a { color: var(--pg-accent); text-decoration: none; }
+.page a:hover { color: var(--pg-accent-2); }
+
+.serif { font-family: var(--pg-serif), 'Newsreader', serif; font-weight: 400; }
+.mono { font-family: var(--pg-mono), 'IBM Plex Mono', monospace; }
+
+.kicker {
+  font-family: var(--pg-mono), monospace;
+  font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--pg-accent); margin: 0 0 14px;
+}
+.h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.06; letter-spacing: -0.01em; margin: 0 auto 22px; }
+.h2 { font-size: clamp(28px, 4.5vw, 40px); margin: 0 0 18px; }
+.accent { color: var(--pg-accent); font-style: italic; }
+.gold { color: var(--pg-gold); }
+.green { color: var(--pg-green); }
+
+.btnPrimary {
+  display: inline-block; font-weight: 600; font-size: 15px;
+  color: var(--pg-bg); background: var(--pg-accent); border: none; border-radius: 8px;
+  padding: 13px 24px; cursor: pointer;
+}
+.btnPrimary:hover { background: var(--pg-accent-2); color: var(--pg-bg); }
+.btnGhost {
+  display: inline-block; font-weight: 500; font-size: 15px;
+  color: var(--pg-ink); border: 1px solid var(--pg-ghost);
+  border-radius: 8px; padding: 12px 24px;
+}
+.btnGhost:hover { border-color: var(--pg-accent); color: var(--pg-accent); }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 32px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.grid2rev { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.grid2even { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.cols5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; text-align: left; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+
+.band {
+  border-top: 1px solid var(--pg-line);
+  border-bottom: 1px solid var(--pg-line);
+  background: var(--pg-panel);
+}
+.bandTop { border-top: 1px solid var(--pg-line); background: var(--pg-panel); }
+
+.lede { font-size: 18px; line-height: 1.6; color: var(--pg-body); margin: 0 auto 32px; max-width: 60ch; text-wrap: pretty; }
+.body { font-size: 16px; line-height: 1.65; color: var(--pg-body); margin: 0 0 16px; text-wrap: pretty; }
+.body strong, .item strong { color: var(--pg-ink); }
+.small { font-size: 13px; line-height: 1.6; color: var(--pg-soft); margin: 0; text-wrap: pretty; }
+.item { display: flex; gap: 14px; font-size: 14px; line-height: 1.55; color: var(--pg-bright); }
+.itemNum { font-family: var(--pg-mono), monospace; font-size: 12px; padding-top: 3px; color: var(--pg-accent); }
+
+.slotFrame { border-radius: 16px; overflow: hidden; background: var(--pg-panel-2); border: 1px solid var(--pg-line); }
+.slotFrame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slotPlaceholder { width: 100%; height: 100%; display: grid; place-items: center; padding: 24px; }
+.slotPlaceholder svg { max-width: 88%; max-height: 88%; }
+
+@media (max-width: 900px) {
+  .grid2, .grid2rev, .grid2even { grid-template-columns: 1fr; gap: 32px; }
+  .cols5 { grid-template-columns: repeat(2, 1fr); }
+  .cols3 { grid-template-columns: 1fr; }
+  .wrap { padding-inline: 20px; }
+}
