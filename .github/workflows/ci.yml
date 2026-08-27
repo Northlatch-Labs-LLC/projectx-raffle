@@ -94,7 +94,15 @@ jobs:
         working-directory: sui-contracts
         run: |
           EXPECTED="$(tr -d '[:space:]' < ci-expected-digest)"
-          ACTUAL="$(sui move build --dump-bytecode-as-base64 2>/dev/null | python3 -c "import json,sys; print(bytes(json.load(sys.stdin)['digest']).hex())")"
+          # Surface the compiler's own failure instead of feeding python an empty
+          # stream: a swallowed build error made a broken runner indistinguishable
+          # from a digest mismatch.
+          if ! sui move build --dump-bytecode-as-base64 >build-out.json 2>build-err.log; then
+            echo "digest-guard: sui move build FAILED — stderr follows"
+            cat build-err.log
+            exit 1
+          fi
+          ACTUAL="$(python3 -c "import json,sys; print(bytes(json.load(sys.stdin)['digest']).hex())" < build-out.json)"
           if [ "$ACTUAL" = "$EXPECTED" ]; then
             echo "digest-guard: OK ($ACTUAL)"
           else
