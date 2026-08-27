@@ -357,6 +357,35 @@ fun a_free_entry_weighs_exactly_what_a_paid_ticket_weighs() {
 }
 
 #[test]
+fun a_free_entry_carries_the_same_draw_weight_as_a_paid_ticket() {
+    // The sibling test above proves the ticket LEDGER matches. This one proves the DRAW INDEX
+    // matches — the Fenwick weights `find` actually samples from. They are updated separately,
+    // so a mutation can double one side's odds while every ledger number stays perfect; found
+    // by exactly that surviving mutation in the harness. Equal odds is the AMOE legal footing,
+    // and odds live here, not in tickets_of.
+    let mut sc = ts::begin(PX);
+    open_platform(&mut sc);
+    make_raffle(&mut sc);
+    buy(&mut sc, ALICE, 3, T_OPEN + 1);
+
+    sc.next_tx(ORG);
+    let mut r = sc.take_shared<Raffle<SUI>>();
+    let cap = sc.take_from_sender<OperatorCap>();
+    let c = clock_at(&mut sc, T_OPEN + 2);
+    r.record_free_entry(&cap, BOB, 3, &c);
+
+    // Same tickets -> byte-for-byte the same weight in the index, pinned to the exact count
+    // so neither side can be inflated in step with the other.
+    assert!(R::weight_of_for_testing(&r, ALICE) == 3);
+    assert!(R::weight_of_for_testing(&r, BOB) == 3);
+
+    destroy(c);
+    sc.return_to_sender(cap);
+    ts::return_shared(r);
+    sc.end();
+}
+
+#[test]
 #[expected_failure(abort_code = R::EPerEntrantCap)]
 fun the_per_entrant_cap_holds_across_separate_purchases() {
     let mut sc = ts::begin(PX);

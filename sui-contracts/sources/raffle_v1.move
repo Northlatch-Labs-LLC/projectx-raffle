@@ -853,3 +853,9 @@ public fun draw_for_testing<T>(r: &mut Raffle<T>, cap: &OperatorCap, rnd: &Rando
 public fun draw_permissionless_for_testing<T>(r: &mut Raffle<T>, rnd: &Random, c: &Clock, ctx: &mut TxContext) {
     draw_permissionless(r, rnd, c, ctx)
 }
+#[test_only]
+/// The weight the draw index actually holds for `who` — what `find` samples, as opposed to the
+/// `tickets_of` ledger. A mutation can skew one without the other; equal-odds tests need this one.
+public fun weight_of_for_testing<T>(r: &Raffle<T>, who: address): u128 {
+    r.index.weight_at_for_testing(r.entrants.borrow(who).slot)
+}
