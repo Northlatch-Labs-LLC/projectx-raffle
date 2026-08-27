@@ -4,6 +4,15 @@ import type { Metadata } from 'next';
 import { SiteHeader } from '../components/SiteHeader';
 import { ScrollChoreography } from '../components/ScrollChoreography';
 import { SiteFooter } from '../components/SiteFooter';
+import {
+  AdmissionStepper,
+  BypassDiagram,
+  GuaranteeGlyphs,
+  HeroConvergence,
+  RelationshipDiagram,
+  RulesComparison,
+  TuesdayTimeline,
+} from './illustrations';
 import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from '../chain/client';
 import { serverSuiClient } from '../chain/server';
 import { DEPLOYMENT, STATE } from '../chain/deployments';
@@ -140,6 +149,7 @@ export default async function ForOrganisersPage() {
             <a className="go primary" href="/organiser/apply">Apply to run competitions</a>
             <a className="go ghost" href="/results">Every draw we have run</a>
           </div>
+          <div className="org-illus org-illus-hero"><HeroConvergence /></div>
         </section>
 
         <section className="panel rules" data-reveal>
@@ -163,6 +173,7 @@ export default async function ForOrganisersPage() {
             winner is chosen; the draw runs exactly once; the field closes when entries close;
             and free promotional entries carry precisely the same chance as paid tickets.
           </p>
+          <div className="org-illus org-illus-mid"><RulesComparison /></div>
           <p className="muted">
             This page describes a mechanism. It is not legal advice, it claims no approval or
             endorsement from any regulator, and it does not tell you that using this service makes
@@ -187,6 +198,7 @@ export default async function ForOrganisersPage() {
             same settlement that names them, before anyone thinks to ask. The receipt stays on
             the chain, where next Tuesday&rsquo;s entrants will find it.
           </p>
+          <div className="org-illus org-illus-wide"><TuesdayTimeline /></div>
         </section>
 
         <section className="band">
@@ -200,31 +212,40 @@ export default async function ForOrganisersPage() {
           </div>
           {/* A div rather than a nested section: the heading for this list is the band's own, and a
               second sectioning element without one of its own reads as an unlabelled block. */}
+          <div className="org-illus org-illus-mid"><GuaranteeGlyphs /></div>
           <div className="panel guarantee">
             <ol className="guarantees">
               <li>
+                <div>
                 <b>The entrant list was final before the winning number existed.</b> Sealing the
                 list and drawing the winner are two transactions with two timestamps, and the draw
                 reads the sealed list — the contract rejects it unless sealing has already happened.
                 An earlier draw is not a rule somebody chose to follow; it is a transaction that
                 would have failed.
+                </div>
               </li>
               <li>
+                <div>
                 <b>The draw cannot be re-run.</b> A second attempt is rejected by the contract. Sui
                 also refuses any command placed after one that consumed randomness, so
                 &ldquo;draw, and cancel it if I lose&rdquo; never executes at all — that one is
                 enforced by the network, beneath the contract.
+                </div>
               </li>
               <li>
+                <div>
                 <b>Nothing can be added after the fact.</b> Entries are written to chain as they are
                 bought, and at the closing time the list is fixed. The contract refuses an entry
                 after close, so a late ticket is not a policy breach, it is a failed transaction.
+                </div>
               </li>
               <li>
+                <div>
                 <b>A free entry weighs exactly what a paid ticket weighs.</b> One free entry is one
                 ticket in the same sealed list with the same weight — enforced by the contract
                 rather than promised by the promoter, which is the part your free-entry route
                 depends on being true.
+                </div>
               </li>
             </ol>
           </div>
@@ -273,6 +294,7 @@ export default async function ForOrganisersPage() {
             competition page names you as the promoter, and the rules generated for it say the same.
             It is set out in full in the <a href="/legal/organiser-terms">Organiser Terms</a>.
           </p>
+          <div className="org-illus org-illus-mid"><RelationshipDiagram /></div>
         </section>
 
         <p className="closer">
@@ -285,16 +307,21 @@ export default async function ForOrganisersPage() {
           <h2>The guarantees that protect your entrants also bind you.</h2>
           <ol className="guarantees">
             <li>
+              <div>
               <b>Below its minimum, every entrant is refunded in full.</b> The contract holds the
               money until the draw, and a refund is claimed by the entrant directly. Taking the
               float early is not available to you, and a refund cannot be withheld.
+              </div>
             </li>
             <li>
+              <div>
               <b>The draw does not need you.</b> After your exclusive window closes, anyone may
               trigger it. An absent organiser delays a result; they cannot withhold one — so
               &ldquo;the promoter went quiet&rdquo; stops being something your entrants can fear.
+              </div>
             </li>
           </ol>
+          <div className="org-illus org-illus-mid"><BypassDiagram /></div>
           <p className="muted">
             Both are written into the same contract as the guarantees above. If either is a problem
             for how you run competitions, this is the wrong service, and it is better to learn that
@@ -320,6 +347,7 @@ export default async function ForOrganisersPage() {
               refuses to create a competition, whatever any interface shows.
             </li>
           </ol>
+          <div className="org-illus org-illus-step"><AdmissionStepper /></div>
           <p className="muted">
             That is what makes &ldquo;the organiser is the promoter&rdquo; true rather than merely
             written down: there is a named entity behind every competition on this service.
