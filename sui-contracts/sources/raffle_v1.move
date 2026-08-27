@@ -859,3 +859,11 @@ public fun draw_permissionless_for_testing<T>(r: &mut Raffle<T>, rnd: &Random, c
 public fun weight_of_for_testing<T>(r: &Raffle<T>, who: address): u128 {
     r.index.weight_at_for_testing(r.entrants.borrow(who).slot)
 }
+/// The version gates refuse any object whose `version` is not current — but the public API can
+/// only ever produce a current one, so without these hooks no test can reach them.
+#[test_only]
+public fun set_version_for_testing<T>(r: &mut Raffle<T>, v: u64) { r.version = v; }
+#[test_only]
+public fun set_platform_version_for_testing(p: &mut Platform, v: u64) { p.version = v; }
+#[test_only]
+public fun platform_version_for_testing(p: &Platform): u64 { p.version }
