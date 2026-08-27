@@ -63,3 +63,46 @@ jobs:
       - name: Check
         working-directory: web
         run: npm run check
+
+  # Until this job existed, no machine ran the Move suite before merge — the contracts, the half
+  # that holds the money, had no pre-merge gate at all while the web app had two. Same shape as
+  # weir's contracts job; the digest guard is the deployed-drift tripwire: raffle v6 is live on
+  # mainnet, and source that stops building to the recorded package digest fails here, on the
+  # pull request, instead of surfacing during a ceremony.
+  contracts:
+    name: Move gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      # Pinned toolchain: a floating version changes what compiles — and what digest the source
+      # builds to — without a line of this repository changing.
+      - name: Install Sui CLI
+        env:
+          SUI_VERSION: mainnet-v1.77.2
+        run: |
+          curl -sSL -o sui.tgz \
+            "https://github.com/MystenLabs/sui/releases/download/${SUI_VERSION}/sui-${SUI_VERSION}-ubuntu-x86_64.tgz"
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf sui.tgz -C "$HOME/.local/bin" --strip-components=1 || tar -xzf sui.tgz -C "$HOME/.local/bin"
+          chmod +x "$HOME/.local/bin/sui"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - run: sui --version
+
+      - name: Digest guard
+        working-directory: sui-contracts
+        run: |
+          EXPECTED="$(tr -d '[:space:]' < ci-expected-digest)"
+          ACTUAL="$(sui move build --dump-bytecode-as-base64 2>/dev/null | python3 -c "import json,sys; print(bytes(json.load(sys.stdin)['digest']).hex())")"
+          if [ "$ACTUAL" = "$EXPECTED" ]; then
+            echo "digest-guard: OK ($ACTUAL)"
+          else
+            echo "digest-guard: MISMATCH — expected $EXPECTED, built $ACTUAL"
+            echo "If this is a deliberate upgrade, update ci-expected-digest in this commit."
+            exit 1
+          fi
+
+      - name: Move tests
+        working-directory: sui-contracts
+        run: sui move test
