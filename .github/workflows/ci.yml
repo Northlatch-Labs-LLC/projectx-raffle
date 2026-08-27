@@ -97,7 +97,13 @@ jobs:
           # Build first, on its own, with stderr visible: a build failure must fail this step
           # with the compiler's error in the log, not surface as a JSON parse error over empty
           # stdout — that opaque shape is exactly how this gate's first real run died.
-          sui move build --dump-bytecode-as-base64 > build-dump.json
+          #
+          # --no-tree-shaking keeps the dump offline. Without it the dump tree-shakes the
+          # dependency list through RPC calls, and on a fresh runner that path produced an
+          # empty dump with exit code 0. Both dependencies are used, so shaking is a no-op
+          # here: the flag changes nothing about the digest, verified against
+          # ci-expected-digest with the same pinned CLI.
+          sui move build --dump-bytecode-as-base64 --no-tree-shaking > build-dump.json
           ACTUAL="$(python3 -c "import json; print(bytes(json.load(open('build-dump.json'))['digest']).hex())")"
           rm -f build-dump.json
           if [ "$ACTUAL" = "$EXPECTED" ]; then
