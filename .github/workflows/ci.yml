@@ -104,25 +104,26 @@ jobs:
           # here: the flag changes nothing about the digest, verified against
           # ci-expected-digest with the same pinned CLI.
           sui move build --dump-bytecode-as-base64 --no-tree-shaking > build-dump.json
-          # The pinned CLI has produced an empty dump with exit code 0 on fresh runners while
-          # the same version dumps fine elsewhere. An empty dump is a failure; before dying,
-          # re-run with debug logging and probe the fullnode so the log says why.
-          if [ ! -s build-dump.json ]; then
-            echo "digest-guard: dump was empty despite exit 0 — rerunning with debug logging"
-            RUST_LOG=debug RUST_BACKTRACE=1 sui move build --dump-bytecode-as-base64 --no-tree-shaking --force > build-dump.json 2> dump-debug.log || echo "retry exit=$?"
-            echo "retry dump size: $(wc -c < build-dump.json)"
-            echo "--- last 60 lines of debug log:"
-            tail -n 60 dump-debug.log
-            echo "--- mainnet fullnode probe:"
-            curl -s -m 10 -X POST https://fullnode.mainnet.sui.io:443 -H 'Content-Type: application/json' \
-              -d '{"jsonrpc":"2.0","id":1,"method":"sui_getChainIdentifier","params":[]}' || echo "fullnode unreachable"
-            echo
-            if [ ! -s build-dump.json ]; then
-              echo "digest-guard: dump still empty — failing"
-              exit 1
-            fi
-          fi
-          ACTUAL="$(python3 -c "import json; print(bytes(json.load(open('build-dump.json'))['digest']).hex())")"
+          echo "digest-guard: dump size $(wc -c < build-dump.json) bytes"
+          # The runner's dump is not clean JSON the way a local one is — parse from the first
+          # '{' so leading terminal noise cannot break the guard, and when no JSON object is
+          # found at all, print the head of the file verbatim so the log shows what the CLI
+          # actually wrote instead of a JSONDecodeError over invisible bytes.
+          ACTUAL="$(python3 - <<'PY'
+          import json, sys
+          raw = open('build-dump.json', 'rb').read()
+          start = raw.find(b'{')
+          if start < 0:
+              sys.stderr.write('digest-guard: no JSON object in dump; first 300 bytes: %r\n' % raw[:300])
+              sys.exit(1)
+          try:
+              dump = json.loads(raw[start:])
+          except Exception as e:
+              sys.stderr.write('digest-guard: dump not parseable as JSON (%s); first 300 bytes: %r\n' % (e, raw[:300]))
+              sys.exit(1)
+          print(bytes(dump['digest']).hex())
+          PY
+          )"
           rm -f build-dump.json
           if [ "$ACTUAL" = "$EXPECTED" ]; then
             echo "digest-guard: OK ($ACTUAL)"
