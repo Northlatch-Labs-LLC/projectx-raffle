@@ -34,6 +34,17 @@ export const metadata: Metadata = {
   // which told search engines /rules and /organiser were duplicates of the home page.
   alternates: { canonical: './' },
   authors: [{ name: 'Northlatch Labs LLC' }],
+  // The Draw Vault mark (Brand Assets v1). app/favicon.ico carries the classic /favicon.ico
+  // request; these cover the sizes browsers actually pick from, and Apple's home-screen tile.
+  icons: {
+    icon: [
+      { url: '/icons/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+  },
   openGraph: {
     type: 'website',
     siteName: 'ProtocolX',

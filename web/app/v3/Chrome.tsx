@@ -19,11 +19,32 @@ export const CONTRACT_SHORT = '0x44a9…0a6a';
 
 export type V3Tab = 'competitions' | 'results' | 'rules' | 'organiser' | null;
 
+/**
+ * The Draw Vault — the primary mark from Brand Assets v1. The vault frame is the contract, the
+ * gold bar the sealed list, the four dots the entrants, the gold centre the winner randomness
+ * picked: a dice-five. Inline rather than an <img> so the two sanctioned colourways (dark:
+ * mint/gold, light: the brand file's deeper pair) ride the theme tokens with no second request;
+ * the geometry is byte-identical to public/brand/protocolx-mark.svg.
+ */
+export function V3BrandMark() {
+  return (
+    <svg className={s.brandMark} viewBox="0 0 512 512" aria-hidden="true">
+      <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" />
+      <rect x="196" y="28" width="120" height="40" rx="20" fill="var(--v3-brand-seal)" />
+      <circle cx="172" cy="172" r="34" fill="var(--v3-brand-vault)" />
+      <circle cx="340" cy="172" r="34" fill="var(--v3-brand-vault)" />
+      <circle cx="172" cy="340" r="34" fill="var(--v3-brand-vault)" />
+      <circle cx="340" cy="340" r="34" fill="var(--v3-brand-vault)" />
+      <circle cx="256" cy="256" r="54" fill="var(--v3-brand-seal)" />
+    </svg>
+  );
+}
+
 export function V3Nav({ active = null }: { active?: V3Tab }) {
   const cls = (tab: V3Tab) => (active === tab ? s.navActive : undefined);
   return (
     <nav className={s.nav}>
-      <Link className={s.navBrand} href="/">protocol<em>x</em><sup>raffle · on sui</sup></Link>
+      <Link className={s.navBrand} href="/"><V3BrandMark /><span>protocol<em>x</em><sup>raffle · on sui</sup></span></Link>
       {/* CSS-only disclosure: the checkbox precedes the links and the burger label so the
           checked state can drive both through sibling selectors — no client JS in the nav. */}
       <input className={s.navCheck} id="v3-nav-toggle" type="checkbox" aria-label="Open navigation" />
@@ -90,7 +111,7 @@ export function V3Footer({ lastSettlement }: { lastSettlement: string | null }) 
       </div>
       <div className={s.footCols}>
         <div className={s.footBrandCol}>
-          <div className={s.navBrand} style={{ fontSize: 20, marginBottom: 10 }}>protocol<em>x</em><sup>raffle · on sui</sup></div>
+          <div className={s.navBrand} style={{ fontSize: 20, marginBottom: 10 }}><V3BrandMark /><span>protocol<em>x</em><sup>raffle · on sui</sup></span></div>
           <p className={s.bText} style={{ maxWidth: '38ch' }}>Draw infrastructure for competition organisers. The winner is chosen on chain, in public, from a list sealed before the draw begins.</p>
         </div>
         <div className={s.footCol}>

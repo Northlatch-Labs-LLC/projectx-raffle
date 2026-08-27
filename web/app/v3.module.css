@@ -56,6 +56,11 @@
   --v3-x9: rgba(232, 196, 118, 0.5);
   --v3-x10: rgba(76, 187, 138, 0.12);
   --v3-x11: rgba(8, 36, 48, 0.35);
+  /* The Draw Vault mark's two sanctioned colourways (Brand Assets v1). On dark these
+     match the accent tokens; on light the brand file specifies its own deeper pair,
+     so the mark gets dedicated tokens rather than borrowing the UI accents. */
+  --v3-brand-vault: #6be8d8;
+  --v3-brand-seal: #e8c476;
 }
 
 
@@ -109,6 +114,9 @@
   --v3-x9: rgba(168, 114, 28, 0.35);
   --v3-x10: rgba(23, 114, 69, 0.1);
   --v3-x11: rgba(6, 32, 43, 0.06);
+  /* protocolx-mark-light.svg, exactly — the brand file's light-surface colourway. */
+  --v3-brand-vault: #0f6f63;
+  --v3-brand-seal: #b9873c;
 }
 
 .page {
@@ -142,7 +150,8 @@
 
 /* nav */
 .nav { display: flex; align-items: center; gap: 32px; max-width: 1200px; margin: 0 auto; padding: 22px 32px; }
-.navBrand { font-weight: 600; font-size: 23px; color: var(--v3-ink); letter-spacing: 0.01em; }
+.navBrand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 23px; color: var(--v3-ink); letter-spacing: 0.01em; }
+.brandMark { display: block; width: 26px; height: 26px; flex-shrink: 0; }
 .navBrand em { color: var(--v3-mint); }
 .navBrand sup { font-family: var(--v3-mono), monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--v3-soft); margin-left: 6px; white-space: nowrap; }
 .navLinks { display: flex; gap: 26px; font-size: 14px; flex: 1; }
@@ -370,8 +379,9 @@
   .nextPanel { flex-direction: column; align-items: flex-start; }
 
   .nav { position: relative; flex-wrap: nowrap; gap: 10px; padding-inline: 20px; }
-  .navBrand { font-size: 18px; }
+  .navBrand { font-size: 18px; gap: 8px; }
   .navBrand sup { display: none; }
+  .brandMark { width: 22px; height: 22px; }
   .pill { display: none; }
   .burger { display: flex; margin-left: auto; }
   .nav button { padding: 8px 12px; font-size: 13px; }
