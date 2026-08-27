@@ -547,11 +547,11 @@ export default function CompetitionPage() {
           <p className="label">The ProtocolX guarantee</p>
           <h2>The draw cannot be influenced, repeated, or quietly edited — by the organiser, or by us.</h2>
           <ol className="guarantees">
-            <li><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards, and the closing transaction is timestamped on chain.</li>
-            <li><b>The winning number comes from the blockchain.</b> It does not exist until the draw transaction runs, so nobody can know it or steer it beforehand.</li>
-            <li><b>Retrying is impossible, not merely unprofitable.</b> Sui refuses any transaction that places another command after one using randomness, so a “draw, and cancel it if I lose” attempt is rejected before it ever executes.</li>
-            <li><b>The draw happens once.</b> A second attempt is rejected by the contract.</li>
-            <li><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it.</li>
+            <li><div><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards, and the closing transaction is timestamped on chain.</div></li>
+            <li><div><b>The winning number comes from the blockchain.</b> It does not exist until the draw transaction runs, so nobody can know it or steer it beforehand.</div></li>
+            <li><div><b>Retrying is impossible, not merely unprofitable.</b> Sui refuses any transaction that places another command after one using randomness, so a “draw, and cancel it if I lose” attempt is rejected before it ever executes.</div></li>
+            <li><div><b>The draw happens once.</b> A second attempt is rejected by the contract.</div></li>
+            <li><div><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it.</div></li>
           </ol>
           <p className="muted small">
             ProjectX Protocol provides the draw software. We are not the promoter, we do not hold
