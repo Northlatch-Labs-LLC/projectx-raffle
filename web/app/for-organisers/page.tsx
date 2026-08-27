@@ -113,13 +113,19 @@ export default async function ForOrganisersPage() {
             <text x={30} y={182} fontSize={10} letterSpacing={2} fill="var(--v3-soft)" opacity={0.6} style={{ fontFamily: "var(--v3-mono), monospace" }}>SCREENSHOT</text>
             <line x1={100} y1={148} x2={282} y2={148} stroke="var(--v3-mint)" strokeWidth="2" strokeLinecap="round" opacity={0.7} />
             <circle cx={132} cy={148} r={5} fill="var(--v3-mint)" />
-            <circle cx={234} cy={148} r={5} fill="var(--v3-mint)" />
+            <circle cx={234} cy={148} r={5} fill="var(--v3-green)" />
             <rect x={126} y={28} width={120} height={112} rx={12} fill="var(--v3-mint-tint-2)" stroke="var(--v3-edge)" />
-            {[52, 68, 84, 100, 116].map((y) => (
+            {/* the seal bar closes the record over its top edge */}
+            <rect x={166} y={21} width={40} height={13} rx={6.5} fill="var(--v3-gold)" />
+            {[54, 70, 86, 102].map((y) => (
               <line key={y} x1={142} y1={y} x2={230} y2={y} stroke="var(--v3-edge)" strokeWidth="2" strokeLinecap="round" opacity={0.75} />
             ))}
-            <rect x={146} y={134} width={17} height={9} rx={2} fill="var(--v3-gold)" />
-            <rect x={209} y={134} width={17} height={9} rx={2} fill="var(--v3-gold)" />
+            {/* the entrants and the winner — the mark's own row, as the record's stamp */}
+            <circle cx={156} cy={124} r={6} fill="var(--v3-mint)" />
+            <circle cx={176} cy={124} r={6} fill="var(--v3-mint)" />
+            <circle cx={216} cy={124} r={6} fill="var(--v3-mint)" />
+            <circle cx={236} cy={124} r={6} fill="var(--v3-mint)" />
+            <circle cx={196} cy={124} r={8.5} fill="var(--v3-gold)" />
             <text x={138} y={182} fontSize={10} letterSpacing={2} fill="var(--v3-mint)" style={{ fontFamily: "var(--v3-mono), monospace" }}>PROTOCOLX ON-CHAIN RECORD ✓</text>
           </svg>
         </div>
@@ -150,8 +156,15 @@ export default async function ForOrganisersPage() {
               <line x1={126} y1={64} x2={126} y2={92} stroke="var(--v3-gold)" strokeWidth="2.5" />
               <text x={134} y={83} fontSize={12} fill="var(--v3-gold)" style={{ fontFamily: "var(--v3-mono), monospace" }}>✕</text>
               <text x={28} y={118} fontSize={9} fill="var(--v3-gold)" opacity={0.8} style={{ fontFamily: "var(--v3-mono), monospace" }}>no path to the pot</text>
-              <rect x={158} y={48} width={72} height={60} rx={10} fill="var(--v3-mint-tint-2)" stroke="var(--v3-edge)" />
-              <text x={194} y={82} textAnchor="middle" fontSize={9} letterSpacing={1.2} fill="var(--v3-mint)" style={{ fontFamily: "var(--v3-mono), monospace" }}>ESCROW</text>
+              <g transform="translate(194 74) scale(0.115) translate(-256 -256)">
+                <rect x="64" y="64" width="384" height="384" rx="92" fill="var(--v3-mint-tint)" stroke="var(--v3-mint)" strokeWidth="36" />
+                <circle cx="172" cy="172" r="34" fill="var(--v3-mint)" />
+                <circle cx="340" cy="172" r="34" fill="var(--v3-mint)" />
+                <circle cx="172" cy="340" r="34" fill="var(--v3-mint)" />
+                <circle cx="340" cy="340" r="34" fill="var(--v3-mint)" />
+                <circle cx="256" cy="256" r="54" fill="var(--v3-green)" />
+              </g>
+              <text x={194} y={118} textAnchor="middle" fontSize={9} letterSpacing={1.2} fill="var(--v3-mint)" style={{ fontFamily: "var(--v3-mono), monospace" }}>ESCROW · THE VAULT</text>
               {[58, 78, 98].map((y) => (
                 <g key={y}>
                   <line x1={230} y1={y} x2={330} y2={y} stroke="var(--v3-green)" strokeWidth="2" strokeDasharray="6 6" opacity={0.7} />
@@ -169,7 +182,12 @@ export default async function ForOrganisersPage() {
               <text x={72} y={200} fontSize={9} fill="var(--v3-soft)" opacity={0.75} style={{ fontFamily: "var(--v3-mono), monospace" }}>absent · delays only</text>
               <g transform="translate(322 214) scale(0.11) translate(-256 -256)">
                 <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" />
-                <circle cx="256" cy="256" r="76" fill="var(--v3-brand-seal)" />
+                <rect x="196" y="28" width="120" height="40" rx="20" fill="var(--v3-brand-seal)" />
+                <circle cx="172" cy="172" r="34" fill="var(--v3-brand-vault)" />
+                <circle cx="340" cy="172" r="34" fill="var(--v3-brand-vault)" />
+                <circle cx="172" cy="340" r="34" fill="var(--v3-brand-vault)" />
+                <circle cx="340" cy="340" r="34" fill="var(--v3-brand-vault)" />
+                <circle cx="256" cy="256" r="54" fill="var(--v3-brand-seal)" />
               </g>
             </svg>
           </div>

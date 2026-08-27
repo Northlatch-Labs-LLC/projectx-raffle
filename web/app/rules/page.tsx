@@ -72,14 +72,20 @@ export default function RulesPage() {
                 </g>
               ))}
               <rect x={200} y={54} width={158} height={200} rx={12} fill="var(--v3-mint-tint)" stroke="var(--v3-edge-2)" />
-              {[84, 106, 128, 150, 172, 194].map((y) => (
+              {/* the seal bar over the document's top edge — a list that closed */}
+              <rect x={252} y={46} width={54} height={16} rx={8} fill="var(--v3-gold)" />
+              {[88, 110, 132, 154, 176].map((y) => (
                 <line key={y} x1={220} y1={y} x2={338} y2={y} stroke="var(--v3-edge)" strokeWidth="2" strokeLinecap="round" opacity={0.5} />
               ))}
-              <g opacity={0.85} transform="translate(279 210) scale(0.075) translate(-256 -256)">
+              <g transform="translate(279 208) scale(0.09) translate(-256 -256)">
                 <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" />
-                <circle cx="256" cy="256" r="76" fill="var(--v3-brand-seal)" />
+                <circle cx="172" cy="172" r="34" fill="var(--v3-brand-vault)" />
+                <circle cx="340" cy="172" r="34" fill="var(--v3-brand-vault)" />
+                <circle cx="172" cy="340" r="34" fill="var(--v3-brand-vault)" />
+                <circle cx="340" cy="340" r="34" fill="var(--v3-brand-vault)" />
+                <circle cx="256" cy="256" r="54" fill="var(--v3-brand-seal)" />
               </g>
-              <text x={279} y={244} textAnchor="middle" fontSize={9} letterSpacing={1.6} fill="var(--v3-soft)" style={{ fontFamily: "var(--v3-mono), monospace" }}>GENERATED RULES</text>
+              <text x={279} y={246} textAnchor="middle" fontSize={9} letterSpacing={1.6} fill="var(--v3-soft)" style={{ fontFamily: "var(--v3-mono), monospace" }}>GENERATED RULES</text>
             </svg>
           </div>
         </section>

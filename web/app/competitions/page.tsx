@@ -119,9 +119,15 @@ function NextCard() {
 function YoursCard() {
   return (
     <div className={`${s.compCard} ${s.compCardCta}`}>
-      <svg viewBox="0 0 512 512" width="54" height="54" aria-hidden="true" style={{ marginBottom: 10, opacity: 0.75 }}>
-        <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-edge)" strokeWidth="36" />
-        <circle cx="256" cy="256" r="76" fill="var(--v3-gold-edge)" />
+      {/* The vault with the entrant dots seated and the winner's centre still open —
+          a dashed slot. Yours goes there. */}
+      <svg viewBox="0 0 512 512" width="64" height="64" aria-hidden="true" style={{ marginBottom: 12 }}>
+        <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-edge-2)" strokeWidth="36" strokeDasharray="46 20" />
+        <circle cx="172" cy="172" r="34" fill="var(--v3-mint)" opacity="0.8" />
+        <circle cx="340" cy="172" r="34" fill="var(--v3-mint)" opacity="0.8" />
+        <circle cx="172" cy="340" r="34" fill="var(--v3-mint)" opacity="0.8" />
+        <circle cx="340" cy="340" r="34" fill="var(--v3-mint)" opacity="0.8" />
+        <circle cx="256" cy="256" r="54" fill="none" stroke="var(--v3-edge-2)" strokeWidth="8" strokeDasharray="14 10" />
       </svg>
       <div className={s.compTitle} style={{ fontSize: 24, marginBottom: 8 }}>Yours goes here.</div>
       <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--v3-soft)', margin: '0 0 20px', maxWidth: '30ch' }}>

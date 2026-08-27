@@ -10,7 +10,7 @@ import { useEffect, useId, useState } from 'react';
  * ring text travels its path — done here with SMIL on `startOffset`, which CSS cannot animate.
  * SMIL ignores `prefers-reduced-motion`, so the animation is added only after hydration and only
  * when the visitor has not asked for reduced motion; the server renders the still emblem, which
- * is byte-equivalent to the shipped SVG files in /public/brand.
+ * matches the department asset files in operations/brand-pack (the kit moved off the website per the Owner; the interior geometry follows his generated asset, which optically compensates for the thin text border).
  *
  * The ring carries the FULL original package id — an address on this brand must resolve on an
  * explorer, so the designer's 20-byte trim was replaced and the type retuned (font-size and

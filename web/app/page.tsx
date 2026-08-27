@@ -165,7 +165,7 @@ export default async function HomePage() {
           <div className={s.escrowRow}>
             <div className={s.node}>
               <div className={s.nodeIcon}>
-                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="9" r="4" stroke="currentColor" strokeWidth="1.5" /><path d="M5 22c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="currentColor" strokeWidth="1.5" fill="none" /></svg>
+                <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="8" fill="var(--v3-mint)" /></svg>
               </div>
               <div className={s.nodeName}>Buyer</div>
               <div className={s.nodeSub}>BUYS A TICKET</div>
@@ -182,7 +182,7 @@ export default async function HomePage() {
             </div>
             <div className={s.node}>
               <div className={`${s.nodeIcon} ${s.nodeIconGold}`}>
-                <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 3l3 6 6.5 1-4.7 4.6 1.1 6.4L13 18l-5.9 3 1.1-6.4L3.5 10 10 9l3-6z" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinejoin="round" /></svg>
+                <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="var(--v3-gold)" /></svg>
               </div>
               <div className={s.nodeName} style={{ color: 'var(--v3-gold)' }}>Winner</div>
               <div className={s.nodeSub}>OR FULL REFUND · EVERY ENTRANT</div>
@@ -203,19 +203,20 @@ export default async function HomePage() {
         <div className={s.cards3}>
           <div className={s.card}>
             <div className={s.cardArt}>
+              {/* The logo assembles across the three cards. 01: entrants travel the dashed
+                  rail into the open vault — two dots seated, one arriving, one still on the way. */}
               <svg viewBox="0 0 300 150" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
-                <line x1="28" y1="110" x2="272" y2="110" stroke="var(--v3-edge)" strokeWidth="2" strokeLinecap="round" />
-                {[62, 116, 170].map((x, i) => (
-                  <g key={x} opacity={1 - i * 0.08}>
-                    <rect x={x} y={72} width={44} height={28} rx={6} fill="var(--v3-mint-tint-2)" stroke="var(--v3-edge)" />
-                    <line x1={x + 30} y1={76} x2={x + 30} y2={96} stroke="var(--v3-edge)" strokeWidth="1.5" strokeDasharray="3 3" />
-                    <circle cx={x + 10} cy={86} r={3.5} fill="var(--v3-mint)" />
-                  </g>
-                ))}
-                <g>
-                  <rect x={224} y={54} width={44} height={28} rx={6} fill="var(--v3-glow)" stroke="var(--v3-edge)" strokeDasharray="5 4" transform="rotate(6 246 68)" />
-                  <path d="M246 90 l0 12 m-4 -5 l4 6 l4 -6" stroke="var(--v3-mint)" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                <line x1={16} y1={75} x2={140} y2={75} stroke="var(--v3-soft-line)" strokeWidth="2" strokeDasharray="6 7" strokeLinecap="round" />
+                <circle cx={44} cy={75} r={8} fill="var(--v3-mint)" opacity={0.45} />
+                <circle cx={96} cy={75} r={8} fill="var(--v3-mint)" opacity={0.8} />
+                <g transform="translate(206 75) scale(0.19) translate(-256 -256)">
+                  <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-mint)" strokeWidth="36" />
+                  <circle cx="172" cy="172" r="34" fill="var(--v3-mint)" />
+                  <circle cx="340" cy="340" r="34" fill="var(--v3-mint)" opacity="0.35" />
+                  <circle cx="340" cy="172" r="34" fill="var(--v3-mint)" opacity="0.35" />
+                  <circle cx="172" cy="340" r="34" fill="var(--v3-mint)" />
                 </g>
+                <circle cx={148} cy={75} r={8} fill="var(--v3-mint)" />
               </svg>
             </div>
             <div className={s.cardBody}>
@@ -225,14 +226,18 @@ export default async function HomePage() {
           </div>
           <div className={s.card}>
             <div className={`${s.cardArt} ${s.cardArtGold}`}>
+              {/* 02: all four entrants seated; the gold seal bar closes the vault over its
+                  top edge — the mark's own motif, mid-assembly. */}
               <svg viewBox="0 0 300 150" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
-                <rect x={100} y={34} width={100} height={92} rx={10} fill="var(--v3-mint-tint)" stroke="var(--v3-edge)" />
-                {[56, 70, 84, 98].map((y) => (
-                  <line key={y} x1={116} y1={y} x2={184} y2={y} stroke="var(--v3-edge)" strokeWidth="2.5" strokeLinecap="round" />
-                ))}
-                <line x1={116} y1={112} x2={156} y2={112} stroke="var(--v3-edge)" strokeWidth="2.5" strokeLinecap="round" opacity={0.6} />
-                {/* the seal bar closes the list over its top edge — the mark's own motif */}
-                <rect x={126} y={26} width={48} height={15} rx={7.5} fill="var(--v3-gold)" />
+                <g transform="translate(150 80) scale(0.24) translate(-256 -256)">
+                  <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-mint)" strokeWidth="36" />
+                  <circle cx="172" cy="172" r="34" fill="var(--v3-mint)" />
+                  <circle cx="340" cy="172" r="34" fill="var(--v3-mint)" />
+                  <circle cx="172" cy="340" r="34" fill="var(--v3-mint)" />
+                  <circle cx="340" cy="340" r="34" fill="var(--v3-mint)" />
+                  <rect x="196" y="28" width="120" height="40" rx="20" fill="var(--v3-gold)" />
+                </g>
+                <line x1={150} y1={12} x2={150} y2={26} stroke="var(--v3-gold-edge)" strokeWidth="2" strokeDasharray="3 4" strokeLinecap="round" />
               </svg>
             </div>
             <div className={s.cardBody}>
@@ -242,18 +247,27 @@ export default async function HomePage() {
           </div>
           <div className={s.card}>
             <div className={s.cardArt}>
+              {/* 03: the randomness beam lands and the centre turns gold — the dice-five
+                  completes the logo; the green dot says it settled. */}
               <svg viewBox="0 0 300 150" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
                 <defs>
-                  <linearGradient id="pxBeam" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--v3-mint)" stopOpacity="0.55" />
-                    <stop offset="100%" stopColor="var(--v3-mint)" stopOpacity="0" />
+                  <linearGradient id="px-home-card3-beam" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--v3-gold)" stopOpacity="0.5" />
+                    <stop offset="100%" stopColor="var(--v3-gold)" stopOpacity="0" />
                   </linearGradient>
                 </defs>
-                <polygon points="138,0 162,0 176,62 124,62" fill="url(#pxBeam)" />
-                <rect x={108} y={62} width={84} height={52} rx={9} fill="var(--v3-mint-tint-2)" stroke="var(--v3-edge)" />
-                <text x={150} y={93} textAnchor="middle" fontSize={17} fill="var(--v3-ink)" style={{ fontFamily: "var(--v3-mono), 'IBM Plex Mono', monospace" }}>147</text>
-                <circle cx={183} cy={106} r={5} fill="var(--v3-green)" />
-                <path d="M60 88 q44 44 48 24 M240 88 q-44 44 -48 24" stroke="var(--v3-soft-line)" strokeWidth="1.4" fill="none" strokeDasharray="4 5" />
+                <polygon points="139,0 161,0 168,30 132,30" fill="url(#px-home-card3-beam)" />
+                <g transform="translate(150 88) scale(0.24) translate(-256 -256)">
+                  <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-mint)" strokeWidth="36" />
+                  <rect x="196" y="28" width="120" height="40" rx="20" fill="var(--v3-gold)" />
+                  <circle cx="172" cy="172" r="34" fill="var(--v3-mint)" />
+                  <circle cx="340" cy="172" r="34" fill="var(--v3-mint)" />
+                  <circle cx="172" cy="340" r="34" fill="var(--v3-mint)" />
+                  <circle cx="340" cy="340" r="34" fill="var(--v3-mint)" />
+                  <circle cx="256" cy="256" r="54" fill="var(--v3-gold)" />
+                </g>
+                <text x={150} y={142} textAnchor="middle" fontSize={11} fill="var(--v3-soft)" style={{ fontFamily: "var(--v3-mono), 'IBM Plex Mono', monospace" }}>ticket 147</text>
+                <circle cx={196} cy={120} r={5} fill="var(--v3-green)" />
               </svg>
             </div>
             <div className={s.cardBody}>
@@ -278,7 +292,17 @@ export default async function HomePage() {
           </div>
           <div className={s.panel} style={{ padding: '36px 40px' }}>
             <div className={s.receiptCard}>
-              <div className={s.receiptWatermark}>X</div>
+              <div className={s.receiptWatermark}>
+                <svg viewBox="0 0 512 512" width="130" height="130" aria-hidden="true">
+                  <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-mint-tint)" strokeWidth="36" />
+                  <rect x="196" y="28" width="120" height="40" rx="20" fill="var(--v3-gold-tint)" />
+                  <circle cx="172" cy="172" r="34" fill="var(--v3-mint-tint)" />
+                  <circle cx="340" cy="172" r="34" fill="var(--v3-mint-tint)" />
+                  <circle cx="172" cy="340" r="34" fill="var(--v3-mint-tint)" />
+                  <circle cx="340" cy="340" r="34" fill="var(--v3-mint-tint)" />
+                  <circle cx="256" cy="256" r="54" fill="var(--v3-gold-tint)" />
+                </svg>
+              </div>
               <div className={s.sealBar} style={{ top: -7, width: '30%' }} />
               <div className={s.receiptHead}>
                 <span className={s.receiptK}>Draw settled</span>
@@ -397,7 +421,7 @@ export default async function HomePage() {
             <p className={s.bText}>The pot in public escrow answers the one question that stops a ticket sale — &ldquo;where does my money go?&rdquo; — before it&rsquo;s asked.</p>
           </div>
           <div className={s.bCard}>
-            <div className={`${s.bIcon} ${s.bIconGold}`}><span style={{ fontWeight: 600, fontStyle: 'italic', fontSize: 18, color: 'var(--v3-gold)' }}>X</span></div>
+            <div className={`${s.bIcon} ${s.bIconGold}`}><svg viewBox="0 0 512 512" width="20" height="20" aria-hidden="true"><rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-mint)" strokeWidth="36" /><rect x="196" y="28" width="120" height="40" rx="20" fill="var(--v3-gold)" /><circle cx="172" cy="172" r="34" fill="var(--v3-mint)" /><circle cx="340" cy="172" r="34" fill="var(--v3-mint)" /><circle cx="172" cy="340" r="34" fill="var(--v3-mint)" /><circle cx="340" cy="340" r="34" fill="var(--v3-mint)" /><circle cx="256" cy="256" r="54" fill="var(--v3-gold)" /></svg></div>
             <div className={s.bTitle}>Your track record compounds</div>
             <p className={s.bText}>Every settled draw is a permanent receipt you can link in the next promo. Proof travels; promises don&rsquo;t.</p>
           </div>
@@ -447,7 +471,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className={s.feeCard}>
-            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" style={{ flexShrink: 0 }} aria-hidden="true"><circle cx="17" cy="17" r="14" stroke="var(--v3-gold)" strokeWidth="1.5" /><path d="M11 17l4 4 8-8" stroke="var(--v3-gold)" strokeWidth="1.5" fill="none" /></svg>
+            <svg width="34" height="34" viewBox="0 0 34 34" fill="none" style={{ flexShrink: 0 }} aria-hidden="true"><circle cx="17" cy="17" r="14" stroke="var(--v3-green)" strokeWidth="1.5" /><path d="M11 17l4 4 8-8" stroke="var(--v3-green)" strokeWidth="1.5" fill="none" /></svg>
             <div className={s.feeText}>Every organiser is a named, registered entity — checked by hand, admitted on chain. Built for CAP Code rule 8.24: verifiably random, re-derivable by anyone.</div>
           </div>
         </div>
