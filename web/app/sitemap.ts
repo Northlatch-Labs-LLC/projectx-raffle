@@ -57,8 +57,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/rules`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     // Legal routes, added by the migration (Task R2). `/organiser` is deliberately absent while
     // public creation is closed, and `/restricted` is a redirect target rather than a page.
-    // The public brand page: the identity and its asset files, for anyone writing about a draw.
-    { url: `${SITE}/brand`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE}/legal/organiser-terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${SITE}/legal/participant-terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${SITE}/legal/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
