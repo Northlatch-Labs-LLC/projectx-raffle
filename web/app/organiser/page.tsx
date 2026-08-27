@@ -14,14 +14,14 @@ import {
   type FieldErrors,
 } from '../domain/onboarding';
 import {
-  ConnectButton,
   useCurrentAccount,
   useSignAndExecuteTransaction,
   useSignPersonalMessage,
   useSuiClient,
 } from '@mysten/dapp-kit';
-import { SiteHeader } from '../components/SiteHeader';
-import { SiteFooter } from '../components/SiteFooter';
+import { V3Footer, V3Nav } from '../v3/Chrome';
+import { v3Fonts } from '../v3/fonts';
+import v3s from '../v3.module.css';
 import { buildCreateRaffleTransaction, isOrganiserAllowed, readPlatform } from '../chain/client';
 import { DEPLOYMENT, SUI_CHAIN } from '../chain/deployments';
 import { isWrongChain, WRONG_CHAIN_MESSAGE } from '../chain/network';
@@ -334,8 +334,8 @@ export default function OrganiserPage() {
   // competition the contract will refuse.
   if (account && admitted !== true) {
     return (
-      <>
-        <SiteHeader action={<ConnectButton />} />
+      <div className={`${v3s.page} ${v3Fonts}`}>
+        <V3Nav />
         <main>
           <section className="hero">
             <p className="promoter">Organiser console</p>
@@ -365,8 +365,8 @@ export default function OrganiserPage() {
             </p>
           </section>
         </main>
-        <SiteFooter />
-      </>
+        <V3Footer lastSettlement={null} />
+      </div>
     );
   }
 
@@ -379,8 +379,8 @@ export default function OrganiserPage() {
   // Placed after the admission branch above so a connected wallet keeps the refusal it gets today.
   if (!publicCreationOpen) {
     return (
-      <>
-        <SiteHeader action={<ConnectButton />} />
+      <div className={`${v3s.page} ${v3Fonts}`}>
+        <V3Nav />
         <main>
           <section className="hero">
             <p className="promoter">Organiser console</p>
@@ -406,14 +406,14 @@ export default function OrganiserPage() {
             </p>
           </section>
         </main>
-        <SiteFooter />
-      </>
+        <V3Footer lastSettlement={null} />
+      </div>
     );
   }
 
   return (
-    <>
-      <SiteHeader action={<ConnectButton />} />
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
       <main>
         <section className="hero">
           <p className="promoter">Organiser console</p>
@@ -702,8 +702,8 @@ export default function OrganiserPage() {
             <li><strong>Take your own legal advice.</strong> You are the promoter under the competition law that applies to you, so the rules, eligibility and prize delivery are your responsibility. We provide the draw; the promotion is yours.</li>
           </ul>
         </section>
-        <SiteFooter />
       </main>
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

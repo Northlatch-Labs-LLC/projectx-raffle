@@ -4,13 +4,13 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import {
-  ConnectButton,
   useCurrentAccount,
   useSignAndExecuteTransaction,
   useSuiClient,
 } from '@mysten/dapp-kit';
-import { SiteHeader } from '../components/SiteHeader';
-import { SiteFooter } from '../components/SiteFooter';
+import { V3Footer, V3Nav } from '../v3/Chrome';
+import { v3Fonts } from '../v3/fonts';
+import v3s from '../v3.module.css';
 import {
   buildClaimProceeds,
   buildClose,
@@ -97,9 +97,9 @@ export default function OperatorPage() {
   }, [signAndExecute, refresh]);
 
   if (!deployment) {
-    return <><SiteHeader action={<ConnectButton />} /><main>
+    return <div className={`${v3s.page} ${v3Fonts}`}><V3Nav /><main id="main">
       <section className="hero"><h1>Not deployed on mainnet.</h1></section>
-    </main></>;
+    </main><V3Footer lastSettlement={null} /></div>;
   }
 
   const D = deployment.decimals, S = deployment.symbol;
@@ -137,8 +137,8 @@ export default function OperatorPage() {
     : 'Claim — not until drawn';
 
   return (
-    <>
-      <SiteHeader action={<ConnectButton />} />
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
       <main>
         <section className="hero">
           <p className="promoter">Operator console</p>
@@ -274,8 +274,8 @@ export default function OperatorPage() {
             <li><strong>It cannot refund an individual.</strong> Refunds happen only when a competition closes under its minimum, and each entrant claims their own.</li>
           </ul>
         </section>
-        <SiteFooter />
       </main>
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

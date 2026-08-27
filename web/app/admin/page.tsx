@@ -4,13 +4,13 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import {
-  ConnectButton,
   useCurrentAccount,
   useSignAndExecuteTransaction,
   useSuiClient,
 } from '@mysten/dapp-kit';
-import { SiteHeader } from '../components/SiteHeader';
-import { SiteFooter } from '../components/SiteFooter';
+import { V3Footer, V3Nav } from '../v3/Chrome';
+import { v3Fonts } from '../v3/fonts';
+import v3s from '../v3.module.css';
 import {
   buildSetFeeBps,
   buildSetPaused,
@@ -108,8 +108,8 @@ export default function AdminPage() {
   const canAct = cap !== null && !wrongChain;
 
   return (
-    <>
-      <SiteHeader action={<ConnectButton />} />
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
       <main>
         <section className="hero">
           <p className="promoter">Platform admin</p>
@@ -349,8 +349,8 @@ export default function AdminPage() {
           </section>
         )}
 
-        <SiteFooter />
       </main>
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

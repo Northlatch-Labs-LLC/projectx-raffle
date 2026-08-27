@@ -1,8 +1,9 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata } from 'next';
-import { SiteHeader } from '../../components/SiteHeader';
-import { SiteFooter } from '../../components/SiteFooter';
+import { V3Footer, V3Nav } from '../../v3/Chrome';
+import { v3Fonts } from '../../v3/fonts';
+import v3s from '../../v3.module.css';
 import { LegalNav } from '../../components/LegalNav';
 import { LegalMarkdown } from '../../components/LegalMarkdown';
 import { readLegalDoc } from '../../lib/legal-doc';
@@ -14,13 +15,13 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8">
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
+      <main id="main" className="mx-auto w-full max-w-3xl px-5 py-12 sm:px-8">
         <LegalNav current="/legal/organiser-terms" />
         <LegalMarkdown source={readLegalDoc('organiser-terms')} />
       </main>
-      <SiteFooter />
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

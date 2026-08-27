@@ -2,21 +2,23 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import { Providers } from './providers';
 import { SITE_ORIGIN } from './site';
 import './globals.css';
 import './weir-skin.css';
 
-// The Settlement Layer type stack. The CSS variable names predate the identity and are referenced
+// The brand type stack, sitewide. The CSS variable names predate the identity and are referenced
 // 34 times in globals.css, so the families change under the names rather than the names changing:
-// --font-roboto carries the body face, --font-display the headings, --font-mono every figure.
-const roboto = Geist({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-roboto', display: 'swap' });
-const display = Geist({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
-const mono = Geist_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
+// --font-roboto carries the body face (Instrument Sans), --font-display the headings (Instrument Sans semibold),
+// --font-mono every figure (IBM Plex Mono) — so the routes still wearing the old chrome at least
+// speak in the brand's voice until they are ported.
+const roboto = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-roboto', display: 'swap' });
+const display = Instrument_Sans({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const SITE = SITE_ORIGIN;
-const TITLE = 'ProtocolX — the draw happens in public';
+const TITLE = 'ProtocolX — the raffle that runs in public';
 const DESCRIPTION =
   'On-chain raffles on Sui: the contract holds every ticket in escrow, seals the list, draws the number, and pays the winner in public — every step yours to check, tonight or in ten years.';
 
@@ -34,6 +36,17 @@ export const metadata: Metadata = {
   // which told search engines /rules and /organiser were duplicates of the home page.
   alternates: { canonical: './' },
   authors: [{ name: 'Northlatch Labs LLC' }],
+  // The Draw Vault mark (Brand Assets v1). app/favicon.ico carries the classic /favicon.ico
+  // request; these cover the sizes browsers actually pick from, and Apple's home-screen tile.
+  icons: {
+    icon: [
+      { url: '/icons/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+  },
   openGraph: {
     type: 'website',
     siteName: 'ProtocolX',
@@ -51,7 +64,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#04161d',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#eef5f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#04161d' },
+  ],
   colorScheme: 'dark light',
 };
 

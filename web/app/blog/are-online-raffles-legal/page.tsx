@@ -1,8 +1,9 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata } from 'next';
-import { SiteHeader } from '../../components/SiteHeader';
-import { SiteFooter } from '../../components/SiteFooter';
+import { V3Footer, V3Nav } from '../../v3/Chrome';
+import { v3Fonts } from '../../v3/fonts';
+import v3s from '../../v3.module.css';
 
 /**
  * The compliance explainer, written to be honest enough to cite.
@@ -42,9 +43,9 @@ const FAQ = [
 
 export default function RaffleLegalityPage() {
   return (
-    <>
-      <SiteHeader />
-      <main className="home article">
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
+      <main id="main" className="home article">
         <section className="hero">
           <p className="eyebrow">For organisers · not legal advice</p>
           <h1>Are online raffles legal? What organisers need to know</h1>
@@ -151,7 +152,7 @@ export default function RaffleLegalityPage() {
           }}
         />
       </main>
-      <SiteFooter />
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

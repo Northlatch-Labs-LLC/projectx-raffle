@@ -3,8 +3,9 @@
 import { cache } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SiteHeader } from '../../components/SiteHeader';
-import { SiteFooter } from '../../components/SiteFooter';
+import { V3Footer, V3Nav } from '../../v3/Chrome';
+import { v3Fonts } from '../../v3/fonts';
+import v3s from '../../v3.module.css';
 import {
   RaffleNotFound,
   readRaffle,
@@ -14,7 +15,7 @@ import {
   type Verification,
 } from '../../chain/client';
 import { serverSuiClient } from '../../chain/server';
-import { DEPLOYMENT, presentationFor } from '../../chain/deployments';
+import { ORIGINAL_PACKAGE_ID, DEPLOYMENT, presentationFor } from '../../chain/deployments';
 import { formatMinor } from '../../domain/raffle';
 
 /**
@@ -213,9 +214,9 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
   if (!result.ok) {
     const { failure } = result;
     return (
-      <>
-        <SiteHeader />
-        <main className="home">
+      <div className={`${v3s.page} ${v3Fonts}`}>
+        <V3Nav />
+        <main id="main" className="home">
           <section className="panel">
             {failure.kind === 'unreachable' ? (
               <>
@@ -255,8 +256,8 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
             </div>
           </section>
         </main>
-        <SiteFooter />
-      </>
+        <V3Footer lastSettlement={null} />
+      </div>
     );
   }
 
@@ -278,15 +279,17 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
       : null;
 
   return (
-    <>
-      <SiteHeader />
-      <main className="home">
+    <div className={`${v3s.page} ${v3Fonts}`}>
+      <V3Nav />
+      <main id="main" className="home">
         <section className="hero">
           <p className="eyebrow">Public verification</p>
           <h1>{raffle.spec.title}</h1>
           <p className="lede">
             Run by {raffle.spec.organiserLegalName}. Everything below was read from Sui mainnet —
-            not from our records. Every line links to the transaction that proves it.
+            not from our records. Every line links to the transaction that proves it. To
+            re-derive a result means to run the same calculation the contract ran and get the
+            same winner — that is what this page lets you do.
           </p>
         </section>
 
@@ -397,13 +400,13 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
             <a className="digest" href={OBJ(raffleId)} target="_blank" rel="noreferrer">
               <code>This competition · {short(raffleId)}</code>
             </a>
-            <a className="digest" href={OBJ(DEPLOYMENT.packageId)} target="_blank" rel="noreferrer">
-              <code>The contract · {short(DEPLOYMENT.packageId)}</code>
+            <a className="digest" href={OBJ(ORIGINAL_PACKAGE_ID)} target="_blank" rel="noreferrer">
+              <code>The contract · {short(ORIGINAL_PACKAGE_ID)}</code>
             </a>
           </div>
         </section>
       </main>
-      <SiteFooter />
-    </>
+      <V3Footer lastSettlement={null} />
+    </div>
   );
 }

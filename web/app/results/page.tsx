@@ -3,8 +3,9 @@
 import { cache } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SiteHeader } from '../components/SiteHeader';
-import { SiteFooter } from '../components/SiteFooter';
+import { v3Fonts } from '../v3/fonts';
+import { V3Crumbs, V3Footer, V3Nav } from '../v3/Chrome';
+import s3 from '../v3.module.css';
 import {
   delistedRaffleIds,
   readAllRaffles,
@@ -13,7 +14,7 @@ import {
 } from '../chain/client';
 import { readSettlements, type Settlement } from '../chain/settlements';
 import { serverSuiClient } from '../chain/server';
-import { DEPLOYMENT, STATE } from '../chain/deployments';
+import { ORIGINAL_PACKAGE_ID, DEPLOYMENT, STATE } from '../chain/deployments';
 
 /**
  * Every draw this platform has run, in one list.
@@ -204,52 +205,47 @@ function ResultRow({ r, s }: { r: RaffleSummary; s: Settlement | undefined }) {
   const number = winningNumber(r, s);
 
   return (
-    <tr>
-      <td>
-        <a href={`/verify/${r.id}`}>{r.title}</a>
-        <br />
-        <small>{r.organiserLegalName}</small>
-      </td>
-      <td>{r.prize}</td>
-      <td>
-        {refunded ? (
-          <>
-            {/* Two different things put a competition into REFUNDING: closing below its minimum,
-                and the organiser cancelling it while it was still selling. The state alone does not
-                say which, so the cell states the two figures and stops. Writing "did not reach its
-                minimum" on every refunded row would be false on a cancelled one that had already
-                passed its minimum — a caption outliving the evidence for it. */}
-            <b>Refunded in full</b>
-            <br />
-            <small>
-              {r.sold < r.minTickets
-                ? `${r.sold.toLocaleString()} of the ${r.minTickets.toLocaleString()} tickets it needed`
-                : `${r.sold.toLocaleString()} tickets sold; the draw did not run`}
-            </small>
-          </>
-        ) : (
-          <>
-            {/* The winning number and the count it was drawn from come from the same transaction,
-                so the pair is either both read or neither. Falling back to the object's own field
-                keeps the number honest and labels the missing denominator rather than substituting
-                the sold count for it. */}
-            <b>{number !== null ? `#${number}` : '—'}</b>
-            <br />
-            {s?.ticketsInDraw != null ? (
-              <small>drawn from {s.ticketsInDraw.toLocaleString()} tickets</small>
-            ) : (
-              <small>draw transaction not read this time</small>
-            )}
-          </>
-        )}
-      </td>
-      <td>{settledAt ? settledAt : <small>settling transaction not read this time</small>}</td>
-      <td>
-        <a className="digest" href={`/verify/${r.id}`}>
-          <code>Verify</code>
-        </a>
-      </td>
-    </tr>
+    <div className={s3.resultsRow}>
+      <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <span className={s3.dotGreen} />
+        <span>
+          <Link className={`${s3.clamp2} ${s3.wrapAny}`} href={`/verify/${r.id}`} title={r.title} style={{ display: '-webkit-box' }}>{r.title}</Link>
+          <br />
+          <small style={{ color: 'var(--v3-soft)' }}>{r.organiserLegalName}</small>
+        </span>
+      </span>
+      <span className={s3.mono} style={{ color: 'var(--v3-soft)', fontSize: 13 }}>
+        <span className={s3.cellLabel}>SETTLED</span>
+        {settledAt ?? 'settling tx not read this time'}
+      </span>
+      <span className={s3.mono}>
+        <span className={s3.cellLabel}>ENTRIES</span>
+        {refunded
+          ? r.sold.toLocaleString()
+          : s?.ticketsInDraw != null
+            ? s.ticketsInDraw.toLocaleString()
+            : r.sold.toLocaleString()}
+      </span>
+      <span className={s3.mono} style={{ color: refunded ? 'var(--v3-soft)' : 'var(--v3-gold)', fontSize: 13 }}>
+        <span className={s3.cellLabel}>OUTCOME</span>
+        {refunded
+          ? (r.sold < r.minTickets
+              ? `refunded · ${r.sold.toLocaleString()} of ${r.minTickets.toLocaleString()} needed`
+              : 'refunded · the draw did not run')
+          : r.winner
+            ? `${r.winner.slice(0, 8)}…${r.winner.slice(-4)}`
+            : number !== null
+              ? `ticket #${number}`
+              : '—'}
+      </span>
+      <span style={{ fontSize: 13 }}>
+        <span className={s3.cellLabel}>PRIZE</span>
+        <span className={`${s3.mono} ${s3.clamp2} ${s3.wrapAny}`} style={{ display: '-webkit-box' }} title={refunded ? undefined : r.prize}>{refunded ? 'refunds · in full' : r.prize}</span>
+      </span>
+      <span style={{ textAlign: 'right' }}>
+        <Link className={s3.mono} style={{ fontSize: 13 }} href={`/verify/${r.id}`}>check it yourself →</Link>
+      </span>
+    </div>
   );
 }
 
@@ -258,35 +254,34 @@ export default async function ResultsPage() {
 
   if (!result.ok) {
     return (
-      <>
-        <SiteHeader />
-        <main className="home">
-          <section className="hero">
-            <p className="eyebrow">The complete record</p>
-            <h1>Every draw this platform has run.</h1>
-          </section>
-          <section className="error">
+      <div className={`${s3.page} ${v3Fonts}`}>
+        <V3Nav active="results" />
+        <V3Crumbs here="results" />
+      <main id="main">
+        <section className={s3.wrap} style={{ padding: '48px 32px 36px' }}>
+          <p className={s3.kicker}>Results</p>
+          <h1 className={s3.h1} style={{ fontSize: 'clamp(34px, 4.5vw, 54px)' }}>Every settled draw leaves <em className={s3.em}>a public record.</em></h1>
+        </section>
+        <section className={s3.wrap} style={{ paddingBottom: 88 }}>
+          <div className={s3.panel} style={{ padding: '40px 44px' }}>
             <strong>Could not reach the network</strong>
-            <p>{result.detail}</p>
-            <p>
+            <details style={{ margin: '8px 0 12px', fontSize: 12, color: 'var(--v3-soft)' }}>
+              <summary style={{ cursor: 'pointer' }}>technical detail</summary>
+              <span className={s3.mono} style={{ fontSize: 11, overflowWrap: 'anywhere' }}>{result.detail}</span>
+            </details>
+            <p className={s3.body} style={{ margin: 0, color: 'var(--v3-soft)' }}>
               This page is empty because the chain did not answer, and that is not the same as
               there being no draws. Every result it lists is a public object on Sui mainnet and is
-              still there. Try again in a moment, or read the records without this site.
+              still there. Try again in a moment, or read the records without this site:{' '}
+              <a href={OBJ(ORIGINAL_PACKAGE_ID)} target="_blank" rel="noreferrer">the contract</a>
+              {' · '}
+              <a href={OBJ(DEPLOYMENT.platformId)} target="_blank" rel="noreferrer">the platform object</a>.
             </p>
-          </section>
-          <section className="panel">
-            <div className="prooflinks">
-              <a className="digest" href={OBJ(DEPLOYMENT.packageId)} target="_blank" rel="noreferrer">
-                <code>The contract</code>
-              </a>
-              <a className="digest" href={OBJ(DEPLOYMENT.platformId)} target="_blank" rel="noreferrer">
-                <code>The platform object</code>
-              </a>
-            </div>
-          </section>
-          <SiteFooter />
+          </div>
+        </section>
         </main>
-      </>
+      <V3Footer lastSettlement={null} />
+      </div>
     );
   }
 
@@ -294,114 +289,61 @@ export default async function ResultsPage() {
   const drawn = completed.filter((r) => r.state === STATE.DRAWN).length;
   const refunded = completed.filter((r) => r.state === STATE.REFUNDING).length;
   const finished = completed.length + withheld;
+  const latest = completed.find((r) => r.state === STATE.DRAWN) ?? null;
+  const latestS = latest ? settlements?.get(latest.id) : undefined;
 
-  /**
-   * Competitions created but not yet settled.
-   *
-   * Only derived when both halves are known and the list is whole. A subtraction between a live
-   * counter and a list that hit its page cap is a number nobody can stand behind, so in that case
-   * the figure is simply not shown — this page would rather be short than confident.
-   */
+  /** Created but not yet settled — only derived when both halves are known and the list is whole
+   *  (a subtraction against a capped list is a number nobody can stand behind). */
   const running =
     created !== null && listComplete && created >= finished ? created - finished : null;
 
   return (
-    <>
-      <SiteHeader />
-      <main className="home">
-        <section className="hero">
-          <p className="eyebrow">The complete record</p>
-          <h1>Every draw this platform has run.</h1>
-          <p className="lede">
-            {finished === 0
-              ? 'None, so far — and this page will say that until it is untrue rather than showing you an example of what one would look like.'
-              : `${finished === 1 ? 'One competition has' : `${finished} competitions have`} settled on this contract, and ${finished === 1 ? 'it is' : 'every one of them is'} listed below. Not a selection and not the flattering ones: draws and refunds alike, each linking to the transactions that settled it.`}
+    <div className={`${s3.page} ${v3Fonts}`} style={{ display: 'flex', flexDirection: 'column' }}>
+      <V3Nav active="results" />
+      <V3Crumbs here="results" />
+      <main id="main">
+
+      <section className={s3.wrap} style={{ padding: '48px 32px 36px', width: '100%' }}>
+        <p className={s3.kicker}>Results</p>
+        <h1 className={s3.h1} style={{ fontSize: 'clamp(34px, 4.5vw, 54px)', marginBottom: 16 }}>
+          Every settled draw leaves <em className={s3.em}>a public record.</em>
+        </h1>
+        <p className={s3.body} style={{ margin: 0, maxWidth: '62ch' }}>
+          {finished === 0
+            ? 'None yet. This page shows real draws only — never examples. The first one appears here the moment it settles.'
+            : `The sealed list, the number, the winner, the payout — read from Sui mainnet, not from our records. ${finished === 1 ? 'One competition has' : `${finished} competitions have`} settled on this contract: draws and refunds alike, nothing selected, nothing flattering.`}
+        </p>
+      </section>
+
+      <section className={s3.wrap} style={{ padding: '0 32px 20px', width: '100%', display: 'flex', gap: 28, flexWrap: 'wrap', fontSize: 13, color: 'var(--v3-soft)' }}>
+        <span><b className={s3.mono} style={{ color: 'var(--v3-ink)', fontSize: 16 }}>{created !== null ? created.toLocaleString() : '—'}</b> created{created === null && ' · counter not read this time — a failed read, not a zero'}</span>
+        <span><b className={s3.mono} style={{ color: 'var(--v3-mint)', fontSize: 16 }}>{drawn.toLocaleString()}</b> drawn</span>
+        <span><b className={s3.mono} style={{ color: 'var(--v3-green)', fontSize: 16 }}>{refunded.toLocaleString()}</b> refunded in full</span>
+        {withheld > 0 && <span><b className={s3.mono} style={{ color: 'var(--v3-gold)', fontSize: 16 }}>{withheld.toLocaleString()}</b> settled but withdrawn from listings — records untouched on chain</span>}
+        {running !== null && <span><b className={s3.mono} style={{ color: 'var(--v3-ink)', fontSize: 16 }}>{running.toLocaleString()}</b> yet to settle</span>}
+      </section>
+
+      <section className={s3.wrap} style={{ padding: '0 32px 56px', width: '100%' }}>
+        {settlements === null && completed.length > 0 && (
+          <p className={s3.body} style={{ color: 'var(--v3-gold)', fontSize: 14, margin: '0 0 12px' }}>
+            The competitions below were read from chain, but the transactions that settled them
+            were not — so times and draw denominators are missing rather than wrong.
           </p>
-        </section>
-
-        <section className="panel">
-          <p className="label">Why the number is what it is</p>
-          <p className="muted">
-            This platform is new and the count says so. Publishing all of it is the whole claim: a
-            service that shows every draw it has run can be counted, and one that shows none cannot
-            be checked at any size. Nothing is ever removed from this list either — a result is a
-            transaction on Sui mainnet, and it outlives this page.
-          </p>
-        </section>
-
-        <section className="panel stats">
-          <div className="stat">
-            <span className="k">Competitions created</span>
-            <span className="v big">{created !== null ? created.toLocaleString() : '—'}</span>
-            <small>
-              {created !== null
-                ? 'The platform object’s own counter, read from chain at render.'
-                : 'The counter could not be read this time. That is a failed read, not a zero.'}
-            </small>
-          </div>
-          <div className="stat">
-            <span className="k">Drawn</span>
-            <span className="v big">{drawn.toLocaleString()}</span>
-            <small>A winning number exists on chain and anyone can re-derive it.</small>
-          </div>
-          <div className="stat">
-            <span className="k">Refunded</span>
-            <span className="v big">{refunded.toLocaleString()}</span>
-            <small>
-              No draw ran, so every entrant is refunded in full — by claiming from the contract,
-              not by asking the organiser.
-            </small>
-          </div>
-          {/* Only when there are any, and only ever as a count. Listing a withdrawn competition
-              would defeat the withdrawal; omitting it entirely would leave the figures above
-              silently failing to add up to the platform's own counter. */}
-          {withheld > 0 && (
-            <div className="stat">
-              <span className="k">Not listed</span>
-              <span className="v big">{withheld.toLocaleString()}</span>
-              <small>
-                Settled competitions ProtocolX has withdrawn from its listings. Their records are
-                untouched on chain and still reachable by direct link.
-              </small>
-            </div>
-          )}
-          {running !== null && (
-            <div className="stat">
-              <span className="k">Yet to settle</span>
-              <span className="v big">{running.toLocaleString()}</span>
-              <small>
-                Created and still running. They appear here when they draw — see the{' '}
-                <Link href="/">open competitions</Link>.
-              </small>
-            </div>
-          )}
-        </section>
-
+        )}
         {completed.length === 0 ? (
-          <section className="panel empty">
-            {/* Two different empties. "None have settled" and "the settled ones are all withdrawn
-                from our listings" are not the same sentence, and the headline above the table must
-                never contradict the count in the panel above it. */}
-            <h2>{withheld === 0 ? 'No draw has completed yet.' : 'Nothing is listed here right now.'}</h2>
+          <div className={s3.panel} style={{ padding: '40px 44px' }}>
+            <h2 className={s3.h2} style={{ fontSize: 28, marginBottom: 14 }}>
+              {withheld === 0 ? 'No draw has completed yet.' : 'Nothing is listed here right now.'}
+            </h2>
             {withheld === 0 ? (
-              <>
-                <p className="muted">
-                  There is nothing to list, so nothing is listed. When the first competition
-                  closes, two transactions appear here: the one that seals the entrant list, and
-                  the one that takes a number from Sui&rsquo;s own randomness and writes the
-                  winner. They are separate transactions with separate timestamps, and the second
-                  cannot precede the first — the contract rejects a draw against a list that has
-                  not been sealed.
-                </p>
-                <p className="muted">
-                  That is what you will be able to check, and you will not have to take our word
-                  for any of it: each row will link to a verification page showing both
-                  transactions, and the same records can be read on a block explorer with this site
-                  closed.
-                </p>
-              </>
+              <p className={s3.body} style={{ margin: 0, color: 'var(--v3-soft)' }}>
+                There is nothing to list, so nothing is listed. When the first competition closes,
+                two transactions appear here: the one that seals the entrant list, and the one that
+                takes a number from Sui&rsquo;s own randomness and writes the winner — separate
+                transactions with separate timestamps, and the second cannot precede the first.
+              </p>
             ) : (
-              <p className="muted">
+              <p className={s3.body} style={{ margin: 0, color: 'var(--v3-soft)' }}>
                 {withheld === 1
                   ? 'The one competition that has settled has'
                   : `All ${withheld} competitions that have settled have`}{' '}
@@ -410,98 +352,72 @@ export default async function ResultsPage() {
                 are untouched, and still reachable by direct link.
               </p>
             )}
-            <Link className="go" href="/">See the open competitions</Link>
-          </section>
+          </div>
         ) : (
-          <section className="band">
-            <div className="bandhead">
-              <h2>{completed.length === 1 ? 'The draw' : `All ${completed.length} of them`}</h2>
-              <p>
-                Newest first. Every row links to the record of that competition — the sealing
-                transaction, the draw transaction, and every entry in between.
-              </p>
+          <div className={s3.resultsBox}>
+            <div className={s3.resultsHead}>
+              <span>COMPETITION</span><span>SETTLED</span><span>ENTRIES</span><span>WINNER</span><span>PAYOUT</span><span style={{ textAlign: 'right' }}>RECEIPT</span>
             </div>
-
-            {settlements === null && (
-              <div className="error">
-                <strong>Settlement times could not be read</strong>
-                <p>
-                  The competitions below were read from chain, but the transactions that settled
-                  them were not, so the times and the draw denominators are missing rather than
-                  wrong. Every one of them is on the competition&rsquo;s own verification page.
-                </p>
-              </div>
-            )}
-
-            <div className="tablewrap" role="region" aria-label="Completed draws" tabIndex={0}>
-              <table className="entranttable">
-                <thead>
-                  <tr>
-                    <th scope="col">Competition</th>
-                    <th scope="col">Prize</th>
-                    <th scope="col">Result</th>
-                    <th scope="col">Settled</th>
-                    <th scope="col">Record</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {completed.map((r) => (
-                    <ResultRow key={r.id} r={r} s={settlements?.get(r.id)} />
-                  ))}
-                </tbody>
-              </table>
+            {completed.map((r) => (
+              <ResultRow key={r.id} r={r} s={settlements?.get(r.id)} />
+            ))}
+            <div className={s3.resultsNote}>
+              <span className={s3.dotGold} />Next settlement will appear here the moment it lands on chain.
             </div>
-
-            <p className="muted small">
-              Times are UTC, taken from the transaction that settled each competition.
-              {!listComplete &&
-                ' The competition list reached its page limit, so older competitions may be missing from it — that is a limit of this page, not of the chain.'}
-              {settlements !== null &&
-                !settlementsComplete &&
-                ' The settlement read reached its page limit, so some times may be absent above.'}
-              {withheld > 0 &&
-                ` ${withheld === 1 ? 'One settled competition is' : `${withheld} settled competitions are`} not listed here: ProtocolX has withdrawn ${withheld === 1 ? 'it' : 'them'} from its listings. Withdrawal governs what this site promotes and changes nothing on chain — the entrant lists and winning numbers are untouched and still reachable by direct link.`}
-            </p>
-          </section>
+          </div>
         )}
+        <p style={{ fontSize: 12.5, color: 'var(--v3-soft)', marginTop: 12, lineHeight: 1.6 }}>
+          Times are UTC, taken from the transaction that settled each competition.
+          {!listComplete &&
+            ' The competition list reached its page limit, so older competitions may be missing from it — a limit of this page, not of the chain.'}
+          {settlements !== null && !settlementsComplete &&
+            ' The settlement read reached its page limit, so some times may be absent above.'}
+          {withheld > 0 &&
+            ` ${withheld === 1 ? 'One settled competition is' : `${withheld} settled competitions are`} not listed: withdrawn from ProtocolX's listings, records untouched on chain and reachable by direct link.`}
+        </p>
+      </section>
 
-        <section className="panel guarantee">
-          <p className="label">Check it without us</p>
-          <h2>Nothing on this page depends on ProtocolX being honest.</h2>
-          <p className="muted">
-            Every figure above is read from public objects and public events on Sui mainnet at the
-            moment the page is built. Open the contract on a block explorer and you will read the
-            same competitions, the same winning numbers and the same transactions, in the same
-            order. If this site disappeared tomorrow, none of that would.
+      <section className={`${s3.wrap} ${s3.grid2}`} style={{ padding: '0 32px 80px', width: '100%', flex: 1 }}>
+        <div>
+          <h2 className={s3.h2} style={{ fontSize: 36, marginBottom: 18 }}>
+            Re-derive it yourself — <em className={s3.em}>tonight or in ten years.</em>
+          </h2>
+          <div style={{ display: 'grid', gap: 18 }}>
+            <div className={s3.item} style={{ fontSize: 14.5 }}><span className={s3.itemNum}>01</span><span><strong>Open the receipt.</strong> Two transactions with two timestamps: the seal, then the draw — in that order, always.</span></div>
+            <div className={s3.item} style={{ fontSize: 14.5 }}><span className={s3.itemNum}>02</span><span><strong>Check the sealed list.</strong> Every entry, paid and free, fixed at close — nothing added after, by construction.</span></div>
+            <div className={s3.item} style={{ fontSize: 14.5 }}><span className={`${s3.itemNum} ${s3.gold}`}>03</span><span><strong>Re-run the derivation.</strong> Sui&rsquo;s random number against the sealed list lands on the same ticket, every time, for anyone.</span></div>
+          </div>
+          <div style={{ marginTop: 24 }}><Link href="/rules" style={{ fontSize: 15 }}>Read the full mechanism →</Link></div>
+          <p className={s3.body} style={{ color: 'var(--v3-soft)', fontSize: 13.5, marginTop: 24 }}>
+            Nothing on this page depends on ProtocolX being honest: every figure is read from public
+            objects and events on Sui mainnet at render. If this site disappeared tomorrow, none of
+            that would. <a href={OBJ(ORIGINAL_PACKAGE_ID)} target="_blank" rel="noreferrer">The contract</a>
+            {' · '}<a href={OBJ(DEPLOYMENT.platformId)} target="_blank" rel="noreferrer">the platform object</a>.
           </p>
-          <div className="prooflinks">
-            <a className="digest" href={OBJ(DEPLOYMENT.packageId)} target="_blank" rel="noreferrer">
-              <code>The contract</code>
-            </a>
-            <a className="digest" href={OBJ(DEPLOYMENT.platformId)} target="_blank" rel="noreferrer">
-              <code>The platform object</code>
-            </a>
+        </div>
+        {latest && (
+          <div className={s3.panel} style={{ padding: '32px 36px' }}>
+            <div className={s3.receiptCard} style={{ padding: 24, fontSize: 12.5, lineHeight: 2 }}>
+              <div className={s3.sealBar} style={{ top: -7, width: '28%' }} />
+              <div className={s3.mono} style={{ color: 'var(--v3-mint)', letterSpacing: '0.16em', fontSize: 11, marginBottom: 10 }}>
+                RECEIPT · {latest.id.slice(0, 6)}…{latest.id.slice(-4)}
+              </div>
+              <div className={s3.mono} style={{ color: 'var(--v3-soft)' }}>
+                <div>seal_tx&nbsp;· {stamp(latestS?.sealedAtMs) ?? 'not read this time'} · <span className={s3.gold}>list fixed{latestS?.ticketsInDraw != null ? ` · n=${latestS.ticketsInDraw.toLocaleString()}` : ''}</span></div>
+                <div>draw_tx&nbsp;· {stamp(latestS?.drawnAtMs) ?? 'not read this time'} · random → <span className={s3.ink}>{winningNumber(latest, latestS) ?? '—'}</span></div>
+                {latest.winner && <div>winner&nbsp;&nbsp;· <span className={s3.gold}>{latest.winner.slice(0, 8)}…{latest.winner.slice(-4)}</span></div>}
+                <div>payout&nbsp;&nbsp;· {latest.prize} · <span className={s3.green}>settled ✓</span></div>
+                <div style={{ borderTop: '1px dashed var(--v3-soft-line)', marginTop: 8, paddingTop: 8, color: 'var(--v3-mint)' }}>derivation reproducible · forever</div>
+              </div>
+              <div className={s3.sealBar} style={{ bottom: -7, width: '28%' }} />
+            </div>
+            <div className={s3.receiptCaption}>READ FROM SUI MAINNET · NOT OUR RECORDS</div>
           </div>
-        </section>
+        )}
+      </section>
 
-        <section className="panel orgpitch">
-          <div className="orgpitch-copy">
-            <p className="label">For competition organisers</p>
-            <h2>This page is what your entrants would be able to check.</h2>
-            <p>
-              You stay the promoter and keep your customer. The part that costs you arguments —
-              proving the draw was fair — becomes a transaction anyone can re-derive, including the
-              entrant who thinks you rigged it.
-            </p>
-          </div>
-          <div className="herocta orgcta">
-            <a className="go" href="/for-organisers">How it works for organisers</a>
-            <a className="go ghost" href="/rules">Read the draw rules</a>
-          </div>
-        </section>
-
-        <SiteFooter />
       </main>
-    </>
+      <V3Footer lastSettlement={latest?.title ?? null} />
+    </div>
   );
 }
