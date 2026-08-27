@@ -119,7 +119,10 @@ function NextCard() {
 function YoursCard() {
   return (
     <div className={`${s.compCard} ${s.compCardCta}`}>
-      <div className={s.display} style={{ fontStyle: 'italic', fontSize: 54, color: 'var(--v3-edge)', marginBottom: 10 }}>X</div>
+      <svg viewBox="0 0 512 512" width="54" height="54" aria-hidden="true" style={{ marginBottom: 10, opacity: 0.75 }}>
+        <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-edge)" strokeWidth="36" />
+        <circle cx="256" cy="256" r="76" fill="var(--v3-gold-edge)" />
+      </svg>
       <div className={s.compTitle} style={{ fontSize: 24, marginBottom: 8 }}>Yours goes here.</div>
       <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--v3-soft)', margin: '0 0 20px', maxWidth: '30ch' }}>
         Bring the prize and the audience — the contract does the careful part.

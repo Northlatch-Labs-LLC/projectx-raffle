@@ -2,7 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
+import { IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 import { Providers } from './providers';
 import { SITE_ORIGIN } from './site';
 import './globals.css';
@@ -10,11 +10,11 @@ import './weir-skin.css';
 
 // The brand type stack, sitewide. The CSS variable names predate the identity and are referenced
 // 34 times in globals.css, so the families change under the names rather than the names changing:
-// --font-roboto carries the body face (Instrument Sans), --font-display the headings (Fraunces),
+// --font-roboto carries the body face (Instrument Sans), --font-display the headings (Instrument Sans semibold),
 // --font-mono every figure (IBM Plex Mono) — so the routes still wearing the old chrome at least
 // speak in the brand's voice until they are ported.
 const roboto = Instrument_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-roboto', display: 'swap' });
-const display = Fraunces({ subsets: ['latin'], axes: ['opsz'], variable: '--font-display', display: 'swap' });
+const display = Instrument_Sans({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 const SITE = SITE_ORIGIN;

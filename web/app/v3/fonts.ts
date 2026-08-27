@@ -1,19 +1,18 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
-import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
+import { IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 
 /**
- * The v3 type system, decided jointly by the design and UX desks on 2026-08-27 after the Owner
- * rejected all-sans display: Fraunces carries display sizes (the promise voice — engraved-serif
- * authority against the teal night), Instrument Sans keeps body and UI (its small-size dark-mode
- * legibility was never the complaint), and IBM Plex Mono remains the data voice for everything
- * that lives on chain. Each face sits behind one CSS variable, so replacing any of them is a
- * one-line change here and nowhere else.
+ * The v3 type system, per the Owner's ruling of 2026-08-27: display is SANS — Instrument Sans
+ * semibold, exactly as the Brand Assets comp specifies — the serif direction is dead ("do not
+ * build a newsletter"). Instrument Sans carries body and UI; IBM Plex Mono remains the voice of
+ * the chain. Each face sits behind one CSS variable, so replacing any of them is a one-line
+ * change here and nowhere else.
  */
-export const display = Fraunces({
+export const display = Instrument_Sans({
   subsets: ['latin'],
+  weight: ['600', '700'],
   style: ['normal', 'italic'],
-  axes: ['opsz', 'SOFT', 'WONK'],
   variable: '--v3-display',
 });
 

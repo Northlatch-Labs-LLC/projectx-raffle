@@ -2,6 +2,7 @@
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import Link from 'next/link';
 import { ORIGINAL_PACKAGE_ID } from '../chain/deployments';
+import { V3EmblemBorder } from './Emblem';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { WalletButton } from '../components/WalletButton';
 import s from '../v3.module.css';
@@ -22,11 +23,10 @@ export const CONTRACT_SHORT = '0x44a9…0a6a';
 export type V3Tab = 'competitions' | 'results' | 'rules' | 'organiser' | null;
 
 /**
- * The Draw Vault — the mark from Brand Assets v1, rendered inline so the two sanctioned
- * colourways (dark: mint/gold, light: the brand file's deeper pair) ride the theme tokens with
- * no second request. The brand's own rule says below 32px only the simplified mark may appear —
- * vault + winner, no seal bar, no entrant dots (the 16px favicon already obeys it) — so the nav,
- * which renders at 26px, defaults to the simplified geometry; pass `full` only at 32px and up.
+ * The Draw Vault static mark. The LOGO — per the Owner's ruling of 2026-08-27 — is the
+ * address-border emblem (V3EmblemBorder), which the nav and footer carry; this static mark
+ * remains for surfaces that cannot render a text ring (Satori-drawn social cards, tiny icons:
+ * `full` from 32px up, simplified vault-plus-winner below).
  */
 export function V3BrandMark({ full = false }: { full?: boolean }) {
   return (
@@ -51,7 +51,7 @@ export function V3Nav({ active = null }: { active?: V3Tab }) {
   return (
     <nav className={s.nav}>
       <a className={s.skip} href="#main">Skip to content</a>
-      <Link className={s.navBrand} href="/"><V3BrandMark /><span>protocol<em>x</em><sup>raffle · on sui</sup></span></Link>
+      <Link className={s.navBrand} href="/"><V3EmblemBorder size={34} /><span>protocol<em>x</em><sup>raffle · on sui</sup></span></Link>
       {/* CSS-only disclosure: the checkbox precedes the links and the burger label so the
           checked state can drive both through sibling selectors — no client JS in the nav.
           The checkbox is visually hidden but keeps its place in the tab order, so keyboard
@@ -120,7 +120,7 @@ export function V3Footer({ lastSettlement }: { lastSettlement: string | null }) 
       </div>
       <div className={s.footCols}>
         <div className={s.footBrandCol}>
-          <div className={s.navBrand} style={{ fontSize: 20, marginBottom: 10 }}><V3BrandMark /><span>protocol<em>x</em><sup>raffle · on sui</sup></span></div>
+          <div className={s.navBrand} style={{ fontSize: 20, marginBottom: 10 }}><V3EmblemBorder size={40} /><span>protocol<em>x</em><sup>raffle · on sui</sup></span></div>
           <p className={s.bText} style={{ maxWidth: '38ch' }}>Draw infrastructure for competition organisers. The winner is chosen on chain, in public, from a list sealed before the draw begins.</p>
         </div>
         <div className={s.footCol}>
