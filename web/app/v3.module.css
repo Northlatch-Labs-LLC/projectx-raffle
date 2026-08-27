@@ -61,6 +61,17 @@
      so the mark gets dedicated tokens rather than borrowing the UI accents. */
   --v3-brand-vault: #6be8d8;
   --v3-brand-seal: #e8c476;
+  /* The Weir effects, poured (Owner-directed 2026-08-27): the owned-clause gradient
+     stops, the bloom, and the aurora intensities. Sand is Weir's warm neutral — not
+     Seal Gold, so the gold doctrine stays clean. */
+  --v3-grad-a: #6be8d8;
+  --v3-grad-b: #7fd8dd;
+  --v3-grad-c: #d9c9a3;
+  --v3-glow-rgb: 107, 232, 216;
+  --v3-bloom: 0.3;
+  --v3-aurora: #4a9ec4;
+  --v3-aurora-a: 0.2;
+  --v3-aurora-b: 0.14;
 }
 
 
@@ -117,9 +128,18 @@
   /* protocolx-mark-light.svg, exactly — the brand file's light-surface colourway. */
   --v3-brand-vault: #0f6f63;
   --v3-brand-seal: #b9873c;
+  --v3-grad-a: #087263;
+  --v3-grad-b: #0f6f7b;
+  --v3-grad-c: #7c6528;
+  --v3-glow-rgb: 8, 114, 99;
+  --v3-bloom: 0.22;
+  --v3-aurora: #8fc3dc;
+  --v3-aurora-a: 0.14;
+  --v3-aurora-b: 0.1;
 }
 
 .page {
+  isolation: isolate;
   min-height: 100vh;
   background: radial-gradient(1200px 600px at 70% -10%, var(--v3-glow), transparent 60%), var(--v3-bg);
   color: var(--v3-ink);
@@ -139,6 +159,15 @@
 .h1 { font-size: clamp(38px, 5.5vw, 64px); line-height: 1.02; margin: 0 0 22px; }
 .h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.08; margin: 0 0 40px; }
 .em { color: var(--v3-mint); font-style: italic; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .em {
+    background: linear-gradient(96deg, var(--v3-grad-a), var(--v3-grad-b), var(--v3-grad-c));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px rgba(var(--v3-glow-rgb), var(--v3-bloom)));
+  }
+}
 .body { font-size: 16px; line-height: 1.65; color: var(--v3-body); text-wrap: pretty; }
 .soft { color: var(--v3-soft); }
 
@@ -146,6 +175,17 @@
 .btn:hover, .page a.btn:hover { background: var(--v3-mint-2); color: var(--v3-bg); }
 .btnGhost, .page a.btnGhost { display: inline-block; font-weight: 500; font-size: 15px; color: var(--v3-ink); border: 1px solid var(--v3-ghost); border-radius: 8px; padding: 12px 24px; }
 .btnGhost:hover, .page a.btnGhost:hover { border-color: var(--v3-mint); color: var(--v3-mint); }
+
+/* The aurora — the illuminated, animated ground from Weir: two blurred radial blobs
+   drifting on long alternate loops behind everything, in front of the page ground
+   (the page isolates its stacking context so z-index -1 sits between the two).
+   Killed by the global reduced-motion rule like every other animation. */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; }
+.aurora i:first-child { top: -16rem; left: -10%; width: 30rem; height: 30rem; opacity: var(--v3-aurora-a); background: radial-gradient(circle, var(--v3-mint), transparent 66%); animation: auroraA 22s ease-in-out infinite alternate; }
+.aurora i:last-child { top: 8rem; right: -14%; width: 26rem; height: 26rem; opacity: var(--v3-aurora-b); background: radial-gradient(circle, var(--v3-aurora), transparent 66%); animation: auroraB 30s ease-in-out infinite alternate; }
+@keyframes auroraA { from { transform: translate3d(-6%, -3%, 0) scale(1); } to { transform: translate3d(8%, 6%, 0) scale(1.18); } }
+@keyframes auroraB { from { transform: translate3d(5%, 8%, 0) scale(1.12); } to { transform: translate3d(-8%, -5%, 0) scale(0.94); } }
 
 /* Skip link — first focusable element; visible only while focused. */
 .skip { position: absolute; left: -9999px; top: 0; z-index: 100; }
@@ -157,9 +197,21 @@
 .brandMark { display: block; width: 26px; height: 26px; flex-shrink: 0; }
 .navBrand > svg { display: block; flex-shrink: 0; }
 .navBrand em { color: var(--v3-mint); }
+.navWord { font-weight: 700; letter-spacing: -0.055em; color: var(--v3-ink); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .navWord {
+    background: linear-gradient(96deg, var(--v3-ink), var(--v3-mint), var(--v3-grad-b));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(var(--v3-glow-rgb), var(--v3-bloom)));
+  }
+  .navWord em { color: transparent; }
+}
 .navBrand sup { font-family: var(--v3-mono), monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--v3-soft); margin-left: 6px; white-space: nowrap; }
 .navLinks { display: flex; gap: 26px; font-size: 14px; flex: 1; }
-.navLinks a { color: var(--v3-bright); }
+.navLinks a { color: var(--v3-bright); transition: color 0.18s ease; }
+.navLinks a:hover { color: var(--v3-mint); }
 .pill { display: inline-flex; align-items: center; gap: 7px; font-family: var(--v3-mono), monospace; font-size: 12px; color: var(--v3-soft); border: 1px solid var(--v3-line-3); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--v3-mint); animation: blink 2.4s infinite; }
 .dotGold { width: 7px; height: 7px; border-radius: 50%; background: var(--v3-gold); animation: blink 2s infinite; }
