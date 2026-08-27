@@ -32,7 +32,7 @@ export default function NotFound() {
             <h1 className={s.h1} style={{ fontSize: 'clamp(32px, 4.5vw, 50px)', margin: '0 0 14px' }}>
               That page is <em className={s.em}>not here.</em>
             </h1>
-            <p className={s.body} style={{ margin: '0 0 26px', maxWidth: '52ch' }}>
+            <p className={s.body} style={{ margin: '0 auto 26px', maxWidth: '52ch' }}>
               The link may be old, or it may never have existed. No competition, entry or prize is
               affected by this — it is only a missing page.
             </p>

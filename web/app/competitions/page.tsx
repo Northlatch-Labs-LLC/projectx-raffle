@@ -130,7 +130,7 @@ function YoursCard() {
         <circle cx="256" cy="256" r="54" fill="none" stroke="var(--v3-edge-2)" strokeWidth="8" strokeDasharray="14 10" />
       </svg>
       <div className={s.compTitle} style={{ fontSize: 24, marginBottom: 8 }}>Yours goes here.</div>
-      <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--v3-soft)', margin: '0 0 20px', maxWidth: '30ch' }}>
+      <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--v3-soft)', margin: '0 auto 20px', maxWidth: '30ch' }}>
         Bring the prize and the audience — the contract does the careful part.
       </p>
       <Link className={s.btn} style={{ padding: '11px 20px', fontSize: 14 }} href="/for-organisers">Create your competition</Link>

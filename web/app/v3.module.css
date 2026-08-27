@@ -11,6 +11,12 @@
 
 /* The v3 palette — literals are definitions here and uses everywhere else. */
 :root .page {
+  /* Fluid frame (Owner-directed 2026-08-27 late): the site flows with the viewport
+     instead of pinning to a fixed column — a website, not a receipt. */
+  --v3-wide: min(1560px, 94vw);
+  --v3-gutter: clamp(20px, 4vw, 64px);
+  --v3-r: 16px;
+  --v3-r-btn: 10px;
   --v3-bg: #04161d;
   --v3-panel: #06202b;
   --v3-raise: rgba(8, 36, 48, 0.5);
@@ -150,14 +156,14 @@
 .page a:hover { color: var(--v3-mint-2); }
 .mono { font-family: var(--v3-mono), 'IBM Plex Mono', monospace; }
 
-.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 32px; }
-.kicker { font-family: var(--v3-mono), monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--v3-mint); margin: 0 0 14px; }
+.wrap { max-width: var(--v3-wide); margin: 0 auto; padding-inline: var(--v3-gutter); }
+.kicker { font-family: var(--v3-mono), monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--v3-mint); margin: 0 0 14px; text-align: center; }
 .h1, .h2, .display {
   font-family: var(--v3-display), 'Instrument Sans', sans-serif;
   font-weight: 600; letter-spacing: -0.02em;
 }
-.h1 { font-size: clamp(38px, 5.5vw, 64px); line-height: 1.02; margin: 0 0 22px; }
-.h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.08; margin: 0 0 40px; }
+.h1 { font-size: clamp(38px, 5.5vw, 64px); line-height: 1.02; margin: 0 auto 22px; text-align: center; text-wrap: balance; }
+.h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.08; margin: 0 auto 40px; text-align: center; text-wrap: balance; }
 .em { color: var(--v3-mint); font-style: italic; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .em {
@@ -168,13 +174,19 @@
     filter: drop-shadow(0 0 26px rgba(var(--v3-glow-rgb), var(--v3-bloom)));
   }
 }
-.body { font-size: 16px; line-height: 1.65; color: var(--v3-body); text-wrap: pretty; }
+.body { font-size: 16px; line-height: 1.65; color: var(--v3-body); text-wrap: pretty; margin-inline: auto; }
 .soft { color: var(--v3-soft); }
 
-.btn, .page a.btn { display: inline-block; font-weight: 600; font-size: 15px; color: var(--v3-bg); background: var(--v3-mint); border: none; border-radius: 8px; padding: 13px 24px; cursor: pointer; }
+.btn, .page a.btn { display: inline-block; font-weight: 600; font-size: 15px; color: var(--v3-bg); background: var(--v3-mint); border: none; border-radius: var(--v3-r-btn); padding: 13px 24px; cursor: pointer; }
 .btn:hover, .page a.btn:hover { background: var(--v3-mint-2); color: var(--v3-bg); }
-.btnGhost, .page a.btnGhost { display: inline-block; font-weight: 500; font-size: 15px; color: var(--v3-ink); border: 1px solid var(--v3-ghost); border-radius: 8px; padding: 12px 24px; }
+.btnGhost, .page a.btnGhost { display: inline-block; font-weight: 500; font-size: 15px; color: var(--v3-ink); border: 1px solid var(--v3-ghost); border-radius: var(--v3-r-btn); padding: 12px 24px; }
 .btnGhost:hover, .page a.btnGhost:hover { border-color: var(--v3-mint); color: var(--v3-mint); }
+
+
+/* Centered sections, left-ruled content: records, cards and terminals keep their own
+   alignment inside the centered frame — a title centers, a ledger never does. */
+.terminal, .cardBody, .compCard, .receiptCard, .resultsBox, .invRow, .prose,
+.footCols, .item, .bCard, .gband, .stat { text-align: left; }
 
 /* The aurora — the illuminated, animated ground from Weir: two blurred radial blobs
    drifting on long alternate loops behind everything, in front of the page ground
@@ -192,7 +204,7 @@
 .skip:focus { left: 12px; top: 12px; background: var(--v3-mint); color: var(--v3-bg); padding: 10px 16px; border-radius: 8px; font-weight: 600; }
 
 /* nav */
-.nav { display: flex; align-items: center; gap: 32px; max-width: 1200px; margin: 0 auto; padding: 22px 32px; }
+.nav { display: flex; align-items: center; gap: 32px; max-width: var(--v3-wide); margin: 0 auto; padding: 22px 32px; }
 .navBrand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 23px; color: var(--v3-ink); letter-spacing: 0.01em; }
 .brandMark { display: block; width: 26px; height: 26px; flex-shrink: 0; }
 .navBrand > svg { display: block; flex-shrink: 0; }
@@ -222,14 +234,14 @@
 .sourceRow a:hover { color: var(--v3-mint); }
 
 .navLinks a.navActive { color: var(--v3-ink); border-bottom: 1px solid var(--v3-mint); padding-bottom: 2px; }
-.crumbs { max-width: 1200px; margin: 0 auto; padding: 6px 32px 0; font-family: var(--v3-mono), monospace; font-size: 11px; color: var(--v3-soft); display: flex; gap: 8px; align-items: center; }
+.crumbs { max-width: var(--v3-wide); margin: 0 auto; padding: 6px 32px 0; font-family: var(--v3-mono), monospace; font-size: 11px; color: var(--v3-soft); display: flex; gap: 8px; align-items: center; }
 .crumbs a { color: var(--v3-soft); }
 .crumbSep { opacity: 0.5; }
 .crumbHere { color: var(--v3-ink); }
 
 /* competitions page cards */
 .compGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-.compCard { position: relative; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; background: var(--v3-raise); border: 1px solid var(--v3-line); }
+.compCard { position: relative; border-radius: var(--v3-r); padding: 26px; display: flex; flex-direction: column; background: var(--v3-raise); border: 1px solid var(--v3-line); }
 .compCardLive { background: linear-gradient(175deg, var(--v3-mint-tint), var(--v3-panel) 70%); border: 1px solid var(--v3-edge); box-shadow: 0 0 50px var(--v3-y-glow); }
 .compCardNext { border: 1px solid var(--v3-y-goldline); overflow: hidden; }
 .compCardCta { border: 1px dashed var(--v3-edge); background: var(--v3-y-ctabg); align-items: center; justify-content: center; text-align: center; }
@@ -243,7 +255,7 @@
 .filterOff { font-family: var(--v3-mono), monospace; font-size: 12px; color: var(--v3-soft); border: 1px solid var(--v3-y-pill); border-radius: 999px; padding: 6px 16px; }
 
 /* results page */
-.resultsBox { border: 1px solid var(--v3-line-2); border-radius: 14px; overflow: hidden; background: var(--v3-y-rows); }
+.resultsBox { border: 1px solid var(--v3-line-2); border-radius: var(--v3-r); overflow: hidden; background: var(--v3-y-rows); }
 .resultsHead, .resultsRow { display: grid; grid-template-columns: 2.2fr 1.2fr 0.8fr 1.4fr 1fr 0.9fr; gap: 16px; padding: 14px 24px; align-items: center; }
 .resultsHead { border-bottom: 1px solid var(--v3-line); font-family: var(--v3-mono), monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--v3-soft); }
 .resultsRow { padding-block: 20px; font-size: 14px; background: linear-gradient(90deg, var(--v3-y-hl), transparent 40%); }
@@ -251,7 +263,7 @@
 .resultsNote { padding: 16px 24px; border-top: 1px dashed var(--v3-y-dash); font-family: var(--v3-mono), monospace; font-size: 12px; color: var(--v3-soft); display: flex; align-items: center; gap: 10px; }
 
 /* rules page */
-.invRow { display: flex; gap: 22px; align-items: center; background: var(--v3-raise); border: 1px solid var(--v3-line); border-radius: 14px; padding: 22px 26px; }
+.invRow { display: flex; gap: 22px; align-items: center; background: var(--v3-raise); border: 1px solid var(--v3-line); border-radius: var(--v3-r); padding: 22px 26px; }
 .invNum { font-family: var(--v3-mono), monospace; font-size: 13px; flex-shrink: 0; }
 .invMark { margin-left: auto; flex-shrink: 0; }
 .prose { max-width: 72ch; }
@@ -262,8 +274,8 @@
 .prose code { font-family: var(--v3-mono), monospace; font-size: 0.9em; color: var(--v3-mint); }
 
 /* hero */
-.hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 52px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 60px 32px 72px; }
-.heroPanel { position: relative; border-radius: 16px; overflow: hidden; background: radial-gradient(70% 90% at 50% 40%, var(--v3-mint-tint), transparent 70%), var(--v3-panel); border: 1px solid var(--v3-line-2); padding: 34px 30px; }
+.hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 52px; align-items: center; text-align: center; max-width: var(--v3-wide); margin: 0 auto; padding: 60px 32px 72px; }
+.heroPanel { position: relative; border-radius: var(--v3-r); overflow: hidden; background: radial-gradient(70% 90% at 50% 40%, var(--v3-mint-tint), transparent 70%), var(--v3-panel); border: 1px solid var(--v3-line-2); padding: 34px 30px; }
 .chip1, .chip2, .chip3 { position: absolute; border-radius: 10px; opacity: 0.55; }
 .chip1 { left: 5%; top: 10%; width: 13%; height: 16%; background: linear-gradient(160deg, var(--v3-mint-tint-2), var(--v3-panel)); border: 1px solid var(--v3-line-3); animation: pgFloat 8s ease-in-out infinite; }
 .chip2 { right: 5%; top: 66%; width: 14%; height: 15%; background: linear-gradient(200deg, var(--v3-gold-tint), var(--v3-panel)); border: 1px solid var(--v3-gold-edge); animation: pgFloat2 9s ease-in-out infinite; }
@@ -292,7 +304,7 @@
 .ink { color: var(--v3-ink); } .mint { color: var(--v3-mint); } .gold { color: var(--v3-gold); } .green { color: var(--v3-green); }
 
 /* escrow diagram */
-.panel { position: relative; border-radius: 16px; overflow: hidden; background: radial-gradient(50% 70% at 50% 45%, var(--v3-glow), transparent 70%), var(--v3-panel); border: 1px solid var(--v3-line-2); }
+.panel { position: relative; border-radius: var(--v3-r); overflow: hidden; background: radial-gradient(50% 70% at 50% 45%, var(--v3-glow), transparent 70%), var(--v3-panel); border: 1px solid var(--v3-line-2); }
 .escrowPanel { padding: 52px 44px 44px; margin-bottom: 28px; }
 .escrowTrack { position: absolute; left: 10%; right: 10%; top: 100px; height: 2px; background: repeating-linear-gradient(90deg, var(--v3-soft-line) 0 8px, transparent 8px 16px); }
 .coin { position: absolute; top: 94px; width: 14px; height: 14px; border-radius: 50%; animation: coinGo 9s ease-in-out infinite; box-shadow: 0 0 14px var(--v3-x7); }
@@ -300,7 +312,7 @@
 .node { text-align: center; width: 190px; }
 .nodeIcon { width: 64px; height: 64px; margin: 0 auto 14px; border: 1.5px solid var(--v3-ghost); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--v3-raise-3); }
 .nodeIconGold { border-color: var(--v3-gold); box-shadow: 0 0 26px var(--v3-x8); }
-.vault { position: relative; width: 82px; height: 82px; margin: -8px auto 14px; border: 1.5px solid var(--v3-mint); border-radius: 14px; display: flex; align-items: center; justify-content: center; background: linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel)); animation: vaultPulse 3s infinite; }
+.vault { position: relative; width: 82px; height: 82px; margin: -8px auto 14px; border: 1.5px solid var(--v3-mint); border-radius: var(--v3-r); display: flex; align-items: center; justify-content: center; background: linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel)); animation: vaultPulse 3s infinite; }
 .vaultX { font-weight: 600; font-style: italic; font-size: 34px; color: var(--v3-mint); opacity: 0.85; }
 .vaultDot { position: absolute; right: -5px; bottom: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--v3-green); box-shadow: 0 0 12px var(--v3-green); animation: pgPulse 3s infinite; }
 .nodeName { font-weight: 600; font-size: 15px; }
@@ -308,7 +320,7 @@
 
 /* how-a-draw cards */
 .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card { background: var(--v3-raise); border: 1px solid var(--v3-line); border-radius: 14px; overflow: hidden; }
+.card { background: var(--v3-raise); border: 1px solid var(--v3-line); border-radius: var(--v3-r); overflow: hidden; }
 .cardArt { position: relative; height: 120px; background: radial-gradient(60% 90% at 50% 30%, var(--v3-mint-tint), transparent 70%), var(--v3-panel); border-bottom: 1px solid var(--v3-line); }
 .cardArtGold { background: radial-gradient(60% 90% at 50% 30%, var(--v3-gold-tint), transparent 70%), var(--v3-panel); }
 .cardBody { padding: 22px 26px 26px; }
@@ -324,7 +336,7 @@
 /* numbered promise rows (ported from the retired pg module onto v3 tokens) */
 .item { display: flex; gap: 14px; line-height: 1.55; }
 .itemNum { font-family: var(--v3-mono), monospace; font-size: 12px; padding-top: 3px; color: var(--v3-mint); flex-shrink: 0; }
-.receiptCard { position: relative; background: linear-gradient(175deg, var(--v3-mint-tint), var(--v3-panel) 75%); border: 1px solid var(--v3-edge-2); border-radius: 14px; overflow: hidden; box-shadow: 0 0 70px var(--v3-x2); animation: pgFloat 7.4s ease-in-out infinite; }
+.receiptCard { position: relative; background: linear-gradient(175deg, var(--v3-mint-tint), var(--v3-panel) 75%); border: 1px solid var(--v3-edge-2); border-radius: var(--v3-r); overflow: hidden; box-shadow: 0 0 70px var(--v3-x2); animation: pgFloat 7.4s ease-in-out infinite; }
 .receiptWatermark { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); font-weight: 600; font-style: italic; font-size: 120px; color: var(--v3-mint-tint); pointer-events: none; }
 .receiptHead { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--v3-line-2); }
 .receiptK { font-family: var(--v3-mono), monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--v3-soft); }
@@ -354,7 +366,7 @@
 
 /* organiser benefits */
 .cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.bCard { background: var(--v3-raise); border: 1px solid var(--v3-line); border-radius: 14px; padding: 24px; }
+.bCard { background: var(--v3-raise); border: 1px solid var(--v3-line); border-radius: var(--v3-r); padding: 24px; }
 .bIcon { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--v3-edge); background: linear-gradient(175deg, var(--v3-mint-tint-2), transparent); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
 .bIconGold { border-color: var(--v3-gold-edge); background: linear-gradient(175deg, var(--v3-gold-tint), transparent); }
 .bIconGreen { border-color: var(--v3-green); background: linear-gradient(175deg, var(--v3-x10), transparent); }
@@ -362,30 +374,30 @@
 .bText { font-size: 13.5px; line-height: 1.6; color: var(--v3-soft); margin: 0; }
 
 /* for-organisers split */
-.orgArt { position: relative; border-radius: 14px; overflow: hidden; background: var(--v3-panel); border: 1px solid var(--v3-line-2); height: 150px; }
+.orgArt { position: relative; border-radius: var(--v3-r); overflow: hidden; background: var(--v3-panel); border: 1px solid var(--v3-line-2); height: 150px; }
 .orgBeam { position: absolute; left: 26%; right: 26%; top: 44%; height: 2px; background: linear-gradient(90deg, var(--v3-gold), var(--v3-mint)); box-shadow: 0 0 16px var(--v3-x6); animation: pgBeam 3.2s ease-in-out infinite; }
 .orgTag { position: absolute; bottom: 10%; font-family: var(--v3-mono), monospace; font-size: 10px; letter-spacing: 0.16em; }
-.feeCard { background: var(--v3-raise); border: 1px solid var(--v3-line); border-radius: 14px; padding: 24px 26px; display: flex; gap: 18px; align-items: center; }
+.feeCard { background: var(--v3-raise); border: 1px solid var(--v3-line); border-radius: var(--v3-r); padding: 24px 26px; display: flex; gap: 18px; align-items: center; }
 .feeNum { font-weight: 600; font-size: 38px; color: var(--v3-mint); font-variant-numeric: tabular-nums; }
 .feeText { font-size: 14px; color: var(--v3-soft); line-height: 1.5; }
 
 /* built-on strip + footer */
 .stack { border-top: 1px solid var(--v3-line); }
-.stackRow { max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; justify-content: center; font-family: var(--v3-mono), monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--v3-soft); }
+.stackRow { max-width: var(--v3-wide); margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; justify-content: center; font-family: var(--v3-mono), monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--v3-soft); }
 .stackLabel { font-size: 10px; letter-spacing: 0.18em; color: var(--v3-mint); }
 .stackChip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--v3-line-3); border-radius: 8px; padding: 6px 12px; color: var(--v3-bright); font-size: 12.5px; font-family: var(--v3-sans), sans-serif; letter-spacing: 0; }
 .stackChip:hover { border-color: var(--v3-mint); color: var(--v3-ink); }
 .stackKey { font-family: var(--v3-mono), monospace; font-size: 10px; color: var(--v3-mint); background: var(--v3-mint-tint); border-radius: 4px; padding: 2px 6px; }
 
 .footer { border-top: 1px solid var(--v3-line-3); background: linear-gradient(180deg, var(--v3-raise), transparent 70%); }
-.footLive { max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; border-bottom: 1px solid var(--v3-line); font-family: var(--v3-mono), monospace; font-size: 11.5px; color: var(--v3-soft); }
+.footLive { max-width: var(--v3-wide); margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; border-bottom: 1px solid var(--v3-line); font-family: var(--v3-mono), monospace; font-size: 11.5px; color: var(--v3-soft); }
 .footLiveTag { display: inline-flex; align-items: center; gap: 8px; color: var(--v3-mint); letter-spacing: 0.16em; }
-.footCols { max-width: 1200px; margin: 0 auto; padding: 44px 32px 30px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; }
+.footCols { max-width: var(--v3-wide); margin: 0 auto; padding: 44px 32px 30px; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-start; }
 .footBrandCol { flex: 1 1 280px; min-width: 240px; }
 .footCol { flex: 1 1 150px; display: grid; gap: 10px; align-content: start; font-size: 13.5px; }
 .footCol a { color: var(--v3-bright); }
 .footColHead { font-weight: 600; font-size: 13.5px; color: var(--v3-ink); }
-.footLegal { max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 12px; color: var(--v3-soft); }
+.footLegal { max-width: var(--v3-wide); margin: 0 auto; padding: 0 32px 40px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font-size: 12px; color: var(--v3-soft); }
 .footLegal a { color: var(--v3-soft); }
 .spacer { flex: 1; }
 

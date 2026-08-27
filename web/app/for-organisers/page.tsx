@@ -197,7 +197,7 @@ export default async function ForOrganisersPage() {
       <section className={s.wrap} style={{ paddingBlock: 8 }}>
         <div className={s.panel} style={{ padding: '34px 40px' }}>
           <p className={s.kicker} style={{ marginBottom: 14 }}>What your entrants need</p>
-          <p className={s.body} style={{ margin: '0 0 14px', maxWidth: '72ch' }}>
+          <p className={s.body} style={{ margin: '0 auto 14px', maxWidth: '72ch' }}>
             Entries are paid in SUI, the coin of the chain the draw runs on, from a Sui wallet —
             so a first-time entrant needs three things: a wallet app, a little SUI from an
             exchange, and the answer to your competition&rsquo;s question. Wallets are free and

@@ -52,7 +52,7 @@ export default function RulesPage() {
             <h1 className={s3.h1} style={{ fontSize: 'clamp(34px, 4.3vw, 52px)', marginBottom: 18 }}>
               Rules are written <em className={s3.em}>per competition.</em>
             </h1>
-            <p className={s3.body} style={{ margin: '0 0 26px', maxWidth: '56ch' }}>
+            <p className={s3.body} style={{ margin: '0 auto 26px', maxWidth: '56ch' }}>
               Every competition sets its own price, limits, closing time and free entry routes, so
               its rules are generated from that competition&rsquo;s own settings rather than stated
               once here. Open a competition and follow its rules link.
@@ -142,7 +142,7 @@ export default function RulesPage() {
         <section className={s3.wrap} style={{ padding: '48px 32px 8px' }}>
           <p className={s3.kicker}>Competition rules</p>
           <h1 className={s3.h1} style={{ fontSize: 'clamp(30px, 4vw, 46px)', marginBottom: 14 }}>{spec.title}</h1>
-          <p className={s3.body} style={{ margin: 0, maxWidth: '62ch' }}>
+          <p className={s3.body} style={{ margin: '0 auto', maxWidth: '62ch' }}>
             Promoted by <strong>{spec.organiserLegalName}</strong>. These rules are generated from
             this competition’s own settings, so they cannot describe something the contract does not do.
           </p>
