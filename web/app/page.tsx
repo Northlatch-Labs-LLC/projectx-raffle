@@ -203,10 +203,20 @@ export default async function HomePage() {
         <div className={s.cards3}>
           <div className={s.card}>
             <div className={s.cardArt}>
-              <div style={{ position: 'absolute', left: '12%', right: '12%', top: '64%', height: 2, background: 'linear-gradient(90deg, transparent, var(--v3-edge), transparent)' }} />
-              <div style={{ position: 'absolute', left: '22%', top: '44%', width: '12%', height: '26%', borderRadius: 4, background: 'var(--v3-edge-2)', animation: 'none' }} className={s.chip1} />
-              <div style={{ position: 'absolute', left: '40%', top: '44%', width: '12%', height: '26%', borderRadius: 4, background: 'var(--v3-edge-2)' }} className={s.chip1} />
-              <div style={{ position: 'absolute', left: '58%', top: '44%', width: '12%', height: '26%', borderRadius: 4, border: '1px dashed var(--v3-edge)', background: 'var(--v3-glow)' }} className={s.chip1} />
+              <svg viewBox="0 0 300 150" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
+                <line x1="28" y1="110" x2="272" y2="110" stroke="var(--v3-edge)" strokeWidth="2" strokeLinecap="round" />
+                {[62, 116, 170].map((x, i) => (
+                  <g key={x} opacity={1 - i * 0.08}>
+                    <rect x={x} y={72} width={44} height={28} rx={6} fill="var(--v3-mint-tint-2)" stroke="var(--v3-edge)" />
+                    <line x1={x + 30} y1={76} x2={x + 30} y2={96} stroke="var(--v3-edge)" strokeWidth="1.5" strokeDasharray="3 3" />
+                    <circle cx={x + 10} cy={86} r={3.5} fill="var(--v3-mint)" />
+                  </g>
+                ))}
+                <g>
+                  <rect x={224} y={54} width={44} height={28} rx={6} fill="var(--v3-glow)" stroke="var(--v3-edge)" strokeDasharray="5 4" transform="rotate(6 246 68)" />
+                  <path d="M246 90 l0 12 m-4 -5 l4 6 l4 -6" stroke="var(--v3-mint)" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
+              </svg>
             </div>
             <div className={s.cardBody}>
               <div className={s.cardHead}><span className={s.cardTitle}>Every entry lands on chain</span><span className={s.cardNum}>01</span></div>
@@ -215,10 +225,15 @@ export default async function HomePage() {
           </div>
           <div className={s.card}>
             <div className={`${s.cardArt} ${s.cardArtGold}`}>
-              <div style={{ position: 'absolute', left: '32%', top: '24%', width: '36%', height: '52%', borderRadius: 8, border: '1px solid var(--v3-edge)', background: 'linear-gradient(175deg, var(--v3-mint-tint), var(--v3-panel))' }} className={s.chip2}>
-                <div style={{ position: 'absolute', inset: '20% 18%', background: 'repeating-linear-gradient(180deg, var(--v3-edge) 0 2px, transparent 2px 9px)', opacity: 0.7 }} />
-              </div>
-              <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 18, height: 18, borderRadius: '50%', background: 'var(--v3-gold)' }} className={s.dotGold} />
+              <svg viewBox="0 0 300 150" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
+                <rect x={100} y={34} width={100} height={92} rx={10} fill="var(--v3-mint-tint)" stroke="var(--v3-edge)" />
+                {[56, 70, 84, 98].map((y) => (
+                  <line key={y} x1={116} y1={y} x2={184} y2={y} stroke="var(--v3-edge)" strokeWidth="2.5" strokeLinecap="round" />
+                ))}
+                <line x1={116} y1={112} x2={156} y2={112} stroke="var(--v3-edge)" strokeWidth="2.5" strokeLinecap="round" opacity={0.6} />
+                {/* the seal bar closes the list over its top edge — the mark's own motif */}
+                <rect x={126} y={26} width={48} height={15} rx={7.5} fill="var(--v3-gold)" />
+              </svg>
             </div>
             <div className={s.cardBody}>
               <div className={s.cardHead}><span className={s.cardTitle}>At close, the list is sealed</span><span className={s.cardNum}>02</span></div>
@@ -227,11 +242,19 @@ export default async function HomePage() {
           </div>
           <div className={s.card}>
             <div className={s.cardArt}>
-              <div className={s.beam} />
-              <div style={{ position: 'absolute', left: '36%', top: '42%', width: '28%', height: '38%', borderRadius: 8, border: '1px solid var(--v3-edge)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel))', display: 'flex', alignItems: 'center', justifyContent: 'center' }} className={s.chip1}>
-                <span className={s.mono} style={{ fontSize: 13, color: 'var(--v3-ink)' }}>147</span>
-                <div style={{ position: 'absolute', right: '8%', bottom: '12%' }} className={s.dotGreen} />
-              </div>
+              <svg viewBox="0 0 300 150" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
+                <defs>
+                  <linearGradient id="pxBeam" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--v3-mint)" stopOpacity="0.55" />
+                    <stop offset="100%" stopColor="var(--v3-mint)" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <polygon points="138,0 162,0 176,62 124,62" fill="url(#pxBeam)" />
+                <rect x={108} y={62} width={84} height={52} rx={9} fill="var(--v3-mint-tint-2)" stroke="var(--v3-edge)" />
+                <text x={150} y={93} textAnchor="middle" fontSize={17} fill="var(--v3-ink)" style={{ fontFamily: "var(--v3-mono), 'IBM Plex Mono', monospace" }}>147</text>
+                <circle cx={183} cy={106} r={5} fill="var(--v3-green)" />
+                <path d="M60 88 q44 44 48 24 M240 88 q-44 44 -48 24" stroke="var(--v3-soft-line)" strokeWidth="1.4" fill="none" strokeDasharray="4 5" />
+              </svg>
             </div>
             <div className={s.cardBody}>
               <div className={s.cardHead}><span className={s.cardTitle}>The chain picks — and pays</span><span className={s.cardNum}>03</span></div>

@@ -60,19 +60,27 @@ export default function RulesPage() {
             <Link className={s3.btn} href="/competitions">See the competitions</Link>
           </div>
           <div className={s3.panel} style={{ aspectRatio: '4/3', position: 'relative', overflow: 'hidden' }}>
-            {(['PRICE', 'CLOSE TIME', 'LIMITS'] as const).map((label, i) => (
-              <div key={label} className={s3.mono} style={{ position: 'absolute', left: '8%', top: `${16 + i * 20}%`, width: '26%', height: '14%', borderRadius: 8, border: '1px solid var(--v3-edge)', background: 'var(--v3-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, letterSpacing: '0.1em', color: 'var(--v3-soft)' }}>{label}</div>
-            ))}
-            <div className={s3.mono} style={{ position: 'absolute', left: '8%', top: '76%', width: '26%', height: '14%', borderRadius: 8, border: '1px solid var(--v3-green)', background: 'rgba(76,187,138,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, letterSpacing: '0.1em', color: 'var(--v3-green)' }}>FREE ROUTE</div>
-            {[23, 43, 63, 83].map((top, i) => (
-              <div key={top} className={s3.beam} style={{ left: '37%', top: `${top}%`, width: '12%', height: 2, background: i === 3 ? 'linear-gradient(90deg, rgba(76,187,138,0.2), var(--v3-green))' : 'linear-gradient(90deg, var(--v3-mint-tint), var(--v3-mint))', animationDelay: `${i * 0.5}s` }} />
-            ))}
-            <div className={s3.chip1} style={{ left: '52%', top: '18%', width: '36%', height: '66%', borderRadius: 12, border: '1px solid var(--v3-edge-2)', background: 'linear-gradient(175deg, var(--v3-mint-tint-2), var(--v3-panel) 75%)', opacity: 1 }}>
-              <div style={{ position: 'absolute', inset: '12% 12%', background: 'repeating-linear-gradient(180deg, var(--v3-edge) 0 2px, transparent 2px 12px)', opacity: 0.4 }} />
-              <div className={s3.display} style={{ position: 'absolute', left: '50%', top: '42%', transform: 'translate(-50%,-50%)', fontStyle: 'italic', fontSize: 44, color: 'var(--v3-edge)' }}>X</div>
-              <div className={s3.mono} style={{ position: 'absolute', left: '50%', bottom: '10%', transform: 'translateX(-50%)', fontSize: 9, letterSpacing: '0.14em', color: 'var(--v3-soft)', whiteSpace: 'nowrap' }}>GENERATED RULES</div>
-            </div>
-            <div className={s3.mono} style={{ position: 'absolute', left: '8%', top: '5%', fontSize: 10, letterSpacing: '0.16em', color: 'var(--v3-soft)', opacity: 0.7 }}>THE COMPETITION&rsquo;S SETTINGS</div>
+            {/* Vector illustration: this competition's settings flow into its generated rules —
+                the document watermarked with the Draw Vault, not a letter. */}
+            <svg viewBox="0 0 400 300" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} aria-hidden="true">
+              <text x={32} y={26} fontSize={10} letterSpacing={2} fill="var(--v3-soft)" opacity={0.8} style={{ fontFamily: "var(--v3-mono), monospace" }}>THE COMPETITION&rsquo;S SETTINGS</text>
+              {(['PRICE', 'CLOSE TIME', 'LIMITS', 'FREE ROUTE'] as const).map((label, i) => (
+                <g key={label}>
+                  <rect x={32} y={48 + i * 58} width={104} height={40} rx={8} fill={i === 3 ? 'var(--v3-mint-tint)' : 'var(--v3-glow)'} stroke="var(--v3-edge)" />
+                  <text x={84} y={72 + i * 58} textAnchor="middle" fontSize={10} letterSpacing={1.2} fill={i === 3 ? 'var(--v3-mint)' : 'var(--v3-soft)'} style={{ fontFamily: "var(--v3-mono), monospace" }}>{label}</text>
+                  <line x1={136} y1={68 + i * 58} x2={196} y2={i === 0 ? 92 : i === 1 ? 130 : i === 2 ? 168 : 206} stroke="var(--v3-edge)" strokeWidth="1.5" strokeDasharray="4 4" />
+                </g>
+              ))}
+              <rect x={200} y={54} width={158} height={200} rx={12} fill="var(--v3-mint-tint)" stroke="var(--v3-edge-2)" />
+              {[84, 106, 128, 150, 172, 194].map((y) => (
+                <line key={y} x1={220} y1={y} x2={338} y2={y} stroke="var(--v3-edge)" strokeWidth="2" strokeLinecap="round" opacity={0.5} />
+              ))}
+              <g opacity={0.85} transform="translate(279 210) scale(0.075) translate(-256 -256)">
+                <rect x="64" y="64" width="384" height="384" rx="92" fill="none" stroke="var(--v3-brand-vault)" strokeWidth="36" />
+                <circle cx="256" cy="256" r="76" fill="var(--v3-brand-seal)" />
+              </g>
+              <text x={279} y={244} textAnchor="middle" fontSize={9} letterSpacing={1.6} fill="var(--v3-soft)" style={{ fontFamily: "var(--v3-mono), monospace" }}>GENERATED RULES</text>
+            </svg>
           </div>
         </section>
 
