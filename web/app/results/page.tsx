@@ -308,7 +308,7 @@ export default async function ResultsPage() {
         <h1 className={s3.h1} style={{ fontSize: 'clamp(34px, 4.5vw, 54px)', marginBottom: 16 }}>
           Every settled draw leaves <em className={s3.em}>a public record.</em>
         </h1>
-        <p className={s3.body} style={{ margin: 0, maxWidth: '62ch' }}>
+        <p className={s3.body} style={{ margin: '0 auto', maxWidth: '62ch' }}>
           {finished === 0
             ? 'None yet. This page shows real draws only — never examples. The first one appears here the moment it settles.'
             : `The sealed list, the number, the winner, the payout — read from Sui mainnet, not from our records. ${finished === 1 ? 'One competition has' : `${finished} competitions have`} settled on this contract: draws and refunds alike, nothing selected, nothing flattering.`}

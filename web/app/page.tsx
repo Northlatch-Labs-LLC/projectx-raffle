@@ -91,13 +91,13 @@ export default async function HomePage() {
         <div>
           <p className={s.kicker} style={{ marginBottom: 18 }}>Verifiable prize competitions</p>
           <h1 className={s.h1}>The raffle that runs <em className={s.em}>in public.</em></h1>
-          <p className={s.body} style={{ fontSize: 18, margin: '0 0 30px', maxWidth: '52ch' }}>
+          <p className={s.body} style={{ fontSize: 18, margin: '0 auto 30px', maxWidth: '52ch' }}>
             Buy a ticket and watch your money the whole way. It sits in a vault everyone can
             see, handled by the contract, never the organiser: at the draw the pot settles
             instantly, and below the minimum every entrant claims a full refund. The prize is
             the organiser&rsquo;s promise — we name them, so you know whose.
           </p>
-          <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
             <a className={s.btn} href="/competitions">See open competitions</a>
             <a className={s.btnGhost} href="#organisers">Run a competition</a>
             <a className={s.btnGhost} href="#how">How a draw works</a>
@@ -410,7 +410,7 @@ export default async function HomePage() {
       <section className={s.wrap} style={{ paddingTop: 88 }}>
         <p className={s.kicker}>The organiser&rsquo;s return</p>
         <h2 className={s.h2} style={{ marginBottom: 12 }}>Transparency isn&rsquo;t a cost. <em className={s.em}>It&rsquo;s the pitch.</em></h2>
-        <p className={s.body} style={{ color: 'var(--v3-soft)', margin: '0 0 36px', maxWidth: '64ch' }}>
+        <p className={s.body} style={{ color: 'var(--v3-soft)', margin: '0 auto 36px', maxWidth: '64ch' }}>
           Every guarantee the contract makes to your entrants comes back to you as something
           easier to sell, easier to defend, and easier to repeat.
         </p>
