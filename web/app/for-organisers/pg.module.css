@@ -1,0 +1,80 @@
+/* Copyright (c) 2026 Northlatch Labs LLC. All rights reserved. */
+/* Built-by: @projectx.sui /|\ · Co-authored-by: Claude */
+
+/* Precision Glass — page-scoped layout for /for-organisers.
+   Implements the approved Claude Design comp ("For Organisers - Precision Glass").
+   The comp is desktop-first inline-styled; this module carries only what inline
+   styles cannot: hover states, responsive collapses, and the type ramp. */
+
+.page {
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 560px at 60% -8%, rgba(126, 162, 236, 0.08), transparent 60%),
+    #0e1726;
+  color: #e9eef4;
+  font-family: var(--pg-sans), 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.page a { color: #7ea2ec; text-decoration: none; }
+.page a:hover { color: #a9c2f4; }
+
+.serif { font-family: var(--pg-serif), 'Newsreader', serif; font-weight: 400; }
+.mono { font-family: var(--pg-mono), 'IBM Plex Mono', monospace; }
+
+.kicker {
+  font-family: var(--pg-mono), monospace;
+  font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: #7ea2ec; margin: 0 0 14px;
+}
+.h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.06; letter-spacing: -0.01em; margin: 0 auto 22px; }
+.h2 { font-size: clamp(28px, 4.5vw, 40px); margin: 0 0 18px; }
+.accent { color: #7ea2ec; font-style: italic; }
+.gold { color: #e0a455; }
+.green { color: #4cbb8a; }
+
+.btnPrimary {
+  display: inline-block; font-weight: 600; font-size: 15px;
+  color: #0e1726; background: #7ea2ec; border: none; border-radius: 8px;
+  padding: 13px 24px; cursor: pointer;
+}
+.btnPrimary:hover { background: #a9c2f4; color: #0e1726; }
+.btnGhost {
+  display: inline-block; font-weight: 500; font-size: 15px;
+  color: #e9eef4; border: 1px solid rgba(233, 238, 244, 0.25);
+  border-radius: 8px; padding: 12px 24px;
+}
+.btnGhost:hover { border-color: #7ea2ec; color: #7ea2ec; }
+
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 32px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.grid2rev { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.grid2even { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.cols5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; text-align: left; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+
+.band {
+  border-top: 1px solid rgba(126, 162, 236, 0.14);
+  border-bottom: 1px solid rgba(126, 162, 236, 0.14);
+  background: rgba(20, 31, 49, 0.5);
+}
+.bandTop { border-top: 1px solid rgba(126, 162, 236, 0.14); background: rgba(20, 31, 49, 0.5); }
+
+.lede { font-size: 18px; line-height: 1.6; color: #b6c3da; margin: 0 auto 32px; max-width: 60ch; text-wrap: pretty; }
+.body { font-size: 16px; line-height: 1.65; color: #b6c3da; margin: 0 0 16px; text-wrap: pretty; }
+.body strong, .item strong { color: #e9eef4; }
+.small { font-size: 13px; line-height: 1.6; color: #8fa1bd; margin: 0; text-wrap: pretty; }
+.item { display: flex; gap: 14px; font-size: 14px; line-height: 1.55; color: #c5d1e6; }
+.itemNum { font-family: var(--pg-mono), monospace; font-size: 12px; padding-top: 3px; color: #7ea2ec; }
+
+.slotFrame { border-radius: 16px; overflow: hidden; background: rgba(20, 31, 49, 0.55); border: 1px solid rgba(126, 162, 236, 0.14); }
+.slotFrame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slotPlaceholder { width: 100%; height: 100%; display: grid; place-items: center; padding: 24px; }
+.slotPlaceholder svg { max-width: 88%; max-height: 88%; }
+
+@media (max-width: 900px) {
+  .grid2, .grid2rev, .grid2even { grid-template-columns: 1fr; gap: 32px; }
+  .cols5 { grid-template-columns: repeat(2, 1fr); }
+  .cols3 { grid-template-columns: 1fr; }
+  .wrap { padding-inline: 20px; }
+}

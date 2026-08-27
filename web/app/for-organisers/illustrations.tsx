@@ -272,3 +272,23 @@ export function AdmissionStepper() {
     </svg>
   );
 }
+
+/**
+ * RECEIPT — the closing slot's fallback: the record as a single tablet, gold brackets grouping
+ * the two timestamps, one green mark. Real text rows live in the page; this is the object.
+ */
+export function ReceiptTablet() {
+  return (
+    <svg viewBox="0 0 480 360" role="img" aria-label="A draw receipt: sealed and drawn timestamps bracketed in gold, verified in green" style={{ width: '100%', height: 'auto', display: 'block', maxWidth: '420px' }}>
+      <rect x={120} y={30} width={240} height={300} fill="var(--px-panel)" stroke="var(--px-accent)" strokeWidth={1.5} />
+      <path d="M144,78 H336 M144,110 H336 M144,142 H336 M144,174 H336 M144,206 H336 M144,238 H336" stroke="var(--px-border)" strokeWidth={1} />
+      <path d="M144,270 H300" stroke="var(--px-border)" strokeWidth={1} />
+      {/* gold bracket grouping the two time rows */}
+      <path d="M112,128 H104 V192 H112" stroke="var(--px-gold)" strokeWidth={1.5} fill="none" />
+      <rect x={100} y={156} width={8} height={8} fill="var(--px-gold)" opacity={0.9} />
+      {/* verification mark */}
+      <polyline points="316,52 326,63 346,40" fill="none" stroke="var(--px-prize)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+      <L x={240} y={352} anchor="middle" size={11}>SEALED · DRAWN · SETTLED — ONE RECORD</L>
+    </svg>
+  );
+}

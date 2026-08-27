@@ -1,65 +1,48 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 import type { Metadata } from 'next';
+import { IBM_Plex_Mono, Newsreader, Space_Grotesk } from 'next/font/google';
 import { SiteHeader } from '../components/SiteHeader';
-import { ScrollChoreography } from '../components/ScrollChoreography';
 import { SiteFooter } from '../components/SiteFooter';
+import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from '../chain/client';
+import { serverSuiClient } from '../chain/server';
+import { DEPLOYMENT, STATE } from '../chain/deployments';
+import { Slot } from './Slot';
 import {
   AdmissionStepper,
   BypassDiagram,
   GuaranteeGlyphs,
   HeroConvergence,
+  ReceiptTablet,
   RelationshipDiagram,
   RulesComparison,
   TuesdayTimeline,
 } from './illustrations';
-import { delistedRaffleIds, readAllRaffles, readPlatform, type RaffleSummary } from '../chain/client';
-import { serverSuiClient } from '../chain/server';
-import { DEPLOYMENT, STATE } from '../chain/deployments';
+import styles from './pg.module.css';
 
 /**
- * The organiser argument, on a page a search engine can read.
+ * The organiser argument, in the approved "Precision Glass" design.
  *
- * `/organiser` is the console: wallet-gated, `noindex`, and absent from the sitemap — correct for a
- * control surface and useless as a front door. An operator looking for a way to prove their draw
- * was not rigged could not find this service unless they already knew it existed, because the only
- * page addressed to them refused to be indexed. This is that page, and nothing on it is gated,
- * interactive or dependent on a wallet.
+ * Implements the Claude Design comp `For Organisers - Precision Glass.dc.html` (Owner-directed,
+ * 2026-08-27): serif display over the site's night ground, eight art slots, and the argument
+ * compressed to what each section can carry beside an image. The comp's own nav and footer were
+ * mocks of the site chrome, so the real `SiteHeader`/`SiteFooter` stay; everything between them
+ * is the comp.
  *
- * # What it is allowed to say
+ * What survives from the previous page unchanged, because it is correctness rather than styling:
+ * the metadata; the five-minute revalidate; the live fee read (the comp hard-coded 2.9% — the
+ * number here is read from chain, and a failed read renders the section without one); and the
+ * completed-draw link chosen from chain at render. The legal posture also survives: this page
+ * describes a mechanism, claims no approval, and never says using it makes anyone compliant.
  *
- * It states what the mechanism does, and stops. It claims no regulatory approval, no endorsement,
- * and — the line this copy will not cross — never that using it makes anyone compliant. Rule 8.24
- * is applied by the reader's counsel to the reader's competition; no supplier can satisfy it on
- * their behalf, and a supplier who says otherwise has written the sentence that ends up in front of
- * a regulator. It names no competitor and disparages nobody: the comparison it draws is with a
- * *method* — a video, a certificate, a screenshot — never with a company.
- *
- * The argument is assembled rather than invented. The claims a live draw cannot support are the
- * ones already made at `app/rules/page.tsx` and `app/page.tsx`, in the same words; the promoter
- * relationship is clauses 1.1 and 1.2 of `content/organiser-terms.md`, unblurred.
- *
- * **Provenance of the regulatory paragraph.** The text of CAP Code rule 8.24 and the point about
- * what the ASA has accepted as evidence came into this repository with the task, not from anything
- * already in it. They are checkable against the published CAP Code and ASA guidance, and they are
- * written here so a reader can check them — but they have not been verified against those sources
- * inside this tree, and the disclaimer beneath them is doing real work.
- *
- * # The one figure on the page is a link
- *
- * No counts, no logos, no testimonials, no ratings — there is nothing to count that this page could
- * honestly claim. What it has instead is a completed draw, read from chain at render, so the
- * closing claim is demonstrated rather than asserted. Where there is no completed draw the link
- * goes to `/results`, which says so in its own words rather than pretending.
- *
- * # Caching
- *
- * Five minutes. The copy is static and the read decides one link, so the window trades a slightly
- * stale choice of which draw to demonstrate against reading the whole competition list on every
- * crawler hit. A newly drawn competition becomes the example within five minutes; until then the
- * previous one is shown, and it is no less real.
+ * Art slots render generated artwork from `public/for-organisers/<id>.*` when present and the
+ * section's vector diagram otherwise — see `Slot.tsx`.
  */
 export const revalidate = 300;
+
+const serif = Newsreader({ subsets: ['latin'], style: ['normal', 'italic'], weight: ['300', '400', '500'], variable: '--pg-serif' });
+const sans = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--pg-sans' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--pg-mono' });
 
 const TITLE = 'Verifiable draws for prize competition operators';
 const DESCRIPTION =
@@ -68,29 +51,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: {
-    siteName: 'ProtocolX',
-    locale: 'en_US',
-    type: 'website',
-    title: `${TITLE} — ProtocolX`,
-    description: DESCRIPTION,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${TITLE} — ProtocolX`,
-    description: DESCRIPTION,
-  },
+  openGraph: { siteName: 'ProtocolX', locale: 'en_US', type: 'website', title: `${TITLE} — ProtocolX`, description: DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: `${TITLE} — ProtocolX`, description: DESCRIPTION },
 };
 
-/**
- * A completed draw to point at, or nothing.
- *
- * Newest first, drawn only, and never one ProjectX has withdrawn from its listings — this is a
- * promotional page, and promoting a withdrawn competition is the one thing delisting exists to
- * stop. A failed read returns null and the page links to `/results` instead, which is the same
- * fallback as having no draws at all: in both cases there is no specific record to show, and
- * inventing one would poison every other claim on the page.
- */
+/** Newest drawn, never-delisted competition to point at, or null (see previous revision). */
 async function latestDrawn(): Promise<RaffleSummary | null> {
   try {
     const client = serverSuiClient(revalidate);
@@ -104,15 +69,7 @@ async function latestDrawn(): Promise<RaffleSummary | null> {
   }
 }
 
-/**
- * The current platform fee, read from chain, or nothing.
- *
- * This page is where an organiser decides whether to apply, and a page that pitches trust while
- * staying silent on price reads as a page hiding one. The figure is read rather than written into
- * the copy because `set_fee_bps` can change it; a failed read renders the section without a
- * number rather than with a remembered one — the application flow shows the live figure again
- * before anything is signed, so nobody prices a competition off this page alone.
- */
+/** The live platform fee, or null — the page shows the section without a number rather than a stale one. */
 async function currentFeeBps(): Promise<number | null> {
   try {
     const client = serverSuiClient(revalidate);
@@ -125,265 +82,208 @@ async function currentFeeBps(): Promise<number | null> {
 
 export default async function ForOrganisersPage() {
   const [demo, feeBps] = await Promise.all([latestDrawn(), currentFeeBps()]);
-
   const proofHref = demo ? `/verify/${demo.id}` : '/results';
-  const proofLabel = demo
-    ? 'See a completed draw, checked line by line'
-    : 'See every draw we have run';
 
   return (
     <>
       <SiteHeader />
-      <ScrollChoreography />
-      <main className="home">
-        <section className="hero moment" data-reveal>
-          <p className="kicker">For competition organisers</p>
-          <h1>Your competition. Your licence. A draw the whole room can check.</h1>
-          <p className="lede">
+      <main className={`${styles.page} ${serif.variable} ${sans.variable} ${mono.variable}`}>
+
+        <header className={styles.wrap} style={{ padding: '56px 32px 40px', textAlign: 'center' }}>
+          <p className={styles.kicker} style={{ marginBottom: 18 }}>For competition organisers</p>
+          <h1 className={`${styles.serif} ${styles.h1}`} style={{ maxWidth: '20ch', marginInline: 'auto' }}>
+            Your competition. Your licence. <em className={styles.accent}>A draw the whole room can check.</em>
+          </h1>
+          <p className={styles.lede}>
             You bring the prize, the audience, and the licence. The contract brings the rest —
-            escrowed ticket funds, a sealed entry list, an on-chain draw, and a receipt every
-            entrant can re-derive for themselves. You stay the promoter, and local rules stay
-            yours to meet; the machinery simply makes meeting them easy to show.
+            escrowed funds, a sealed list, an on-chain draw, and a receipt every entrant can
+            re-derive for themselves.
           </p>
-          <div className="herocta">
-            <a className="go primary" href="/organiser/apply">Apply to run competitions</a>
-            <a className="go ghost" href="/results">Every draw we have run</a>
+          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
+            <a className={styles.btnPrimary} href="/organiser/apply">Apply to run competitions</a>
+            <a className={styles.btnGhost} href="/results">Every draw we have run</a>
           </div>
-          <div className="org-illus org-illus-hero"><HeroConvergence /></div>
-        </section>
+          <div style={{ maxWidth: 1024, margin: '0 auto' }}>
+            <Slot id="pg-hero" ratio="16/9" alt="Everything both parties bring converges into one verifiable receipt" fallback={<HeroConvergence />} />
+          </div>
+        </header>
 
-        <section className="panel rules" data-reveal>
-          <p className="label">The rule your draw is measured against</p>
-          <h2>The standard you&rsquo;ll exceed.</h2>
-          <p>
-            <strong>CAP Code rule 8.24</strong> requires that prizes are awarded in accordance with
-            the laws of chance and — unless winners are selected by a computer process producing{' '}
-            <strong>verifiably random</strong> results — by an independent person, or under the
-            supervision of an independent person.
-          </p>
-          <p>
-            Most organisers reach for screenshots. You&rsquo;ll hand your entrants a public
-            blockchain record: the sealed list, the random number from Sui&rsquo;s own beacon,
-            the settlement — each step re-derivable by anyone, indefinitely. That&rsquo;s not
-            just meeting the standard; that&rsquo;s setting one your entrants will start
-            expecting everywhere.
-          </p>
-          <p>
-            The contract keeps four promises on your behalf: the entry list is sealed before the
-            winner is chosen; the draw runs exactly once; the field closes when entries close;
-            and free promotional entries carry precisely the same chance as paid tickets.
-          </p>
-          <div className="org-illus org-illus-mid"><RulesComparison /></div>
-          <p className="muted">
-            This page describes a mechanism. It is not legal advice, it claims no approval or
-            endorsement from any regulator, and it does not tell you that using this service makes
-            your competition compliant — rule 8.24 applies to your competition, and your counsel is
-            the one who applies it. The{' '}
-            <a href="/legal/organiser-terms">Organiser Terms</a> set out what you warrant as
-            promoter.
-          </p>
-        </section>
-
-
-        {/* The story block — one raffle, told as a scene. Every image in it is a mechanism. */}
-        <section className="defn story" aria-label="How a raffle unfolds">
-          <p className="defn-word">a competition, on a Tuesday</p>
-          <p className="defn-body">
-            Someone creates the competition; the contract snapshots the fee and opens the doors.
-            Tickets arrive — a few dozen at first, then hundreds — and every coin goes straight
-            into escrow, a pot growing in glass where the whole community can watch it. Free
-            entries slip in beside the paid ones, each carrying the same chance. At close, the
-            list is sealed and published. Then the number arrives — not from an office, not from
-            a hat, but from the chain itself — and lands on ticket 214. The winner is paid in the
-            same settlement that names them, before anyone thinks to ask. The receipt stays on
-            the chain, where next Tuesday&rsquo;s entrants will find it.
-          </p>
-          <div className="org-illus org-illus-wide"><TuesdayTimeline /></div>
-        </section>
-
-        <section className="band">
-          <div className="bandhead">
-            <h2>Four things only a contract can prove</h2>
-            <p>
-              A recorded draw proves a number was read out. A certificate proves somebody was
-              willing to sign one. Neither settles any of these, and the contract settles all four
-              without being trusted.
+        <section className={`${styles.wrap} ${styles.grid2}`} style={{ paddingBlock: 72 }}>
+          <div>
+            <p className={styles.kicker}>The rule your draw is measured against</p>
+            <h2 className={`${styles.serif} ${styles.h2}`}>The standard <em className={styles.accent}>you&rsquo;ll exceed.</em></h2>
+            <p className={styles.body}>
+              <strong>CAP Code rule 8.24</strong> asks that winners be chosen by a computer process
+              producing <em>verifiably random</em> results — or by an independent person.
+            </p>
+            <p className={styles.body}>
+              Most organisers reach for screenshots. You&rsquo;ll hand your entrants a public
+              blockchain record — the sealed list, the number from Sui&rsquo;s own beacon, the
+              settlement — each step re-derivable by anyone, indefinitely.
+            </p>
+            <p className={styles.small}>
+              This page describes a mechanism, not legal advice — rule 8.24 applies to your
+              competition, and your counsel applies it. The{' '}
+              <a href="/legal/organiser-terms">Organiser Terms</a> set out what you warrant as promoter.
             </p>
           </div>
-          {/* A div rather than a nested section: the heading for this list is the band's own, and a
-              second sectioning element without one of its own reads as an unlabelled block. */}
-          <div className="org-illus org-illus-mid"><GuaranteeGlyphs /></div>
-          <div className="panel guarantee">
-            <ol className="guarantees">
-              <li>
-                <div>
-                <b>The entrant list was final before the winning number existed.</b> Sealing the
-                list and drawing the winner are two transactions with two timestamps, and the draw
-                reads the sealed list — the contract rejects it unless sealing has already happened.
-                An earlier draw is not a rule somebody chose to follow; it is a transaction that
-                would have failed.
-                </div>
-              </li>
-              <li>
-                <div>
-                <b>The draw cannot be re-run.</b> A second attempt is rejected by the contract. Sui
-                also refuses any command placed after one that consumed randomness, so
-                &ldquo;draw, and cancel it if I lose&rdquo; never executes at all — that one is
-                enforced by the network, beneath the contract.
-                </div>
-              </li>
-              <li>
-                <div>
-                <b>Nothing can be added after the fact.</b> Entries are written to chain as they are
-                bought, and at the closing time the list is fixed. The contract refuses an entry
-                after close, so a late ticket is not a policy breach, it is a failed transaction.
-                </div>
-              </li>
-              <li>
-                <div>
-                <b>A free entry weighs exactly what a paid ticket weighs.</b> One free entry is one
-                ticket in the same sealed list with the same weight — enforced by the contract
-                rather than promised by the promoter, which is the part your free-entry route
-                depends on being true.
-                </div>
-              </li>
-            </ol>
+          <Slot id="pg-standard" ratio="3/2" alt="A screenshot floats unanchored; a verifiable draw hangs on two public timestamps" fallback={<RulesComparison />} />
+        </section>
+
+        <section className={styles.wrap} style={{ paddingBottom: 72, textAlign: 'center' }}>
+          <p className={styles.kicker}>A competition, on a Tuesday</p>
+          <h2 className={`${styles.serif} ${styles.h2}`} style={{ margin: '0 auto 32px', maxWidth: '24ch' }}>
+            Created. Filled. Sealed. Drawn. <em className={styles.accent}>Remembered.</em>
+          </h2>
+          <div style={{ maxWidth: 1024, margin: '0 auto 28px' }}>
+            <Slot id="pg-timeline" ratio="3/2" alt="A competition from creation to settlement in five stations" fallback={<TuesdayTimeline />} />
+          </div>
+          <div className={styles.cols5} style={{ maxWidth: 1024, margin: '0 auto' }}>
+            <div style={{ display: 'grid', gap: 6 }}>
+              <span className={styles.itemNum} style={{ paddingTop: 0 }}>01</span>
+              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>Created — the fee is snapshotted, the doors open</span>
+            </div>
+            <div style={{ display: 'grid', gap: 6 }}>
+              <span className={styles.itemNum} style={{ paddingTop: 0 }}>02</span>
+              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>Every coin goes straight into escrow, in glass</span>
+            </div>
+            <div style={{ display: 'grid', gap: 6 }}>
+              <span className={styles.itemNum} style={{ paddingTop: 0 }}>03</span>
+              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>Free entries slip in beside the paid — equal weight</span>
+            </div>
+            <div style={{ display: 'grid', gap: 6 }}>
+              <span className={`${styles.itemNum} ${styles.gold}`} style={{ paddingTop: 0 }}>04</span>
+              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>At close, the list is sealed and published</span>
+            </div>
+            <div style={{ display: 'grid', gap: 6 }}>
+              <span className={styles.itemNum} style={{ paddingTop: 0 }}>05</span>
+              <span style={{ fontSize: 13, lineHeight: 1.5, color: '#b6c3da' }}>The chain picks, pays, and keeps the receipt</span>
+            </div>
           </div>
         </section>
 
-        <section className="inkband">
-          <div className="inkband-inner">
-            <div className="inkband-copy">
-              <p className="kicker">What it costs</p>
-              <h2>The fairest deal in the room.</h2>
-              <p>
-                The rate is snapshotted into your competition at creation, so the fee you launch
-                with is the fee you settle with — locked in the contract for the life of that
-                draw. No listing fee, no subscription; a competition that raises nothing pays
-                nothing. And your entrants are protected the whole way: below the minimum, the
-                contract refunds every one of them in full. Their money is safe by construction —
-                which makes your next raffle easier to sell than your last.
+        <section className={styles.band}>
+          <div className={`${styles.wrap} ${styles.grid2even}`} style={{ paddingBlock: 72 }}>
+            <Slot id="pg-guarantees" ratio="4/3" alt="Four guarantees as four objects" fallback={<GuaranteeGlyphs />} />
+            <div>
+              <h2 className={`${styles.serif} ${styles.h2}`} style={{ marginBottom: 14 }}>
+                Four things only a contract <em className={styles.accent}>can prove.</em>
+              </h2>
+              <p className={styles.small} style={{ fontSize: 15, marginBottom: 26 }}>
+                A recorded draw proves a number was read out. A certificate proves somebody signed
+                one. The contract settles all four — without being trusted.
               </p>
-              {feeBps === null && (
-                <p className="muted">
-                  The current figure could not be read from chain just now. It is shown live on
-                  the application page before anything is signed.
-                </p>
-              )}
-            </div>
-            <div className="feeproof">
-              <p className="fee-num">{feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : '—'}</p>
-              <p className="fee-src">of ticket sales · locked at creation · never raised on you</p>
+              <div style={{ display: 'grid', gap: 18 }}>
+                <div className={styles.item}><span className={styles.itemNum}>01</span><span><strong>The list was final before the number existed.</strong> An earlier draw isn&rsquo;t a rule someone followed — it&rsquo;s a transaction that would have failed.</span></div>
+                <div className={styles.item}><span className={styles.itemNum}>02</span><span><strong>The draw cannot be re-run.</strong> A second attempt is rejected — and &ldquo;draw, cancel if I lose&rdquo; never executes, refused by the network itself.</span></div>
+                <div className={styles.item}><span className={`${styles.itemNum} ${styles.gold}`}>03</span><span><strong>Nothing can be added after close.</strong> A late ticket isn&rsquo;t a policy breach; it&rsquo;s a failed transaction.</span></div>
+                <div className={styles.item}><span className={`${styles.itemNum} ${styles.green}`}>04</span><span><strong>A free entry weighs what a paid ticket weighs.</strong> Enforced by the contract, not promised by the promoter — the part your free-entry route depends on.</span></div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="panel">
-          <p className="label">The relationship, stated plainly</p>
-          <h2>You are the promoter. ProtocolX supplies the draw.</h2>
-          <p className="muted">
-            You run your competition in your own name, on your own account and at your own risk.
-            You are the promoter, sponsor and operator for every legal purpose; you hold the prize
-            and you award it. Northlatch Labs LLC licenses the software that records entries,
-            selects the winner by on-chain randomness and publishes the result. It does not promote,
-            sponsor, operate or administer your competition, does not hold entry fees or prizes, and
-            has no ability to select or alter a winner.
-          </p>
-          <p className="muted">
-            That distinction is not decoration and it is not blurred anywhere on this service: your
-            competition page names you as the promoter, and the rules generated for it say the same.
-            It is set out in full in the <a href="/legal/organiser-terms">Organiser Terms</a>.
-          </p>
-          <div className="org-illus org-illus-mid"><RelationshipDiagram /></div>
+        <section className={`${styles.wrap} ${styles.grid2rev}`} style={{ paddingBlock: 72 }}>
+          <Slot id="pg-roles" ratio="3/2" alt="Two structures, deliberate space, one bright interface between them" fallback={<RelationshipDiagram />} />
+          <div>
+            <p className={styles.kicker}>The relationship, stated plainly</p>
+            <h2 className={`${styles.serif} ${styles.h2}`}>You are the promoter. <em className={styles.accent}>ProtocolX supplies the draw.</em></h2>
+            <p className={styles.body}>
+              You run your competition in your own name, at your own risk — you hold the prize and
+              you award it. Northlatch Labs licenses the software that records entries, selects the
+              winner by on-chain randomness and publishes the result. It never holds entry fees or
+              prizes, and has no ability to pick or alter a winner.
+            </p>
+            <p className={styles.small} style={{ fontSize: 14 }}>
+              That line is never blurred: your competition page names you as promoter, and the
+              generated rules say the same. In full in the{' '}
+              <a href="/legal/organiser-terms">Organiser Terms</a>.
+            </p>
+          </div>
         </section>
 
-        <p className="closer">
-          &mdash; the draw itself is performed on the front page and specified in full in{' '}
-          <a href="/rules">the rules</a>.
-        </p>
+        <section className={`${styles.wrap} ${styles.grid2even}`} style={{ paddingBottom: 72 }}>
+          <div>
+            <p className={styles.kicker}>Two the contract enforces against you</p>
+            <h2 className={`${styles.serif} ${styles.h2}`}>The system works even when <em className={styles.accent}>you do nothing.</em></h2>
+            <div style={{ display: 'grid', gap: 18, marginBottom: 16 }}>
+              <div className={styles.item} style={{ fontSize: 15 }}><span className={`${styles.itemNum} ${styles.green}`}>01</span><span><strong>Below the minimum, every entrant is refunded in full</strong> — claimed directly from the contract. Taking the float early isn&rsquo;t available to you; a refund can&rsquo;t be withheld.</span></div>
+              <div className={styles.item} style={{ fontSize: 15 }}><span className={styles.itemNum}>02</span><span><strong>The draw does not need you.</strong> After your window, anyone may trigger it. An absent organiser delays a result — they cannot withhold one.</span></div>
+            </div>
+            <p className={styles.small}>
+              If either is a problem for how you run competitions, this is the wrong service —
+              better to learn that from a page than from a draw.
+            </p>
+          </div>
+          <Slot id="pg-bypasses" ratio="4/3" alt="Refunds and the draw both route around a passive organiser" fallback={<BypassDiagram />} />
+        </section>
 
-        <section className="panel guarantee" data-reveal>
-          <p className="label">Two the contract enforces against you</p>
-          <h2>The guarantees that protect your entrants also bind you.</h2>
-          <ol className="guarantees">
-            <li>
-              <div>
-              <b>Below its minimum, every entrant is refunded in full.</b> The contract holds the
-              money until the draw, and a refund is claimed by the entrant directly. Taking the
-              float early is not available to you, and a refund cannot be withheld.
+        <section className={styles.bandTop}>
+          <div className={styles.wrap} style={{ paddingBlock: 72, textAlign: 'center' }}>
+            <p className={styles.kicker}>Admission</p>
+            <h2 className={`${styles.serif} ${styles.h2}`} style={{ margin: '0 auto 32px', maxWidth: '26ch' }}>
+              Every organiser here is a named, <em className={styles.accent}>registered entity.</em>
+            </h2>
+            <div style={{ maxWidth: 980, margin: '0 auto 28px' }}>
+              <Slot id="pg-admission" ratio="3/2" alt="Apply, be checked, be admitted on chain" fallback={<AdmissionStepper />} />
+            </div>
+            <div className={styles.cols3} style={{ maxWidth: 980, margin: '0 auto' }}>
+              <div style={{ display: 'grid', gap: 8 }}>
+                <span className={styles.itemNum} style={{ paddingTop: 0 }}>01 · You apply</span>
+                <span style={{ fontSize: 14, lineHeight: 1.55, color: '#b6c3da' }}>Your registered entity, the register you&rsquo;re listed in, and the wallet you&rsquo;ll create competitions from.</span>
               </div>
-            </li>
-            <li>
-              <div>
-              <b>The draw does not need you.</b> After your exclusive window closes, anyone may
-              trigger it. An absent organiser delays a result; they cannot withhold one — so
-              &ldquo;the promoter went quiet&rdquo; stops being something your entrants can fear.
+              <div style={{ display: 'grid', gap: 8 }}>
+                <span className={`${styles.itemNum} ${styles.green}`} style={{ paddingTop: 0 }}>02 · We check</span>
+                <span style={{ fontSize: 14, lineHeight: 1.55, color: '#b6c3da' }}>Your entity against the register, and the licence position for your jurisdiction. Reviewed by hand.</span>
               </div>
-            </li>
-          </ol>
-          <div className="org-illus org-illus-mid"><BypassDiagram /></div>
-          <p className="muted">
-            Both are written into the same contract as the guarantees above. If either is a problem
-            for how you run competitions, this is the wrong service, and it is better to learn that
-            from a page than from a draw.
-          </p>
+              <div style={{ display: 'grid', gap: 8 }}>
+                <span className={`${styles.itemNum} ${styles.gold}`} style={{ paddingTop: 0 }}>03 · Admitted on chain</span>
+                <span style={{ fontSize: 14, lineHeight: 1.55, color: '#b6c3da' }}>Approval writes your address to the platform&rsquo;s allowlist — public and permanent. Until then, the contract refuses.</span>
+              </div>
+            </div>
+          </div>
         </section>
 
-        <section className="panel steps">
-          <p className="label">Admission</p>
-          <h2>Every organiser here is a named, registered entity.</h2>
-          <ol>
-            <li>
-              <strong>You apply</strong> — your registered entity, the register you are listed in,
-              and the wallet you will create competitions from.
-            </li>
-            <li>
-              <strong>We check</strong> — your entity against the register you named, and the
-              licence position for your jurisdiction. Applications are reviewed by hand.
-            </li>
-            <li>
-              <strong>Your address is admitted on chain</strong> — approval writes it to the
-              platform&rsquo;s allowlist, a public and permanent record. Until then the contract
-              refuses to create a competition, whatever any interface shows.
-            </li>
-          </ol>
-          <div className="org-illus org-illus-step"><AdmissionStepper /></div>
-          <p className="muted">
-            That is what makes &ldquo;the organiser is the promoter&rdquo; true rather than merely
-            written down: there is a named entity behind every competition on this service.
-          </p>
-        </section>
-
-        <section className="panel orgpitch">
-          <div className="orgpitch-copy">
-            <p className="label">The part you can check before you decide</p>
-            <h2>See it proven, then run yours.</h2>
-            <p>
+        <section id="receipt" className={`${styles.wrap} ${styles.grid2even}`} style={{ paddingBlock: 80 }}>
+          <div>
+            <p className={styles.kicker}>The part you can check before you decide</p>
+            <h2 className={`${styles.serif} ${styles.h2}`}>See it proven, <em className={styles.accent}>then run yours.</em></h2>
+            <p className={styles.body} style={{ marginBottom: 12 }}>
               {demo ? (
                 <>
-                  Every claim above is visible in a competition this service has already run:{' '}
-                  <strong>{demo.title}</strong>, promoted by {demo.organiserLegalName}. Its record
-                  shows the transaction that sealed the entrant list, the transaction that drew the
-                  winner, the times of both, and every entry in between — read from Sui mainnet,
-                  not from our records.
+                  Every claim on this page is visible in a draw this service has already run —{' '}
+                  <strong>{demo.title}</strong>, promoted by {demo.organiserLegalName}. The sealing
+                  transaction, the draw transaction, the times of both, every entry in between —
+                  read from Sui mainnet, not from our records.
                 </>
               ) : (
                 <>
-                  No competition has been drawn on this service yet, so there is no completed record
-                  to show you and this page will not invent one. The results page says exactly that,
-                  and it will list the first draw the moment it settles.
+                  No competition has been drawn on this service yet, so there is no completed
+                  record to show you and this page will not invent one. The results page says
+                  exactly that, and it will list the first draw the moment it settles.
                 </>
               )}
             </p>
+            <div style={{ display: 'flex', gap: 16, alignItems: 'center', margin: '22px 0 28px', background: 'rgba(20,31,49,.7)', border: '1px solid rgba(126,162,236,.16)', borderRadius: 12, padding: '18px 22px' }}>
+              <div className={styles.serif} style={{ fontSize: 38, color: '#7ea2ec', fontVariantNumeric: 'tabular-nums' }}>
+                {feeBps !== null ? `${(feeBps / 100).toFixed(1)}%` : '—'}
+              </div>
+              <div style={{ fontSize: 13, color: '#8fa1bd', lineHeight: 1.5 }}>
+                of ticket sales — the whole fee, snapshotted at creation, never raised on you. No
+                listing fee, no subscription; a competition that raises nothing pays nothing.
+                {feeBps === null && ' The current figure could not be read from chain just now; it is shown live on the application page before anything is signed.'}
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+              <a className={styles.btnPrimary} href="/organiser/apply">Apply to run competitions</a>
+              <a className={styles.btnGhost} href={proofHref}>A completed draw, line by line</a>
+            </div>
           </div>
-          <div className="herocta orgcta">
-            <a className="go" href="/organiser/apply">Apply to run competitions</a>
-            <a className="go ghost" href={proofHref}>{proofLabel}</a>
-          </div>
+          <Slot id="pg-receipt" ratio="4/3" alt="The receipt as a single precious artifact" fallback={<ReceiptTablet />} />
         </section>
 
-        <SiteFooter />
       </main>
+      <SiteFooter />
     </>
   );
 }
