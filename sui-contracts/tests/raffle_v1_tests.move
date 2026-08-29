@@ -292,6 +292,45 @@ fun a_window_at_the_ceiling_is_accepted() {
     sc.end();
 }
 
+#[test]
+fun a_draw_at_the_horizon_ceiling_is_accepted() {
+    // The bound is inclusive, and anchored to the close like the client's: a year is allowed,
+    // a millisecond more is not.
+    let mut sc = ts::begin(PX);
+    open_platform(&mut sc);
+    sc.next_tx(ORG);
+    let mut p = sc.take_shared<Platform>();
+    let c = clock_at(&mut sc, T_CREATE);
+    let cap = R::create_raffle_v2<SUI>(
+        &mut p, string::utf8(b"Org"), string::utf8(b"T"), string::utf8(b"P"),
+        PRICE, TOTAL, MIN, CAP,
+        T_OPEN, T_CLOSE, T_CLOSE + 365 * 24 * 60 * 60 * 1000, WINDOW, &c, sc.ctx(),
+    );
+    destroy(cap);
+    c.destroy_for_testing();
+    ts::return_shared(p);
+    sc.end();
+}
+
+#[test]
+#[expected_failure(abort_code = R::EDrawHorizonExceeded)]
+fun a_draw_beyond_a_year_after_the_close_is_refused() {
+    // The year-20260 typo: it clears every ordering check, sells tickets normally, and seals
+    // into a CLOSED raffle whose only exits wait on a clock nobody alive will see come round.
+    let mut sc = ts::begin(PX);
+    open_platform(&mut sc);
+    sc.next_tx(ORG);
+    let mut p = sc.take_shared<Platform>();
+    let c = clock_at(&mut sc, T_CREATE);
+    let cap = R::create_raffle_v2<SUI>(
+        &mut p, string::utf8(b"Org"), string::utf8(b"T"), string::utf8(b"P"),
+        PRICE, TOTAL, MIN, CAP,
+        T_OPEN, T_CLOSE, T_CLOSE + 365 * 24 * 60 * 60 * 1000 + 1, WINDOW, &c, sc.ctx(),
+    );
+    destroy(cap);
+    abort
+}
+
 // === Selling ===
 
 #[test]
