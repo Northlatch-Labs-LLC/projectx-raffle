@@ -88,6 +88,18 @@ const MIN_SALES_WINDOW_MS: u64 = 60 * 1000;
 /// to be able to call it before the draw becomes valid.
 const MIN_DRAW_GAP_MS: u64 = 60 * 1000;
 
+/// And the draw has a ceiling of its own, measured from the close like the gap above it.
+///
+/// The mistake this refuses is a typo, not an attack: a year typed as 20260 rather than 2026
+/// clears every ordering check here, sells tickets normally, and seals into a CLOSED raffle
+/// whose only exits — both draw paths — wait on a clock nobody alive will see come round.
+/// `cancel` needs OPEN and `claim_refund` needs REFUNDING, so the escrow is not slow to
+/// return; it is unreachable, by entrants, organiser and platform alike.
+///
+/// Same value and same anchor as the web client's `MAX_DRAW_HORIZON_MS`, deliberately: the
+/// client closes the surface organisers use, this closes the contract anyone can call.
+const MAX_DRAW_HORIZON_MS: u64 = 365 * 24 * 60 * 60 * 1000;
+
 // === States ===
 
 const OPEN: u8 = 0;
@@ -134,6 +146,10 @@ const EOrganiserNotAllowed: u64 = 28;
 /// entrants have a position they paid for, and the organiser — who can read the entrant list —
 /// must not be able to take it back after seeing who is in it.
 const ECannotCancelSoldOut: u64 = 29;
+
+/// The draw is scheduled more than `MAX_DRAW_HORIZON_MS` past the close — far enough out that
+/// it is not a late draw but a locked escrow.
+const EDrawHorizonExceeded: u64 = 30;
 
 // === Types ===
 
@@ -350,6 +366,9 @@ public fun create_raffle_v2<T>(
     // `close` is permissionless but somebody still has to call it, so the draw cannot be
     // simultaneous with the seal.
     assert!(draw_at_ms >= closes_at_ms + MIN_DRAW_GAP_MS, EBadSchedule);
+    // And bounded above, from the same anchor — a typo'd draw year strands the escrow in
+    // CLOSED. See MAX_DRAW_HORIZON_MS.
+    assert!(draw_at_ms <= closes_at_ms + MAX_DRAW_HORIZON_MS, EDrawHorizonExceeded);
     // Bounded in both directions — see MAX_OPERATOR_WINDOW_MS for why the ceiling matters.
     assert!(
         operator_window_ms >= MIN_OPERATOR_WINDOW_MS
