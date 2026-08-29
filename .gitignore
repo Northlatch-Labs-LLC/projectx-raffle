@@ -15,3 +15,7 @@ node_modules/
 design/
 
 .DS_Store
+
+# agent worktree scaffolding — never committed
+.claude/worktrees/
+web/.claude/
