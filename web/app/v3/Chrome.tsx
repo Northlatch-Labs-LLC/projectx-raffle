@@ -9,8 +9,7 @@ import s from '../v3.module.css';
 
 /**
  * The v3 costume's shared chrome — nav, breadcrumb, built-on strip, footer — so five pages wear
- * one implementation and a change to the costume is a change in one place. All of it follows the
- * approved Claude Design comps ("ProtocolX Home v3" family, Owner-directed 2026-08-27).
+ * one implementation and a change to the costume is a change in one place.
  */
 
 /** The original package id — permanent public identity of the draw contract (original ids never
@@ -23,8 +22,8 @@ export const CONTRACT_SHORT = '0x44a9…0a6a';
 export type V3Tab = 'competitions' | 'results' | 'rules' | 'organiser' | null;
 
 /**
- * The Draw Vault static mark. The LOGO — per the Owner's ruling of 2026-08-27 — is the
- * address-border emblem (V3EmblemBorder), which the nav and footer carry; this static mark
+ * The Draw Vault static mark. The logo proper is the address-border emblem
+ * (V3EmblemBorder), which the nav and footer carry; this static mark
  * remains for surfaces that cannot render a text ring (Satori-drawn social cards, tiny icons:
  * `full` from 32px up, simplified vault-plus-winner below).
  */

@@ -1,8 +1,8 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui /|\ · Co-authored-by: Claude
 /**
- * Admission is the control that makes D-135 — only legally registered raffle businesses — a rule
- * rather than an intention. Each test below corresponds to a fact an approver relies on, and each
+ * Admission is the control that makes "only legally registered raffle businesses" a rule rather
+ * than an intention. Each test below corresponds to a fact an approver relies on, and each
  * breaks exactly one thing about an otherwise valid application.
  */
 import { test } from 'node:test';
@@ -86,9 +86,9 @@ test('an excluded jurisdiction is refused', () => {
 });
 
 test('a paid-scoped jurisdiction is admitted to the queue, because that is a licence question', () => {
-  // GB is `paid`-scoped. Until 24 Aug this refused every UK applicant — the exact market D-135
-  // names — because both validators screened on `exclusionFor(...) !== null`. Admission screens
-  // on `all` only; the organiser's own licence is what the manual review checks.
+  // GB is `paid`-scoped. This previously refused every GB applicant, because both validators
+  // screened on `exclusionFor(...) !== null`. Admission screens on `all` only; the organiser's
+  // own licence is what the manual review checks.
   assert.equal(validateApplication(good({ organiserCountry: 'GB' })).organiserCountry, undefined);
   assert.equal(
     validateApplication(good({ organiserCountry: 'US', organiserState: 'NY' })).organiserCountry,

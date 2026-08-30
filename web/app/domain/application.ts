@@ -19,10 +19,10 @@ import { COMPETITION_TYPES } from './onboarding';
  *
  * # What is actually being checked
  *
- * D-135 is the policy: only legally registered raffle businesses are admitted. D-140 names the
- * joint that policy hangs on — the contract binds admission to an *address* and cannot read a
- * company name, so the register and number captured here are the only thing that makes the manual
- * read-back in `ORGANISER-ADMISSION.md` §5 a check rather than a formality.
+ * The policy: only legally registered raffle businesses are admitted. The joint that policy hangs
+ * on — the contract binds admission to an *address* and cannot read a company name, so the
+ * register and number captured here are the only thing that makes the manual read-back a check
+ * rather than a formality.
  *
  * Pure functions, no I/O. The browser runs these for feedback; the server runs them again before
  * writing, and the database's `CHECK` constraints run the same invariants a third time. The

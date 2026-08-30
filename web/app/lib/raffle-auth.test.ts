@@ -131,8 +131,8 @@ test('a transaction naming no sender is refused', async () => {
 });
 
 test('the chain read is bounded', async () => {
-  // CLAUDE.md requires every loop that talks to a network to be bounded, and `waitForTransaction`
-  // polls. Its default is a minute; this asserts an explicit bound is passed rather than inherited.
+  // Every loop that talks to a network must be bounded, and `waitForTransaction` polls. Its
+  // default is a minute; this asserts an explicit bound is passed rather than inherited.
   let seen: { timeout?: number } | undefined;
   await authenticateRaffleCreation(
     fake(async (args) => { seen = args as { timeout?: number }; return response(); }),

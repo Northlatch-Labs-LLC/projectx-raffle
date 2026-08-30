@@ -113,20 +113,19 @@ export function isPaidExcluded(country: string | null, region: string | null): b
  *
  * Admission asks something else entirely: may this *business*, registered in this territory, be
  * allowed to promote competitions here at all. The answer turns on the organiser's own licence —
- * and under D-135 the organiser is required to be a legally registered raffle business, which is
- * precisely what the register name, registration number and manual read-back exist to check.
- * Northlatch is not the promoter; the organiser is.
+ * and the organiser is required to be a legally registered raffle business, which is precisely
+ * what the register name, registration number and manual read-back exist to check. Northlatch is
+ * not the promoter; the organiser is.
  *
- * Until 24 August both validators screened organisers with `exclusionFor(...) !== null`, so a
- * **GB** applicant was refused — `GB` is `paid`-scoped. D-135 states the expected market is
- * "mostly UK", so the gate was refusing the entire addressable market of the product it gates,
- * and the refusal message ("while no operator is designated") described the opposite situation
- * from the one the organiser was in: they *are* the operator being designated.
+ * Both validators previously screened organisers with `exclusionFor(...) !== null`, so a **GB**
+ * applicant was refused — `GB` is `paid`-scoped. That refused organisers the gate exists to
+ * admit, and the refusal message ("while no operator is designated") described the opposite
+ * situation from the one the organiser was in: they *are* the operator being designated.
  *
  * `all` still refuses, and always must. A comprehensively sanctioned jurisdiction is not a
  * licensing question, and no register entry cures it.
  *
- * **Settled by the operator, 24 August 2026.** Refuse `all`; admit `paid` subject to review.
+ * The rule: refuse `all`; admit `paid` subject to review.
  */
 export function isAdmissionExcluded(country: string | null, region: string | null): boolean {
   return exclusionFor(country, region) === 'all';

@@ -13,13 +13,10 @@ import s from './v3.module.css';
 /**
  * ProtocolX Home v3 — the public costume.
  *
- * Implements the approved Claude Design comp `ProtocolX Home v3.dc.html` on the Owner's direct
- * order of 2026-08-27, which is the written business reason the previous page's locked-direction
- * note asked for. The prior structure's substance survives: one idea per screen, every figure
- * read from chain or not shown, claims here and prose on subpages. What changed is the costume —
- * teal night, Instrument Sans, the machine performing in small ambient theatres — and the comp's
- * three options are implemented at their defaults: plain copy, motion on (killed wholesale by
- * prefers-reduced-motion), flowing footer.
+ * The prior structure's substance survives: one idea per screen, every figure read from chain or
+ * not shown, claims here and prose on subpages. What changed is the costume — teal night,
+ * Instrument Sans, the machine performing in small ambient theatres — with plain copy, motion on
+ * (killed wholesale by prefers-reduced-motion) and a flowing footer.
  *
  * Live figures and their sources, unchanged from the previous revision: competition count and
  * fee from the Platform object; the receipt from the newest settled, never-delisted draw; the
@@ -172,8 +169,8 @@ export default async function HomePage() {
               <div className={s.nodeSub}>BUYS A TICKET</div>
             </div>
             <div className={s.node} style={{ width: 210 }}>
-              {/* The Draw Vault emblem — the live contract's identity as the vault's border,
-                  per the Owner's direction: the contract node wears the brand, not a letter. */}
+              {/* The Draw Vault emblem — the live contract's identity as the vault's border.
+                  The contract node wears the brand, not a letter. */}
               <div style={{ position: 'relative', width: 132, height: 132, margin: '-14px auto 8px' }}>
                 <V3EmblemBorder size={132} />
                 <div className={s.vaultDot} style={{ right: 8, bottom: 8 }} />

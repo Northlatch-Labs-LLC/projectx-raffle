@@ -30,26 +30,26 @@ import {
  * Approval writes a wallet to the on-chain allowlist, permanently and publicly. Previously the
  * only way to do it was to paste an address — with nothing attached to it. The approver had no
  * entity name, no register, no jurisdiction and no record of what they were agreeing to, which
- * made D-135 ("only legally registered raffle businesses") an intention rather than a control.
+ * made the requirement that organisers be legally registered raffle businesses an intention
+ * rather than a control.
  *
  * # The read-back, and the mistake the first version made
  *
- * D-140 names the weak joint: the contract binds admission to an *address* and cannot read a
- * company name, so nothing on chain checks that the organiser is who they claim. The only place it
- * gets checked is a human comparing the application against the register, and
- * `ORGANISER-ADMISSION.md` §5 says plainly that a manual step will be forgotten unless written
- * down.
+ * The weak joint: the contract binds admission to an *address* and cannot read a company name, so
+ * nothing on chain checks that the organiser is who they claim. The only place it gets checked is
+ * a human comparing the application against the register, and a manual step will be forgotten
+ * unless the interface enforces it.
  *
  * So Approve stays disabled until the reviewer types the registration number they found on the
  * register. **The first version then printed that number in the card directly above the field.**
  * The reviewer could read it off the screen and type it back without ever opening a register — the
- * control was decorative, in exactly the way this repository has documented before: a test whose
- * fixture zeroes the parameter under test proves nothing.
+ * control was decorative, in the same way a test whose fixture zeroes the parameter under test
+ * proves nothing.
  *
  * The number is no longer shown. The card gives the legal name, the register and the jurisdiction
  * — enough to *find* the company — and the number must come from the register itself. A match is
  * then evidence that the applicant's claim and the public record agree, which is the whole
- * question. Found by CodeRabbit on PR #4.
+ * question.
  *
  * # Authentication
  *

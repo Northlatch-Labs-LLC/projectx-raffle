@@ -36,7 +36,7 @@ export interface SkillQuestion {
  * A route into the draw that costs nothing.
  *
  * The odds must be identical to a paid entry — that is the entire point of the route, and the
- * thing the promotion's legal footing rests on (RAFFLE-V1.md §2). So one free entry yields
+ * thing the promotion's legal footing rests on. So one free entry yields
  * exactly one ticket, the same as one paid ticket, and `validateFreeRoute` refuses anything else
  * rather than letting an organiser quietly weaken it.
  */
@@ -49,7 +49,7 @@ export interface FreeEntryRoute {
 }
 
 export interface RaffleSpec {
-  /** The legal entity running the promotion. Regulatory, not decorative — see RAFFLE-V1.md §2. */
+  /** The legal entity running the promotion. Regulatory, not decorative. */
   readonly organiserLegalName: string;
   readonly title: string;
   readonly prizeDescription: string;

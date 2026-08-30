@@ -7,8 +7,8 @@
  * Every section on that page states a mechanism in prose; each graphic here depicts exactly the
  * mechanism its section states, and nothing else — no mascots, no abstract decoration. All
  * geometry is stroke-drawn SVG on the page's own tokens (`--px-*`), so both themes render it
- * without a second asset. Deliberately static: the Owner's direction for this page is graphics
- * without motion, and the page's existing `data-reveal` fade is the only movement it gets.
+ * without a second asset. Deliberately static: this page carries no motion of its own, and the
+ * page's existing `data-reveal` fade is the only movement it gets.
  *
  * Colour grammar, used consistently: `--px-border` for passive structure, `--px-accent` for the
  * mechanism acting, `--px-gold` for a seal/closing moment, `--px-prize` for settlement in the

@@ -11,8 +11,8 @@ import { V3Crumbs, V3Footer, V3Nav } from '../v3/Chrome';
 import s from '../v3.module.css';
 
 /**
- * The competition catalogue as its own page, per the v3 comp (`Competitions.dc.html`). The home
- * page keeps its bands as the shop window; this is the addressable inventory the nav points at.
+ * The competition catalogue as its own page. The home page keeps its bands; this is the
+ * addressable list the nav points at.
  * Every card is a competition read from chain; the two non-chain cards — "next" and "yours goes
  * here" — are invitations and look like invitations, never like records. The ALL / OPEN /
  * SETTLED pills are real filters over the same single read.

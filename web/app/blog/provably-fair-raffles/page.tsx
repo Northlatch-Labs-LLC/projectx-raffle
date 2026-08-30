@@ -6,10 +6,10 @@ import { v3Fonts } from '../../v3/fonts';
 import v3s from '../../v3.module.css';
 
 /**
- * The trust pillar. Every claim here is mechanism, not marketing: the page explains the three
- * randomness families honestly — including what the alternatives do well — because an engine or
- * a reader quoting this page must not catch it flattering its own house. The one thing it sells
- * is the taxonomy: trust-me draws versus verify-me draws.
+ * Every claim here is mechanism, not marketing: the page explains the three randomness families
+ * honestly — including what the alternatives do well — because an engine or a reader quoting this
+ * page must not catch it flattering its own house. What it asserts is the taxonomy: trust-me
+ * draws versus verify-me draws.
  */
 const TITLE = 'How provably fair raffles work on-chain';
 const DESCRIPTION =

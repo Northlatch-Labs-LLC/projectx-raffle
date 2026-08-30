@@ -7,10 +7,10 @@ import v3s from '../../v3.module.css';
 import { EscrowRail } from '../../components/EscrowRail';
 
 /**
- * The comparison page, because switching intent lives on comparison pages.
+ * The comparison page.
  *
- * The honesty is the strategy: the page opens with what bots do well, because a reader who runs
- * one knows their tool and dismisses a page that pretends it is worthless. The argument is not
+ * The page opens with what bots do well, because a reader who runs one knows their tool and
+ * dismisses a page that pretends it is worthless. The argument is not
  * that bots are bad — it is that a bot cannot hold money, cannot sell tickets, and cannot prove
  * its draw, and those are the three things a paid raffle is made of.
  *

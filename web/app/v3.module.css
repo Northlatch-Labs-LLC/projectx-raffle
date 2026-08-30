@@ -1,18 +1,16 @@
 /* Copyright (c) 2026 Northlatch Labs LLC. All rights reserved. */
 /* Built-by: @projectx.sui /|\ · Co-authored-by: Claude */
 
-/* ProtocolX Home v3 — the public costume, from the approved Claude Design comp
-   ("ProtocolX Home v3", Owner-directed 2026-08-27). Teal night, Instrument Sans,
-   the machine performing in small ambient theatres. Comp defaults implemented:
-   plain copy, motion on, flowing footer.
+/* ProtocolX Home v3 — the public costume. Teal night, Instrument Sans, the machine
+   performing in small ambient theatres: plain copy, motion on, flowing footer.
 
-   The type family is tokenised (--v3-sans below plus the next/font variable) so the
-   Owner's open question about the font is a one-line change, not a redesign. */
+   The type family is tokenised (--v3-sans below plus the next/font variable) so
+   changing the font is a one-line change, not a redesign. */
 
 /* The v3 palette — literals are definitions here and uses everywhere else. */
 :root .page {
-  /* Fluid frame (Owner-directed 2026-08-27 late): the site flows with the viewport
-     instead of pinning to a fixed column — a website, not a receipt. */
+  /* Fluid frame: the site flows with the viewport instead of pinning to a fixed
+     column — a website, not a receipt. */
   --v3-wide: min(1560px, 94vw);
   --v3-gutter: clamp(20px, 4vw, 64px);
   --v3-r: 16px;
@@ -67,9 +65,9 @@
      so the mark gets dedicated tokens rather than borrowing the UI accents. */
   --v3-brand-vault: #6be8d8;
   --v3-brand-seal: #e8c476;
-  /* The Weir effects, poured (Owner-directed 2026-08-27): the owned-clause gradient
-     stops, the bloom, and the aurora intensities. Sand is Weir's warm neutral — not
-     Seal Gold, so the gold doctrine stays clean. */
+  /* The Weir effects, poured: the owned-clause gradient stops, the bloom, and the
+     aurora intensities. Sand is Weir's warm neutral — not Seal Gold, so the gold
+     doctrine stays clean. */
   --v3-grad-a: #6be8d8;
   --v3-grad-b: #7fd8dd;
   --v3-grad-c: #d9c9a3;

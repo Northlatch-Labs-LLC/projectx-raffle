@@ -36,7 +36,7 @@ import {
  *
  * The default transport waits indefinitely. Every action here performs a chain read *inside* the
  * authentication path, so a stalled fullnode would hang the reviewer's request rather than
- * refusing it — and `CLAUDE.md` requires every loop that talks to a network to be bounded. Ten
+ * refusing it — and every loop that talks to a network must be bounded. Ten
  * seconds is far longer than a healthy `getOwnedObjects` and far shorter than a reviewer's
  * patience.
  */
