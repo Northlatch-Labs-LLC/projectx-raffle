@@ -150,8 +150,8 @@ export function validateOnboarding(input: OnboardingInput): FieldErrors {
   //
   // ⚠️ This screens on `all` scope only, via `isAdmissionExcluded`, and the distinction is
   // load-bearing. It previously used `exclusionFor(...) !== null`, which refuses `paid` scope too
-  // — and `GB` is `paid`-scoped, so **every UK organiser was refused** by the gate that exists to
-  // admit them (D-135: "expected mostly UK"). The scopes govern where a *participant* is; whether
+  // — and `GB` is `paid`-scoped, so **every GB organiser was refused** by the gate that exists to
+  // admit them. The scopes govern where a *participant* is; whether
   // a *business registered* somewhere may promote turns on that business's own licence, which is
   // what the admission review checks. See `isAdmissionExcluded` for the full reasoning.
   //

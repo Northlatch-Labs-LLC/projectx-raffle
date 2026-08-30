@@ -10,9 +10,9 @@ import { V3Crumbs, V3Footer, V3Nav } from '../v3/Chrome';
 import s from '../v3.module.css';
 
 /**
- * The organiser argument in the v3 costume, per the approved comp `Organiser.dc.html`
- * (Owner-directed 2026-08-27; it supersedes the Precision Glass revision, whose implementation
- * remains in this directory for reuse). The legal posture survives every redesign: this page
+ * The organiser argument in the v3 costume. It supersedes the Precision Glass revision, whose
+ * implementation remains in this directory for reuse. The legal posture survives every redesign:
+ * this page
  * describes a mechanism, claims no approval, and never says using it makes anyone compliant.
  * The fee is read from chain — the comp's 2.9% is replaced by the live figure — and the
  * completed-draw link is chosen from chain at render.

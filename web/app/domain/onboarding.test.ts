@@ -96,10 +96,9 @@ test('an organiser in a comprehensively sanctioned jurisdiction is refused', () 
 });
 
 test('a paid-scoped organiser is NOT refused — that is a licence question, not a sanctions one', () => {
-  // Changed 24 August 2026 by operator decision. This test previously asserted the opposite:
-  // "US and GB are paid-restricted; both are refused as organisers". `GB` is `paid`-scoped, so
-  // that rule refused every UK organiser — the exact market D-135 admits ("expected mostly UK") —
-  // and the product had no addressable market while it stood.
+  // This test previously asserted the opposite: "US and GB are paid-restricted; both are refused
+  // as organisers". `GB` is `paid`-scoped, so that rule refused every GB organiser — the gate that
+  // exists to admit them.
   //
   // The scopes govern where a *participant* is. Whether a *business registered* somewhere may
   // promote turns on that business's own licence, which is what the admission review checks

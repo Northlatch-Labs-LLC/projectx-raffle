@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """
-Refuse the specific defect shapes this estate has actually shipped.
+Refuse the specific defect shapes this repository has actually shipped.
 
 **This is not a linter.** Every rule below exists because a real hole reached `main`, and each one
 names the scar it prevents. A rule with no scar behind it does not belong here — generic style
 checks train people to skim the output, and the moment this report is skimmed it stops working.
 
 **Why it runs at the end of testing, not before.** A green suite is exactly when these holes are
-invisible: every defect below passed its tests, typechecked and built. `CLAUDE.md` §4 ranks the
-words that get substituted for one another — compiles ≠ typechecks ≠ tests pass. This adds the
-rung after the last of those: **tests pass ≠ safe to ship.**
+invisible: every defect below passed its tests, typechecked and built. Compiles ≠ typechecks ≠
+tests pass, and this adds the rung after the last of those: **tests pass ≠ safe to ship.**
 
 Fails closed. An unreadable file, an unparseable rule or an unknown allowlist entry is a failure,
-not a skip — a check that cannot fail is not a check (`START-HERE.md` §11).
+not a skip — a check that cannot fail is not a check.
 
     ./scripts/guardrails.py            check every surface
     ./scripts/guardrails.py --json     machine-readable

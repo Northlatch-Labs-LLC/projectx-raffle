@@ -10,10 +10,10 @@ import v3s from '../../v3.module.css';
  *
  * The register is deliberate: this page explains the general legal tests so an organiser knows
  * what questions to ask, and refuses — repeatedly and in the JSON-LD an engine will quote — to
- * answer those questions for any specific jurisdiction. The candour is the E-E-A-T play, and it
- * is also simply the truth: the platform supplies a draw mechanism; the promoter's obligations
- * belong to the promoter. Mirrors the stance already published on /for-organisers and in the
- * Organiser Terms, and must never drift ahead of them.
+ * answer those questions for any specific jurisdiction. The candour is simply the truth: the
+ * platform supplies a draw mechanism; the promoter's obligations belong to the promoter. Mirrors
+ * the stance already published on /for-organisers and in the Organiser Terms, and must never
+ * drift ahead of them.
  */
 const TITLE = 'Are online raffles legal? A guide for organisers';
 const DESCRIPTION =

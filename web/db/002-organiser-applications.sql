@@ -16,11 +16,10 @@
 --
 -- # Registration number is the point of the whole record
 --
--- D-135: only legally registered raffle businesses are admitted. D-140 names the weak joint —
+-- Only legally registered raffle businesses are admitted. The weak joint —
 -- `organiser_legal_name` is free text the contract cannot check, and admission binds to an
--- *address*. The register name and number captured here are what make the read-back in
--- `ORGANISER-ADMISSION.md` §5 possible at all: without them an approver is checking a typed
--- string against nothing.
+-- *address*. The register name and number captured here are what make the reviewer's read-back
+-- possible at all: without them an approver is checking a typed string against nothing.
 --
 -- # Ordering, and why it is the opposite of `001`
 --

@@ -1902,8 +1902,8 @@ button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
 .site-header.lifted { border-bottom: 1px solid var(--edge); }
 
 /* -- The proof strip and the dictionary voice ----------------------------------------- */
-/* Figures with sources, in the register weir.social set for the estate: a large mono value
-   over a small label that names where the number came from. */
+/* Figures with sources: a large mono value over a small label that names where the number
+   came from. */
 .proofstrip {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 1px; margin: 1.6rem 0 0; padding: 0;
@@ -1940,7 +1940,7 @@ button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
 /* === The lower-half pass: strata, ledger rows, receipts, manifest ====================
    The scroll alternates ground instead of repeating panels: bare ledger ground, then a
    full-bleed inverted band, bare again, a panel band for receipts, one compressed manifest
-   breath, and the footer rules the page off. Direction: design/settlement lower-half spec. */
+   breath, and the footer rules the page off. */
 
 :root { --px-sect: 6rem; --px-band: 5rem; }
 .home { gap: var(--px-sect); }
@@ -2128,10 +2128,9 @@ table.cmp tbody th { font-weight: 500; color: var(--px-muted); background: var(-
 table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
 
 /* === The locked direction ============================================================
-   Built once to the arbiter's ruling of 2026-08-26; structural restaging after this point
-   needs a written business reason. Motion is entrance-only, CSS-owned, and flattened
-   wholesale by prefers-reduced-motion. No atmosphere effects — restraint is the family
-   identity, held long enough to become one. */
+   Motion is entrance-only, CSS-owned, and flattened wholesale by prefers-reduced-motion.
+   No atmosphere effects. Structural restaging after this point is a deliberate change,
+   not a refactor. */
 
 .home.locked { gap: 0; }
 .home.locked > .moment {
@@ -2267,8 +2266,8 @@ table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
 
 /* -- /for-organisers section illustrations --------------------------------------------
    Static SVG diagrams that depict each section's stated mechanism (illustrations.tsx).
-   Deliberately motionless per the Owner's direction for this page; they inherit both
-   themes through the --px-* tokens they are drawn with. Widths are caps, not layouts:
+   Deliberately motionless; they inherit both themes through the --px-* tokens they are
+   drawn with. Widths are caps, not layouts:
    the drawings are block-centred inside the existing text column. */
 .org-illus { margin: 30px auto 6px; width: 100%; justify-self: stretch; }
 .org-illus svg { display: block; margin: 0 auto; height: auto; }

@@ -11,8 +11,8 @@
 --
 -- That matters more here than in most places. The `PlatformCap` is transferable, so "the capability
 -- holder approved it" is not a fixed identity — it is whoever held the cap at that moment, and
--- without the address there is no way to establish which. D-135 leaves "who signs off" open as an
--- operator decision; this is the column that makes any answer to it checkable afterwards.
+-- without the address there is no way to establish which. Who signs off is a deployment choice;
+-- this is the column that makes any answer to it checkable afterwards.
 --
 -- Also widens the revocation path. `markRevoked` previously wrote `rejected`, which conflates two
 -- different events: never admitted, versus admitted and later withdrawn. It now writes `withdrawn`

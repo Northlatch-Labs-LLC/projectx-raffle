@@ -3,11 +3,10 @@
 import { IBM_Plex_Mono, Instrument_Sans } from 'next/font/google';
 
 /**
- * The v3 type system, per the Owner's ruling of 2026-08-27: display is SANS — Instrument Sans
- * semibold, exactly as the Brand Assets comp specifies — the serif direction is dead ("do not
- * build a newsletter"). Instrument Sans carries body and UI; IBM Plex Mono remains the voice of
- * the chain. Each face sits behind one CSS variable, so replacing any of them is a one-line
- * change here and nowhere else.
+ * The v3 type system: display is sans — Instrument Sans semibold, as the Brand Assets comp
+ * specifies. Instrument Sans carries body and UI; IBM Plex Mono remains the voice of the chain.
+ * Each face sits behind one CSS variable, so replacing any of them is a one-line change here and
+ * nowhere else.
  */
 export const display = Instrument_Sans({
   subsets: ['latin'],

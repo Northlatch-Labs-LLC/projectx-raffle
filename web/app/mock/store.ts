@@ -22,7 +22,7 @@ export interface Entry {
   readonly answer: CommittedAnswer;
   readonly paidMinor: bigint;
   readonly atMs: number;
-  /** Free postal entries carry identical odds and pay nothing. RAFFLE-V1.md §2. */
+  /** Free postal entries carry identical odds and pay nothing. */
   readonly free: boolean;
 }
 

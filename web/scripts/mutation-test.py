@@ -12,7 +12,7 @@ removed. No wallet reports that chain, so the guard fired for everybody: every c
 told to switch networks and the entry button was disabled site-wide. Nothing threw. Nothing logged.
 The typecheck passed, the build passed, the site served 200s, and it could not sell a ticket.
 
-That is the failure mode CLAUDE.md section 11 names: a guard that refuses looks identical to a guard
+That is the failure mode this harness exists for: a guard that refuses looks identical to a guard
 that is never reached. So the mutations below run in both directions — one set proves the guard
 still fires on a wallet that really is on testnet, the other proves it stays silent when the wallet
 has told us nothing. Mutation 1 restores the exact defect that shipped.

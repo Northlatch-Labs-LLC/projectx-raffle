@@ -7,7 +7,7 @@ import Link from 'next/link';
  *
  * Privacy and Excluded Jurisdictions are the *same documents* the vault publishes — one policy
  * and one list across both sites, served from each so neither depends on the other being up.
- * Security lives on the hub because the upgrade-authority table covers the whole estate.
+ * Security lives on the hub because the upgrade-authority table covers every deployment.
  */
 const ROUTES = [
   { label: 'Organiser Terms', href: '/legal/organiser-terms' },

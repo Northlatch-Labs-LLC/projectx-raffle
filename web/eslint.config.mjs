@@ -1,4 +1,4 @@
-// Correctness lint, not style lint. This estate's stance (scripts/guardrails.py) is that generic
+// Correctness lint, not style lint. This repository's stance (scripts/guardrails.py) is that generic
 // style checks train people to skim the output — so this config is the Next.js correctness set
 // (rules-of-hooks, no-html-link-for-pages, alt-text, the TypeScript recommendations) and nothing
 // cosmetic. A rule that fires here is a defect shape, not a formatting opinion.

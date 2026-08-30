@@ -11,7 +11,7 @@
 /// (measured — 4,000 entries read back as 64,034 BCS bytes).
 ///
 /// Sixteen thousand is not enough. A 59,900-ticket competition at three or four tickets a head is
-/// 15,000–20,000 entrants, so a flagship raffle would sit exactly on the cap — and the failure
+/// 15,000–20,000 entrants, so a raffle that size would sit exactly on the cap — and the failure
 /// mode is the worst one available: entrant 16,001 simply cannot enter, mid-sale, with no
 /// recovery that is not a new raffle. A `Table` has no such ceiling.
 ///

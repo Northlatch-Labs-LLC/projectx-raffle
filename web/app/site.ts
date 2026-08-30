@@ -10,8 +10,8 @@
  * a hostname that is no longer ours to serve.
  *
  * Moved again on 25 August 2026, to the apex. The V1.0.1 dashboard that held `protocolx.io` was
- * retired at the operator's instruction and the raffle took the address; the estate is now the
- * social site and this one. `raffle.protocolx.io` still resolves to this project and is redirected
+ * retired and the raffle took the address.
+ * `raffle.protocolx.io` still resolves to this project and is redirected
  * here rather than purged — competitions are shared by link, and unlike the August move there are
  * live draws whose addresses are already in circulation.
  *
