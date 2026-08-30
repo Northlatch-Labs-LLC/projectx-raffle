@@ -332,18 +332,46 @@ export default function OrganiserPage() {
   // Either way, anything other than a confirmed `true` withholds the creation form: an unresolved
   // read is not evidence of admission, and rendering the form invites an organiser to fill in a
   // competition the contract will refuse.
-  if (account && admitted !== true) {
+  //
+  // `!account` is in this condition, and that is the point of this change. It used to read
+  // `account && admitted !== true`, so the branch fired only AFTER a wallet was connected — which
+  // means the one visitor who has learned nothing yet, the disconnected stranger arriving from an
+  // advert, fell straight through to the creation form below. They met eighteen fields under
+  // "Create a competition", a blocker reading "Connect a wallet to create", and no mention
+  // anywhere that admission exists. The wall arrived at the moment they connected, after they had
+  // filled the thing in. The comment further down already says admission should be "stated before
+  // the form, not discovered at signing"; it simply was not true of the disconnected case.
+  //
+  // Three states share this panel and conflating them misleads in three different directions, so
+  // they are named rather than inferred from a two-armed ternary:
+  //
+  //   disconnected — no wallet, so admission is UNKNOWN. Must not imply a refusal it has not
+  //                  observed, and must not imply an approval either. An already-approved
+  //                  organiser lands here too, and the copy has to be true for them as well.
+  //   refused      — a definite `false`. Also where a failed chain read lands, fail-closed.
+  //   checking     — the read is in flight with a wallet connected.
+  const stage = !account ? 'disconnected' : admitted === false ? 'refused' : 'checking';
+
+  if (!account || admitted !== true) {
     return (
       <div className={`${v3s.page} ${v3Fonts}`}>
         <V3Nav />
         <main>
           <section className="hero">
             <p className="promoter">Organiser console</p>
-            <h1>{admitted === false ? 'Admission required' : 'Checking your admission…'}</h1>
+            <h1>
+              {stage === 'disconnected'
+                ? 'Approved organisers only'
+                : stage === 'refused'
+                  ? 'Admission required'
+                  : 'Checking your admission…'}
+            </h1>
             <p className="lede">
-              {admitted === false
-                ? 'Competitions are created by approved organisers only. Approval binds to a wallet address, and this one is not on the platform allowlist.'
-                : 'Checking whether this wallet is on the platform allowlist.'}
+              {stage === 'disconnected'
+                ? 'Competitions are created by approved organisers only, and approval binds to a single wallet address. Connect the wallet you were approved with, or apply below.'
+                : stage === 'refused'
+                  ? 'Competitions are created by approved organisers only. Approval binds to a wallet address, and this one is not on the platform allowlist.'
+                  : 'Checking whether this wallet is on the platform allowlist.'}
             </p>
           </section>
 
@@ -357,8 +385,14 @@ export default function OrganiserPage() {
             <p className="actions">
               <a className="primary" href="/organiser/apply">Start an application</a>
             </p>
-            <p className="muted">This is the address that would be approved:</p>
-            <p className="addr"><code>{account.address}</code></p>
+            {/* Only shown once there is an address to show. Printing this header with nothing
+                under it was the disconnected case's other small lie. */}
+            {account ? (
+              <>
+                <p className="muted">This is the address that would be approved:</p>
+                <p className="addr"><code>{account.address}</code></p>
+              </>
+            ) : null}
             <p className="muted">
               Approval takes effect immediately and does not require you to reconnect. Read the{' '}
               <a href="/legal/organiser-terms">Organiser Terms</a> before you apply.
