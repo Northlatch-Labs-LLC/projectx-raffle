@@ -41,7 +41,7 @@ Winning addresses are public on chain. {NOTIFICATION_METHOD}. If a winner cannot
 
 ## 7. Conditions
 
-Entries obtained by fraud, automation, or misrepresentation of location may be disqualified by the Organiser. The Organiser may cancel the competition before the draw if it becomes unlawful or impossible to run; any paid entry fees will then be refunded by the Organiser. By entering you agree to these terms, the Interface Terms of the site, and the Excluded Jurisdictions page.
+Entries obtained by fraud, automation, or misrepresentation of location may be disqualified by the Organiser. The Organiser may cancel the competition if it becomes unlawful or impossible to run, but only before the entrant list is sealed and only while tickets remain unsold: the contract refuses a cancellation once the list is sealed, and refuses one at any time once every ticket has been sold. A cancellation puts the competition into refunding. Each entrant then claims their own paid entry fees back in full, from the contract's escrow, by their own transaction — the Organiser never holds those fees and has no power to withhold, delay or reduce a refund. By entering you agree to these terms, the Interface Terms of the site, and the Excluded Jurisdictions page.
 
 ## 8. Privacy
 
