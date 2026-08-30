@@ -235,7 +235,7 @@ export default async function ForOrganisersPage() {
         <div className={s.panel} style={{ padding: '28px 34px', maxWidth: 760, margin: '0 auto 36px' }}>
           <p className={s.kicker} style={{ marginBottom: 12 }}>What it costs you — all of it</p>
           <div style={{ display: 'grid', gap: 10, fontSize: 14.5, lineHeight: 1.55, color: 'var(--v3-body)' }}>
-            <div className={s.item}><span className={s.itemNum}>01</span><span>The fee shown live above — locked into your competition at creation, taken by the contract at settlement. Nothing else: no listing fee, no subscription.</span></div>
+            <div className={s.item}><span className={s.itemNum}>01</span><span>The fee shown live above — locked into your competition at creation, and claimed from escrow on its own transaction after the draw, never before it. Nothing else: no listing fee, no subscription.</span></div>
             <div className={s.item}><span className={s.itemNum}>02</span><span>Your legal name and contact are published on every competition you run — entrants must be able to see whose promise the prize is.</span></div>
             <div className={s.item}><span className={s.itemNum}>03</span><span>The refund rule and the anyone-can-trigger draw are enforced against you by the same contract that protects your entrants.</span></div>
             <div className={s.item}><span className={s.itemNum}>04</span><span>Applications are reviewed by hand by Northlatch Labs LLC, the operator named in the terms — you hear the outcome by email.</span></div>

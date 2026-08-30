@@ -284,7 +284,7 @@ export default function CompetitionPage() {
           <p className="lede">{spec.prizeDescription}</p>
           <ul className="tags">
             {spec.gasSponsored && <li className="badge cyan dot">No network fees — paid by the organiser</li>}
-            {spec.freeRoutes.length > 0 && <li className="badge accent">Free entry available · same chance</li>}
+            {spec.freeRoutes.length > 0 && <li className="badge accent">Free entry available · same weight</li>}
             <li className="badge">Skill question required</li>
           </ul>
         </section>
@@ -378,17 +378,29 @@ export default function CompetitionPage() {
           <div className="stat">
             <span className="k">Draw</span>
             <span className="v">{new Date(spec.drawAtMs).toLocaleString()}</span>
-            <small>If {spec.organiserLegalName} does not trigger it, anyone can.</small>
+            {/* `draw_permissionless` waits for `draw_at_ms + operator_window_ms`
+                (raffle_v1.move:596-600), not for the draw time. */}
+            <small>
+              {spec.organiserLegalName} has an exclusive window from this time. Once it passes,
+              anyone can trigger the draw.
+            </small>
           </div>
+          {/* `sold` is every ticket in the draw, paid and free alike. The minimum is judged on
+              PAID tickets only (`close`, raffle_v1.move:544 — `paid_tickets() >= min_tickets`),
+              so this figure can pass the minimum while the paid count has not. The label says
+              "taken" rather than "sold" for that reason, and the note below says the rest. */}
           <div className="stat wide">
-            <span className="k">Tickets sold</span>
+            <span className="k">Tickets taken</span>
             <span className="v">{raffle.sold.toLocaleString()} / {spec.totalTickets.toLocaleString()} · {pct}%</span>
             <div className="bar-track" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
               <div className="bar-fill" style={{ width: `${pct}%` }} />
             </div>
             <small>
-              Minimum {spec.minTickets.toLocaleString()} for the draw to go ahead. Below that at close,
-              every entrant is refunded by the contract — not by request.
+              Paid and free entries together. The draw goes ahead only if at least{' '}
+              {spec.minTickets.toLocaleString()} of them were <strong>paid for</strong> — free
+              entries carry full weight in the draw but do not count toward that minimum, so this
+              figure can pass it while the paid count has not. Below the minimum at close, every
+              entrant who paid can claim a full refund from the contract on their own transaction.
             </small>
           </div>
         </section>
@@ -398,12 +410,38 @@ export default function CompetitionPage() {
             already been paid" are very different things to read about your own money. */}
         {raffle.state === STATE.REFUNDING && (
           <section className="panel refund">
-            <p className="label">This competition closed under its minimum</p>
-            <h2>Every entrant gets their money back.</h2>
+            {/* REFUNDING has two doors, and this panel used to state one of them
+                unconditionally. `close` sends a competition here when the paid-ticket minimum
+                was missed (raffle_v1.move:544-545); `cancel` and `cancel_before_close`
+                (:551-578) also send it here from OPEN, at the organiser's choice and possibly
+                well above the minimum — at which point "150 were needed and 400 sold" is
+                self-contradicting nonsense to read about your own money. Branched on
+                `sold < minTickets`, the same test `results/page.tsx` and `CompetitionGrid.tsx`
+                already use. The test is a reading of the outcome, not the contract's own
+                arithmetic — the contract compares PAID tickets and the client cannot read that
+                figure — so the second arm describes what happened without asserting a cause the
+                page cannot prove. */}
+            <p className="label">
+              {raffle.sold < spec.minTickets
+                ? 'This competition closed under its minimum'
+                : 'This competition is refunding'}
+            </p>
+            <h2>Every entrant who paid gets their money back.</h2>
             <p className="muted">
-              {spec.minTickets.toLocaleString()} tickets were needed and {raffle.sold.toLocaleString()}{' '}
-              sold, so the contract moved to refunding instead of drawing. Each entrant claims their
-              own — it is your transaction, it cannot be withheld, and there is no deadline.
+              {raffle.sold < spec.minTickets ? (
+                <>
+                  It needed {spec.minTickets.toLocaleString()} paid tickets and did not reach
+                  them, so at close the contract moved to refunding instead of drawing.
+                </>
+              ) : (
+                <>
+                  The draw did not run. Above the minimum this state is reached only when the
+                  organiser ends a competition before its entrant list is sealed — the contract
+                  allows that nowhere else, and never once every ticket has sold.
+                </>
+              )}{' '}
+              Each entrant claims their own — it is your transaction, it cannot be withheld, and
+              there is no deadline.
             </p>
 
             {!account ? (
@@ -549,7 +587,7 @@ export default function CompetitionPage() {
         {spec.freeRoutes.length > 0 && (
           <section className="panel routes">
             <p className="label">Enter for free</p>
-            <h2>Every free entry has exactly the same chance of winning as a paid ticket.</h2>
+            <h2>A free entry weighs exactly what a paid ticket weighs.</h2>
             <p className="muted">
               A free entry is one ticket, in the same sealed list, with the same weight in the
               draw — the contract adds exactly the weight a paid ticket adds. Free entries are
@@ -579,7 +617,7 @@ export default function CompetitionPage() {
             <li><div><b>The winning number comes from the blockchain.</b> It does not exist until the draw transaction runs, so nobody can know it or steer it beforehand.</div></li>
             <li><div><b>Retrying is impossible, not merely unprofitable.</b> Sui refuses any transaction that places another command after one using randomness, so a “draw, and cancel it if I lose” attempt is rejected before it ever executes.</div></li>
             <li><div><b>The draw happens once.</b> A second attempt is rejected by the contract.</div></li>
-            <li><div><b>The draw does not need the organiser.</b> After the draw time, anyone can trigger it.</div></li>
+            <li><div><b>The draw does not need the organiser.</b> They hold an exclusive window that starts at the draw time; once it passes, anyone can trigger the draw. An absent organiser delays a result — they cannot withhold one.</div></li>
           </ol>
           <p className="muted small">
             ProtocolX (operated by Northlatch Labs LLC) provides the draw software. We are not the promoter, we do not hold
@@ -598,15 +636,19 @@ export default function CompetitionPage() {
           </h2>
           <p className="muted">
             Rebuilt from every entry transaction on chain, not from a list we keep. Tickets are
-            chances: hold ten of a hundred and you hold ten of the hundred numbers that can win —
-            one entrant record, ten ways to be drawn. A free entry appears here identically.
+            weight: hold ten of a hundred and you hold ten of the hundred numbers the draw can
+            land on — one entrant record, ten places in the list. A free entry appears here
+            identically.
           </p>
           {entrants && entrants.participants.length > 0 && (
             <>
               <div className="tablewrap">
                 <table className="entranttable">
                   <thead>
-                    <tr><th>Entrant</th><th className="num">Tickets</th><th className="num">Chance</th><th>Entered</th></tr>
+                    {/* Not "Chance". A column of per-entrant percentages under that heading is
+                        an odds table, which this product does not publish. Same number, named
+                        for what the contract actually holds: a share of a sealed list. */}
+                    <tr><th>Entrant</th><th className="num">Tickets</th><th className="num">Share of the list</th><th>Entered</th></tr>
                   </thead>
                   <tbody>
                     {entrants.participants.map((p) => {

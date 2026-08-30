@@ -116,7 +116,7 @@ export default function RulesPage() {
             </div>
             <div className={s3.invRow}>
               <span className={`${s3.invNum} ${s3.mint}`}>05</span>
-              <div><strong style={{ fontSize: 16 }}>The draw does not need the organiser.</strong><span style={{ fontSize: 14, color: 'var(--v3-soft)' }}> After the draw time, anyone can trigger it — an absent organiser delays a result, never withholds one.</span></div>
+              <div><strong style={{ fontSize: 16 }}>The draw does not need the organiser.</strong><span style={{ fontSize: 14, color: 'var(--v3-soft)' }}> They hold an exclusive window that starts at the draw time; once it passes, anyone can trigger the draw — an absent organiser delays a result, never withholds one.</span></div>
               <span className={s3.invMark} style={{ width: 14, height: 14, borderRadius: '50%', border: '1.5px solid var(--v3-mint)' }} />
             </div>
           </div>
@@ -187,9 +187,9 @@ export default function RulesPage() {
           ) : (
             <>
               <p>
-                A free entry carries <strong>exactly the same chance of winning</strong> as a paid
-                ticket. One free entry is one ticket, placed in the same sealed list with the same
-                weight. This is enforced by the contract, not by policy.
+                A free entry <strong>weighs exactly what a paid ticket weighs</strong>. One free
+                entry is one ticket, placed in the same sealed list with the same weight. This is
+                enforced by the contract, not by policy.
               </p>
               {spec.freeRoutes.map((r) => (
                 <div key={r.kind} className="ruleblock">
@@ -203,13 +203,17 @@ export default function RulesPage() {
             </>
           )}
 
-          <h2>5 · Minimum tickets, and what happens if they are not sold</h2>
+          <h2>5 · Minimum paid tickets, and what happens if they are not sold</h2>
           <p>
-            The draw goes ahead only if at least <strong>{spec.minTickets.toLocaleString()}</strong> tickets
-            are sold by the close. If fewer are sold, the competition does not run and{' '}
-            <strong>every entrant is refunded in full</strong>. The refund is a function of the
-            contract that any entrant may call for themselves; it does not depend on the promoter
-            processing it, and it cannot be withheld.
+            The draw goes ahead only if at least <strong>{spec.minTickets.toLocaleString()} paid</strong>{' '}
+            tickets are sold by the close. Free entries are full entries in the draw and carry the
+            same weight as a paid ticket, but they do not count toward this minimum — the contract
+            measures it on tickets somebody paid for, so that the party granting free entries
+            cannot use them to convert an owed refund into a payout. If fewer paid tickets are
+            sold, the competition does not run and{' '}
+            <strong>every entrant who paid is refunded in full</strong>. The refund is a function of
+            the contract that any entrant may call for themselves; it does not depend on the
+            promoter processing it, and it cannot be withheld.
           </p>
 
           <h2>6 · The draw</h2>
@@ -217,7 +221,7 @@ export default function RulesPage() {
           <ol>
             <li>When sales close, the list of entries is sealed. Nothing can be added or removed.</li>
             <li>The draw transaction obtains a random number from the Sui network’s randomness beacon. This number does not exist before the transaction executes and cannot be predicted or influenced by the promoter, by ProtocolX, or by any entrant.</li>
-            <li>That number selects one ticket from the sealed list. Every ticket has an equal chance.</li>
+            <li>That number selects one ticket from the sealed list. Every ticket carries equal weight.</li>
             <li>The result is written on chain once. The contract rejects any further attempt to draw, so a draw cannot be repeated or replaced.</li>
             <li>If the promoter has not triggered the draw within their exclusive window, <strong>any person may trigger it</strong>. The result cannot be indefinitely withheld.</li>
           </ol>

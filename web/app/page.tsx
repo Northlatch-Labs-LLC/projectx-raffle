@@ -93,9 +93,10 @@ export default async function HomePage() {
           <h1 className={s.h1}>The raffle that runs <em className={s.em}>in public.</em></h1>
           <p className={s.body} style={{ fontSize: 18, margin: '0 auto 30px', maxWidth: '52ch' }}>
             Buy a ticket and watch your money the whole way. It sits in a vault everyone can
-            see, handled by the contract, never the organiser: at the draw the pot settles
-            instantly, and below the minimum every entrant claims a full refund. The prize is
-            the organiser&rsquo;s promise — we name them, so you know whose.
+            see, handled by the contract, never the organiser: at the draw the contract names
+            the winner and the ticket money is released to the organiser, less the fee — and
+            below the minimum every entrant claims a full refund instead. The prize is the
+            organiser&rsquo;s promise — we name them, so you know whose.
           </p>
           <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
             <a className={s.btn} href="/competitions">See open competitions</a>
@@ -115,7 +116,7 @@ export default async function HomePage() {
               <div className={s.line} style={{ animationDelay: '2.8s' }}>21:59:58 · free entry #214 · <span className={s.soft}>equal weight</span></div>
               <div className={s.line} style={{ animationDelay: '4.4s', color: 'var(--v3-ink)' }}>22:00:00 · sales closed — <span className={s.gold}>list sealed · 214 entries</span></div>
               <div className={s.line} style={{ animationDelay: '6s' }}>22:00:06 · Sui randomness → <span className={s.ink}>ticket 147</span></div>
-              <div className={s.line} style={{ animationDelay: '7.4s', color: 'var(--v3-gold)' }}>22:00:06 · winner 0x2ba9…77e4 paid · same motion</div>
+              <div className={s.line} style={{ animationDelay: '7.4s', color: 'var(--v3-gold)' }}>22:00:06 · winner 0x2ba9…77e4 recorded · escrow → organiser</div>
               <div className={`${s.line} ${s.termFoot}`} style={{ animationDelay: '9s' }}>receipt written ✓ · re-derive anytime</div>
             </div>
           </div>
@@ -144,7 +145,7 @@ export default async function HomePage() {
                   <span>competition created · <span className={s.ink}>fee locked at creation</span></span>
                   <span>list sealed · <span className={s.gold}>214 entries</span></span>
                   <span>Sui randomness → <span className={s.ink}>ticket 147</span></span>
-                  <span>winner 0x2ba9…77e4 · <span className={s.gold}>paid in the same motion</span></span>
+                  <span>winner 0x2ba9…77e4 · <span className={s.gold}>recorded on chain</span></span>
                   <span>refund claimed · <span className={s.green}>5 SUI returned in full</span></span>
                   <span>receipt written · <span className={s.mint}>re-derivable forever ✓</span></span>
                 </span>
@@ -184,22 +185,25 @@ export default async function HomePage() {
               <div className={`${s.nodeIcon} ${s.nodeIconGold}`}>
                 <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="var(--v3-gold)" /></svg>
               </div>
-              <div className={s.nodeName} style={{ color: 'var(--v3-gold)' }}>Winner</div>
+              <div className={s.nodeName} style={{ color: 'var(--v3-gold)' }}>Organiser</div>
               <div className={s.nodeSub}>OR FULL REFUND · EVERY ENTRANT</div>
             </div>
           </div>
         </div>
         <p className={s.body} style={{ maxWidth: '70ch', margin: 0 }}>
           From the moment you buy, your coin sits where anyone can watch it. The organiser never
-          holds it. At the draw it goes to the winner — and if the competition doesn&rsquo;t reach
-          its minimum, you claim your money back yourself, in full, from the contract. Not a
-          promise: it&rsquo;s how the machine is built.
+          holds it. At the draw the contract writes down who won and moves nothing; the ticket
+          money is then released to the organiser, less the fee, on a separate claim you can read
+          on chain. The prize itself is theirs to hand over — the contract names the winner, it
+          does not deliver the prize. And if the competition doesn&rsquo;t reach its minimum,
+          nobody releases anything: you claim your money back yourself, in full, from the
+          contract. Not a promise. A function.
         </p>
       </section>
 
       <section id="how" className={s.wrap} style={{ paddingBottom: 88 }}>
         <p className={s.kicker}>How a draw works</p>
-        <h2 className={s.h2}>Sealed first. Drawn second. <em className={s.em}>Settled in the same breath.</em></h2>
+        <h2 className={s.h2}>Sealed first. Drawn second. <em className={s.em}>Every payment its own claim.</em></h2>
         <div className={s.cards3}>
           <div className={s.card}>
             <div className={s.cardArt}>
@@ -221,7 +225,7 @@ export default async function HomePage() {
             </div>
             <div className={s.cardBody}>
               <div className={s.cardHead}><span className={s.cardTitle}>Every entry lands on chain</span><span className={s.cardNum}>01</span></div>
-              <p className={s.cardText}>Each ticket is recorded the moment it&rsquo;s bought — paid or free, one entry, one equal chance.</p>
+              <p className={s.cardText}>Each ticket is recorded the moment it&rsquo;s bought — paid or free, one entry, one equal weight.</p>
             </div>
           </div>
           <div className={s.card}>
@@ -271,8 +275,8 @@ export default async function HomePage() {
               </svg>
             </div>
             <div className={s.cardBody}>
-              <div className={s.cardHead}><span className={s.cardTitle}>The chain picks — and pays</span><span className={s.cardNum}>03</span></div>
-              <p className={s.cardText}>Sui&rsquo;s randomness delivers the number and the winner is paid in the same motion. Once, and only once.</p>
+              <div className={s.cardHead}><span className={s.cardTitle}>The chain picks the number</span><span className={s.cardNum}>03</span></div>
+              <p className={s.cardText}>Sui&rsquo;s randomness delivers the number and the contract writes down who won. Once, and only once. Money moves afterwards, on separate claims anyone can read.</p>
             </div>
           </div>
         </div>
@@ -400,7 +404,7 @@ export default async function HomePage() {
           <div className={s.cols5}>
             <div className={s.gItem}><span className={s.gNum}>01</span><span className={s.gText}>Sealed first, drawn second — re-derive it anytime</span></div>
             <div className={s.gItem}><span className={s.gNum}>02</span><span className={s.gText}>One draw, on the record for good</span></div>
-            <div className={s.gItem}><span className={s.gNum}>03</span><span className={s.gText}>Every entry holds one equal chance, free or paid</span></div>
+            <div className={s.gItem}><span className={s.gNum}>03</span><span className={s.gText}>Every entry carries equal weight, free or paid</span></div>
             <div className={s.gItem}><span className={s.gNum} style={{ color: 'var(--v3-green)' }}>04</span><span className={s.gText}>Below the minimum, a full refund — from the contract</span></div>
             <div className={s.gItem}><span className={s.gNum} style={{ color: 'var(--v3-gold)' }}>05</span><span className={s.gText}>After the organiser&rsquo;s window, anyone can start the draw</span></div>
           </div>

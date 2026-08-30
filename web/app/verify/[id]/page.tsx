@@ -370,8 +370,11 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
                     `${String(s.detail.tickets)} ${
                       s.detail.free ? 'free entries' : 'tickets'
                     } from ${short(String(s.detail.entrant))}`}
+                  {/* `sold` on the RaffleClosed event is every ticket in the draw; `minimum_met`
+                      is judged on PAID tickets alone (raffle_v1.move:544). Naming both for what
+                      they are stops the two numbers reading as a contradiction. */}
                   {s.kind === 'sealed' &&
-                    `Entrant list sealed — ${String(s.detail.sold)} sold, minimum ${
+                    `Entrant list sealed — ${String(s.detail.sold)} tickets in the draw, paid-ticket minimum ${
                       s.detail.minimum_met ? 'met' : 'not met'
                     }`}
                   {s.kind === 'drawn' && `Winner drawn — number #${String(s.detail.winning_ticket)}`}

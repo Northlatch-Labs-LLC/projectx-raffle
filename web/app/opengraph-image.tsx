@@ -148,7 +148,7 @@ export default async function OpengraphImage() {
         {/* Fact rail. */}
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <div style={{ display: 'flex', fontSize: 19, letterSpacing: 1, color: '#9fb8bd' }}>
-            <span>{fee ? `Fee ${fee}, locked at creation, taken by the contract at settlement` : 'The fee is locked at creation, taken by the contract at settlement'}</span>
+            <span>{fee ? `Fee ${fee}, locked at creation, claimed from escrow after the draw` : 'The fee is locked at creation, claimed from escrow after the draw'}</span>
           </div>
           <div style={{ display: 'flex', flexGrow: 1 }} />
           <div style={{ display: 'flex', fontSize: 19, letterSpacing: 1, color: '#9fb8bd' }}>
