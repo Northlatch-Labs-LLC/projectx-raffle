@@ -159,7 +159,7 @@ export default function OrganiserPage() {
 
   const built = useMemo(() => {
     try {
-      if (!deployment) throw new RaffleError('The raffle contract is not deployed.');
+      if (!deployment) throw new RaffleError('The draw contract is not deployed.');
       const ticketPriceMinor = toMinor(price, D);
       const total = Number(totalTickets), min = Number(minTickets), cap = Number(maxPerEntrant);
       const o = fromLocalInput(opensAt), c = fromLocalInput(closesAt), dr = fromLocalInput(drawAt);
@@ -169,7 +169,7 @@ export default function OrganiserPage() {
       // schedule passed here and aborted after the organiser had already signed.
       if (ticketPriceMinor <= 0n) throw new RaffleError('Ticket price must be greater than zero.');
       if (!Number.isInteger(total) || total < 1) throw new RaffleError('Total tickets must be at least 1.');
-      if (!Number.isInteger(min) || min < 1 || min > total) throw new RaffleError('Minimum must be between 1 and the total — otherwise the raffle could never succeed.');
+      if (!Number.isInteger(min) || min < 1 || min > total) throw new RaffleError('Minimum must be between 1 and the total — otherwise the competition could never succeed.');
       if (!Number.isInteger(cap) || cap < 1 || cap > total) throw new RaffleError('Maximum per entrant must be between 1 and the total.');
       if (!legalName.trim() || !title.trim() || !prize.trim()) throw new RaffleError('Legal name, title and prize are all required.');
       if (!(o < c)) throw new RaffleError('Sales must close after they open.');

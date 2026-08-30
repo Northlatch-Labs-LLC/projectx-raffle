@@ -90,7 +90,7 @@ export default async function HomePage() {
       <header className={s.hero}>
         <div>
           <p className={s.kicker} style={{ marginBottom: 18 }}>Verifiable prize competitions</p>
-          <h1 className={s.h1}>The raffle that runs <em className={s.em}>in public.</em></h1>
+          <h1 className={s.h1}>The draw that runs <em className={s.em}>in public.</em></h1>
           <p className={s.body} style={{ fontSize: 18, margin: '0 auto 30px', maxWidth: '52ch' }}>
             Buy a ticket and watch your money the whole way. It sits in a vault everyone can
             see, handled by the contract, never the organiser: at the draw the contract names

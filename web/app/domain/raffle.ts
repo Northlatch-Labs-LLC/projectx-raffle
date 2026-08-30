@@ -127,7 +127,7 @@ export function validateSpec(spec: RaffleSpec): void {
     throw new RaffleError('Minimum tickets must be a whole number of at least 1.');
   }
   if (spec.minTickets > spec.totalTickets) {
-    throw new RaffleError('Minimum tickets cannot exceed total tickets — the raffle could never succeed.');
+    throw new RaffleError('Minimum tickets cannot exceed total tickets — the competition could never succeed.');
   }
   if (!Number.isInteger(spec.maxPerEntrant) || spec.maxPerEntrant < 1) {
     throw new RaffleError('Maximum per entrant must be at least 1.');

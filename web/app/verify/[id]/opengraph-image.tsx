@@ -122,7 +122,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
               <span style={{ color: '#6be8d8' }}>x</span>
             </div>
             <div style={{ display: 'flex', fontSize: 14, letterSpacing: 2, color: '#9fb8bd', marginLeft: 10 }}>
-              <span>raffle · on sui</span>
+              <span>competitions · on sui</span>
             </div>
           </div>
           <div

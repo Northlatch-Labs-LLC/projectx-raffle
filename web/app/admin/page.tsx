@@ -122,7 +122,7 @@ export default function AdminPage() {
 
         {!deployment ? (
           <section className="panel">
-            <p className="muted">The raffle contract is not deployed on mainnet.</p>
+            <p className="muted">The draw contract is not deployed on mainnet.</p>
           </section>
         ) : (
           <>

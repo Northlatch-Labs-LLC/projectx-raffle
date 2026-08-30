@@ -3,7 +3,7 @@
 import { ImageResponse } from 'next/og';
 import { DEPLOYMENT, RPC } from './chain/deployments';
 
-export const alt = 'ProtocolX — the raffle that runs in public';
+export const alt = 'ProtocolX — the draw that runs in public';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -81,7 +81,7 @@ export default async function OpengraphImage() {
               <span style={{ color: '#6be8d8' }}>x</span>
             </div>
             <div style={{ display: 'flex', fontSize: 16, letterSpacing: 3, color: '#9fb8bd', marginLeft: 14 }}>
-              <span>raffle · on sui</span>
+              <span>competitions · on sui</span>
             </div>
           </div>
           <div style={{ display: 'flex', flexGrow: 1 }} />
@@ -105,7 +105,7 @@ export default async function OpengraphImage() {
         {/* The headline the site opens with — the emphasised clause in aqua italic. */}
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 66, fontWeight: 600, letterSpacing: -1.5 }}>
-            <span>The raffle that runs</span>
+            <span>The draw that runs</span>
             <span>&nbsp;</span>
             <span style={{ color: '#6be8d8', fontStyle: 'italic' }}>in public.</span>
           </div>

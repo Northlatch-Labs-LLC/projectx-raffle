@@ -53,7 +53,7 @@ export function V3Nav({ active = null }: { active?: V3Tab }) {
     <div className={s.aurora} aria-hidden="true"><i /><i /></div>
     <nav className={s.nav}>
       <a className={s.skip} href="#main">Skip to content</a>
-      <Link className={s.navBrand} href="/"><V3EmblemBorder size={34} /><span className={s.navWord}>protocol<em>x</em></span><sup>raffle · on sui</sup></Link>
+      <Link className={s.navBrand} href="/"><V3EmblemBorder size={34} /><span className={s.navWord}>protocol<em>x</em></span><sup>competitions · on sui</sup></Link>
       {/* CSS-only disclosure: the checkbox precedes the links and the burger label so the
           checked state can drive both through sibling selectors — no client JS in the nav.
           The checkbox is visually hidden but keeps its place in the tab order, so keyboard
@@ -123,7 +123,7 @@ export function V3Footer({ lastSettlement }: { lastSettlement: string | null }) 
       </div>
       <div className={s.footCols}>
         <div className={s.footBrandCol}>
-          <div className={s.navBrand} style={{ fontSize: 20, marginBottom: 10 }}><V3EmblemBorder size={40} /><span className={s.navWord}>protocol<em>x</em></span><sup>raffle · on sui</sup></div>
+          <div className={s.navBrand} style={{ fontSize: 20, marginBottom: 10 }}><V3EmblemBorder size={40} /><span className={s.navWord}>protocol<em>x</em></span><sup>competitions · on sui</sup></div>
           <p className={s.bText} style={{ maxWidth: '38ch' }}>Draw infrastructure for competition organisers. The winner is chosen on chain, in public, from a list sealed before the draw begins.</p>
         </div>
         <div className={s.footCol}>
