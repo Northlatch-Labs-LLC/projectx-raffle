@@ -53,7 +53,7 @@ You represent and warrant, on creation of the Competition and continuously while
 
 ## 5. Fees
 
-The Service fee is a percentage of gross ticket sales, fixed into your Competition at creation, deducted on chain by the contract at settlement, and displayed before you sign the creation transaction. Once a Competition is created its fee rate cannot be raised. Beyond that fee, Northlatch takes no share of entry fees and no share of prizes.
+The Service fee is a percentage of gross ticket sales, fixed into your Competition at creation and displayed before you sign the creation transaction. It is not taken at the draw — the draw moves no money. After the draw, Northlatch claims the fee from the Competition's escrow in a transaction of its own, and you claim your proceeds in a transaction of yours. The two claims are independent and may be made in either order; whichever is made first, what you receive is the gross ticket sales less the fee. Once a Competition is created its fee rate cannot be raised. Beyond that fee, Northlatch takes no share of entry fees and no share of prizes.
 
 ## 6. Indemnity
 

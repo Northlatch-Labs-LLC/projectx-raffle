@@ -29,6 +29,22 @@ export interface RafflePresentation {
   readonly question: SkillQuestion;
   readonly freeRoutes: readonly FreeEntryRoute[];
   readonly gasSponsored: boolean;
+  /**
+   * The promoter's postal address, in full, as an entrant would write it on an envelope.
+   *
+   * Absent by default and absent everywhere else in this codebase: the promoter disclosure block
+   * publishes legal name, country and contact email, and nothing publishes a postal address. A
+   * postal free entry route that says "send it to the promoter's registered address" is therefore
+   * a route nobody can use, which is worse than no postal route at all — the free route is the
+   * legal spine of a paid-entry prize competition and it has to actually work.
+   *
+   * So the postal route is generated from this field and only from this field. Supply the address
+   * here — in `PRESENTATIONS` for one organiser, or in `DEFAULT_PRESENTATION` for all of them —
+   * and the postal route appears, correctly addressed, on the competition page, in the rules and
+   * in the disclosure block. Leave it out and the online route stands alone. Restoring the postal
+   * route is one value, not a code change.
+   */
+  readonly promoterPostalAddress?: string;
 }
 
 /**
@@ -72,6 +88,19 @@ export const DEPLOYMENT: Deployment = {
  * A skill question is required before entry, so one always has to be present. Keying it to a
  * single raffle id meant a new competition could not be entered until somebody edited this file,
  * which is a deployment standing between an organiser and their own sales.
+ *
+ * # The default question is deliberately easy, and that is the design
+ *
+ * `PRESENTATIONS` is empty, so the question below gates every competition on the service. It is
+ * not an oversight and it is not a placeholder waiting for something harder. Four choices and a
+ * low bar are the point: the gate exists to establish that a real person of sound mind made a
+ * deliberate choice to enter, so what it filters is confusion and accident, not knowledge. An
+ * entrant who cannot be bothered to read one line has not entered by mistake — they have not
+ * entered.
+ *
+ * Do not raise the difficulty here. An organiser who needs a harder question for their own
+ * competition sets one in `PRESENTATIONS`; the warranty in Organiser Terms §3(c) is theirs to
+ * meet, and this default does not decide it for them.
  */
 export const DEFAULT_PRESENTATION: RafflePresentation = {
   question: {
@@ -81,17 +110,10 @@ export const DEFAULT_PRESENTATION: RafflePresentation = {
   },
   freeRoutes: [
     {
-      kind: 'postal',
-      label: 'Free postal entry',
-      instructions:
-        'Send an unenclosed postcard with your full name, address, email, the competition title and your answer to the skill question to the promoter’s registered address. One entry per postcard. It must arrive before sales close, and it carries exactly the same weight in the draw as a paid ticket.',
-      maxPerEntrant: 1,
-    },
-    {
       kind: 'online',
       label: 'Free online entry',
       instructions:
-        'Email the promoter with your full name, address, the competition title and your answer to the skill question. One entry per person. Your request must arrive before sales close, and the promoter records your entry on chain, where it carries exactly the same weight as a paid ticket.',
+        'Email the promoter — their address is in the promoter disclosure at the top of the competition page — with your full name, postal address, the competition title and your answer to the skill question. One free entry per person, however many emails you send. Your request must arrive before sales close, and the promoter records your entry on chain, where it carries exactly the same weight as a paid ticket.',
       maxPerEntrant: 1,
     },
   ],
@@ -104,8 +126,42 @@ export const DEFAULT_PRESENTATION: RafflePresentation = {
  */
 export const PRESENTATIONS: Record<string, RafflePresentation> = {};
 
+/**
+ * The postal route, written around an address that exists.
+ *
+ * "One entry per postcard" used to sit in this string next to `maxPerEntrant: 1`, which says the
+ * opposite — one postcard per person in total, not one entry per postcard — and two other pages
+ * print "1 free entry per person". The cap is the true one; the sentence now says what the cap
+ * does.
+ */
+function postalRoute(address: string): FreeEntryRoute {
+  return {
+    kind: 'postal',
+    label: 'Free postal entry',
+    instructions:
+      `Send an unenclosed postcard with your full name, address, email, the competition title and your answer to the skill question to: ${address}. One free entry per person — further postcards add nothing. It must arrive before sales close, and it carries exactly the same weight in the draw as a paid ticket.`,
+    maxPerEntrant: 1,
+  };
+}
+
+/**
+ * Resolved once at module load rather than per call, so the object and the routes array keep a
+ * stable identity. Several pages pass the result straight into a `useMemo` dependency list, and a
+ * fresh array on every call re-fetches the competition in a loop.
+ */
+function resolve(p: RafflePresentation): RafflePresentation {
+  const address = p.promoterPostalAddress?.trim();
+  if (!address) return p;
+  return { ...p, freeRoutes: [postalRoute(address), ...p.freeRoutes] };
+}
+
+const RESOLVED_DEFAULT = resolve(DEFAULT_PRESENTATION);
+const RESOLVED: Record<string, RafflePresentation> = Object.fromEntries(
+  Object.entries(PRESENTATIONS).map(([id, p]) => [id, resolve(p)]),
+);
+
 export function presentationFor(raffleId: string): RafflePresentation {
-  return PRESENTATIONS[raffleId] ?? DEFAULT_PRESENTATION;
+  return RESOLVED[raffleId] ?? RESOLVED_DEFAULT;
 }
 
 /** RPC that still answers. Sui Foundation fullnodes disabled JSON-RPC in July 2026. */

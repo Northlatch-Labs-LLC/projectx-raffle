@@ -9,7 +9,7 @@ import type { MetadataRoute } from 'next';
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'ProtocolX — the raffle that runs in public',
+    name: 'ProtocolX — the draw that runs in public',
     short_name: 'ProtocolX',
     description:
       'Verifiable prize competitions on Sui mainnet: the contract holds every ticket in escrow, seals the entrant list and draws the winning number in public. The prize is the organiser’s own promise.',

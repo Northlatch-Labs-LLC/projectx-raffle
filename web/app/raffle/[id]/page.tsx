@@ -213,7 +213,7 @@ export default function CompetitionPage() {
             <p className="label">What that means</p>
             <ul>
               <li><strong>The contract is live.</strong> The platform exists on mainnet and anyone can read it, but it holds no competition to show you.</li>
-              <li><strong>Nothing is being sold.</strong> This page will not offer tickets until a promoter creates a raffle and the contract reports it open.</li>
+              <li><strong>Nothing is being sold.</strong> This page will not offer tickets until a promoter creates a competition and the contract reports it open.</li>
             </ul>
           </section>
           <StackStrip />
@@ -611,13 +611,37 @@ export default function CompetitionPage() {
 
         <section className="panel guarantee">
           <p className="label">The ProtocolX guarantee</p>
-          <h2>The draw cannot be influenced, repeated, or quietly edited — by the organiser, or by us.</h2>
+          <h2>The winning number cannot be steered, the draw cannot be repeated, and the result cannot be edited — not by the organiser, and not by us.</h2>
+          {/*
+            The one thing an organiser CAN do, stated where the promise is made rather than in a
+            footnote. `record_free_entry` (raffle_v1.move:467) is gated on the OperatorCap the
+            organiser holds, adds full-weight tickets at zero cost, and is capped per address by
+            `max_per_entrant` — but nothing caps it per organiser. So the honest boundary is:
+            they can enlarge the list, they cannot choose where the draw lands. Saying only the
+            second half is what made the old headline false.
+          */}
+          <p className="caveat">
+            <strong>One thing the organiser can do: record free entries.</strong> Recording a free
+            entry is an authority {spec.organiserLegalName} holds, and a free entry weighs exactly
+            what a paid ticket weighs. Each address is held to the same per-entrant cap you are,
+            and nothing at all can be recorded once sales close — but the contract does not limit
+            how many addresses an organiser may record entries for. So an organiser can add weight
+            to the draw at no cost, including to addresses they control, and every share of the
+            list gets smaller, yours included. What they cannot do is choose which entry the draw
+            lands on. Free entries also cannot rescue a competition from its minimum: the refund
+            test counts only tickets somebody paid for.
+          </p>
           <ol className="guarantees">
-            <li><div><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards, and the closing transaction is timestamped on chain.</div></li>
+            <li><div><b>The entrant list is sealed when sales close.</b> Nothing can be added afterwards — not a paid ticket, not a free entry — and the closing transaction is timestamped on chain.</div></li>
             <li><div><b>The winning number comes from the blockchain.</b> It does not exist until the draw transaction runs, so nobody can know it or steer it beforehand.</div></li>
             <li><div><b>Retrying is impossible, not merely unprofitable.</b> Sui refuses any transaction that places another command after one using randomness, so a “draw, and cancel it if I lose” attempt is rejected before it ever executes.</div></li>
             <li><div><b>The draw happens once.</b> A second attempt is rejected by the contract.</div></li>
-            <li><div><b>The draw does not need the organiser.</b> They hold an exclusive window that starts at the draw time; once it passes, anyone can trigger the draw. An absent organiser delays a result — they cannot withhold one.</div></li>
+            {/* Both branches of the rebase were right about a different half.
+                `draw_permissionless` waits for `draw_at_ms + operator_window_ms` (:596-600) and
+                the contract's own note at :594 is the liveness framing; `create_raffle_v2:373`
+                additionally bounds that window at MAX_OPERATOR_WINDOW_MS, seven days. The
+                ceiling is a protection the entrant paid for, so it is named here too. */}
+            <li><div><b>The draw does not need the organiser.</b> They hold an exclusive window that starts at the draw time — fixed when the competition is created, and never longer than seven days. Once it passes, anyone can trigger the draw. An absent organiser delays a result — they cannot withhold one.</div></li>
           </ol>
           <p className="muted small">
             ProtocolX (operated by Northlatch Labs LLC) provides the draw software. We are not the promoter, we do not hold

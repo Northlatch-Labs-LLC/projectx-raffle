@@ -27,7 +27,7 @@ export async function GET() {
   }
 
   const body = `# ProtocolX
-> On-chain raffles on Sui. Ticket funds are escrowed by contract until they are claimed — by the organiser after the draw, or by each entrant as a refund.
+> On-chain prize competitions on Sui. Ticket funds are escrowed by contract until they are claimed — by the organiser after the draw, or by each entrant as a refund.
 
 ProtocolX (${SITE_ORIGIN}) runs verifiable prize competitions:
 - Ticket money is held in smart-contract escrow, never by the organiser
