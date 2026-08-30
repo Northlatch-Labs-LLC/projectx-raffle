@@ -636,13 +636,16 @@ export default function OrganiserPage() {
                     placeholder="Total tickets available" onChange={(e) => setTotalTickets(e.target.value.replace(/[^\d]/g, ''))} />
           </label>
           <label>
-            <span>Minimum to go ahead</span>
+            <span>Minimum paid tickets to go ahead</span>
             <input value={minTickets}
                     placeholder="Below this, everyone is refunded" onChange={(e) => setMinTickets(e.target.value.replace(/[^\d]/g, ''))} />
             <small>
-              Yours to choose, anywhere from 1 to {totalTickets || 'the total'}. Below this at
-              close, the contract refunds every entrant. Set it to <b>1</b> for no minimum — the
-              competition then goes ahead on any sales at all.
+              Yours to choose, anywhere from 1 to {totalTickets || 'the total'}. The contract
+              counts <b>paid</b> tickets against this figure — free entries you record are full
+              entries in the draw but do not count toward it, so you cannot grant your way past
+              your own minimum. Below it at close, the contract refunds every entrant who paid.
+              Set it to <b>1</b> for no real minimum — the competition then goes ahead on any
+              paid sale at all.
             </small>
           </label>
           <label>
@@ -687,8 +690,9 @@ export default function OrganiserPage() {
               <span className="k">Minimum to go ahead</span>
               <span className="v big">{formatMinor(built.ticketPriceMinor * BigInt(built.min), D, S)}</span>
               <small>
-                {price} × your minimum of {built.min.toLocaleString()}. Below this at close, the
-                contract refunds every entrant.
+                {price} × your minimum of {built.min.toLocaleString()} <b>paid</b> tickets. Free
+                entries do not count toward it. Below this at close, the contract refunds every
+                entrant who paid.
               </small>
             </div>
           </section>

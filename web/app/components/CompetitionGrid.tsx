@@ -151,8 +151,9 @@ function ResultCard({ r, D, S, i = 0 }: { r: RaffleSummary; D: number; S: string
             <p className="cprize">
               {r.sold < r.minTickets ? (
                 <>
-                  This competition is refunding: {r.sold.toLocaleString()} of the{' '}
-                  {r.minTickets.toLocaleString()} tickets it needed.
+                  This competition is refunding: it closed below its minimum of{' '}
+                  {r.minTickets.toLocaleString()} paid tickets. Every entrant who paid can claim
+                  in full.
                 </>
               ) : (
                 <>

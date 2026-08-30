@@ -21,22 +21,24 @@ export async function GET() {
   let feeLine = '- The platform fee is written into each competition at creation and shown live on the site';
   try {
     const platform = await readPlatform(serverSuiClient(revalidate), DEPLOYMENT.platformId);
-    feeLine = `- Flat ${(platform.feeBps / 100).toFixed(1)}% platform fee on ticket sales, taken by the contract at settlement; no token, no subscription`;
+    feeLine = `- Flat ${(platform.feeBps / 100).toFixed(1)}% platform fee on ticket sales, claimed from escrow on a separate transaction after the draw, never before it; no token, no subscription`;
   } catch {
     // The generic line above stands; no figure is invented.
   }
 
   const body = `# ProtocolX
-> On-chain raffles on Sui. Ticket funds are escrowed by contract until draw or refund.
+> On-chain raffles on Sui. Ticket funds are escrowed by contract until they are claimed — by the organiser after the draw, or by each entrant as a refund.
 
 ProtocolX (${SITE_ORIGIN}) runs verifiable prize competitions:
 - Ticket money is held in smart-contract escrow, never by the organiser
+- The draw itself moves no money: it records a winner and stops. Escrowed ticket money is released to the ORGANISER on a later, separate claim, less the platform fee
+- The contract does not pay the winner and never holds a prize. The prize is the organiser's own promise, delivered off chain; the contract's job is the escrow, the sealed list and the winning number
 - The winning number comes from Sui's own randomness; the draw is a public transaction anyone can re-derive
 - The entrant list is sealed before the winning number exists; the contract rejects any other order
-- If the minimum ticket count is not met, every entrant can claim a full refund from the contract
+- The minimum is measured on PAID tickets only. Free entries carry full weight in the draw but do not count toward it. If the paid minimum is not met at close, every entrant who paid can claim a full refund from the contract on their own transaction
 - A free promotional entry carries exactly the weight of a paid ticket, enforced by the contract
 ${feeLine}
-- The deployed contract is source-verified on chain and internally audited (no third-party audit)
+- The deployed contract is source-verified on chain and reviewed in house. No third-party audit has been completed
 - Organisers remain the promoters and are responsible for compliance with local prize-competition, sweepstakes and lottery rules, which vary by jurisdiction
 
 ## Pages

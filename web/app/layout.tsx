@@ -19,8 +19,12 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variabl
 
 const SITE = SITE_ORIGIN;
 const TITLE = 'ProtocolX — the raffle that runs in public';
+// The contract records a winner and moves no money in the same transaction (`settle`,
+// raffle_v1.move:604-630); the escrow is released to the ORGANISER by a later
+// `claim_operator_proceeds`, and the prize itself is the organiser's own off-chain promise.
+// This string is the first thing most people read about the product, so it says that.
 const DESCRIPTION =
-  'On-chain raffles on Sui: the contract holds every ticket in escrow, seals the list, draws the number, and pays the winner in public — every step yours to check, tonight or in ten years.';
+  'On-chain raffles on Sui: the contract holds every ticket in escrow, seals the entrant list and draws the winning number in public — yours to check, tonight or in ten years. The prize is the organiser’s promise, and we name them.';
 
 /**
  * `metadataBase` is what makes the relative OG image resolve to an absolute URL. Without it

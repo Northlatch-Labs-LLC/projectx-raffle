@@ -228,9 +228,12 @@ function ResultRow({ r, s }: { r: RaffleSummary; s: Settlement | undefined }) {
       </span>
       <span className={s3.mono} style={{ color: refunded ? 'var(--v3-soft)' : 'var(--v3-gold)', fontSize: 13 }}>
         <span className={s3.cellLabel}>OUTCOME</span>
+        {/* The ENTRIES cell beside this one already prints `sold`, which counts free entries
+            too. The minimum is judged on PAID tickets (raffle_v1.move:544), so this cell names
+            the minimum rather than comparing it against a number that includes free entries. */}
         {refunded
           ? (r.sold < r.minTickets
-              ? `refunded · ${r.sold.toLocaleString()} of ${r.minTickets.toLocaleString()} needed`
+              ? `refunded · below the minimum of ${r.minTickets.toLocaleString()} paid tickets`
               : 'refunded · the draw did not run')
           : r.winner
             ? `${r.winner.slice(0, 8)}…${r.winner.slice(-4)}`

@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'ProtocolX — the raffle that runs in public',
     short_name: 'ProtocolX',
     description:
-      'Verifiable prize competitions on Sui mainnet: the contract holds every ticket in escrow, seals the list, draws the number, and pays the winner in public.',
+      'Verifiable prize competitions on Sui mainnet: the contract holds every ticket in escrow, seals the entrant list and draws the winning number in public. The prize is the organiser’s own promise.',
     start_url: '/',
     display: 'standalone',
     background_color: '#04161d',
