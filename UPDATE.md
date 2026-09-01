@@ -13,6 +13,16 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-08-31 · Copy-matches-contract fixes are MERGED and LIVE — the ten-place payment claim is closed; supersedes the Open lines below
+
+**Who:** desk audit (read-only verification) · **Where:** production protocolx.io + main at `e33dbfd` · **Ref:** PRs #16–#19
+
+Supersedes the two **Open** lines in the entry below. PR #16 (`fix/copy-matches-contract`) landed the payment-story corrections in four named commits: the party that actually refunds is named and the fee timing stated; the postal free route is conditional on an address that exists; what an organiser can do to the draw is said where the promise is made; the chrome says competition, not raffle. PRs #17–#19 followed (held-five fix, governing document committed, comment hygiene).
+
+Verified 2026-08-31 against the live site: the meta description now reads *"The prize is the organiser's promise, and we name them"*, and a repo-wide grep at HEAD finds zero instances of the contract-pays-the-winner phrasing. The remaining findings from the 2026-08-30 audit beyond these PRs were NOT re-verified line-by-line — the audit file stays the worklist; this entry closes only the headline claim.
+
+---
+
 ## 2026-08-30 · Copy audit found 107 findings — the worst is a false claim about who pays
 
 **Who:** Lexi (audit) · **Where:** `operations/copy-audit-protocolx-io-2026-08-30.md`
