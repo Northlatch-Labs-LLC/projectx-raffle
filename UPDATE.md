@@ -13,6 +13,21 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-09-04 · Security sweep: this file's convention corrected going forward
+
+Every entry above and below this one stands as written; law here is never edited, only
+superseded by a newer entry, and this is that entry. The estate's security desk swept every
+repository this company holds for material meant to stay on the local machine and found, among
+entries in this file, a decision quoted word for word and the paths of internal documents named
+directly. Neither belongs in a file whose only job is telling the next reader what changed, why,
+and what was verified.
+
+GOING FORWARD: an entry may state that a decision was made and by whom in role terms, never quote
+the decision's exact wording, and never name the path of an internal report, state file or desk
+tool. Where the fact of a decision matters to the next reader, it is stated as a fact, not as a
+quotation or a path. Findings sit on this repository's own `security/eyes-only` branch; the estate
+sweep's own report is a desk document and is not named here on purpose.
+
 ## 2026-09-03 · MERGED, PUSHED, DEPLOYED. Main is `f11aa5a` (merge of `truth/protocolx-io`): the home page and llms.txt state the record as it is — one settled draw ever (the proving run), no competition open, the promoter as the contract records it; no price or fee figure changed; AMOE and disclaimer untouched. Web typecheck, lint and 102 tests exit 0 before the merge. Pushed to GitHub. Deployed from this laptop by `vercel pull` / `vercel build --prod` / `vercel deploy --prebuilt --prod` with the project's identifiers in the environment (Vercel project `projectx-raffle`, root directory `web`), aliased to https://protocolx.io; live llms.txt read afterwards carries the corrected text. Deploy recorded in the estate ledger. The one-merge-a-week rhythm was broken tonight on the owner's explicit word to ship everything that was ready. Supersedes the "staged, unmerged" entry below.
 
 ## 2026-09-03 · Branch `truth/protocolx-io` staged, unmerged — the Master's truth-pass order
