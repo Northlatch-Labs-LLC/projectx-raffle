@@ -106,7 +106,7 @@ export default async function HomePage() {
           <div className={s.terminal}>
             <div className={s.sealBar} style={{ top: -7 }} />
             <div className={s.sealBar} style={{ bottom: -7 }} />
-            <div className={s.termHead}><span className={s.dot} />How a draw runs — a worked example</div>
+            <div className={s.termHead}><span className={s.dot} />How a draw runs — illustration, not a real draw</div>
             <div>
               <div className={s.line}>21:58:04 · entry #212 · 0x8f3c…1b2a → <span className={s.mint}>escrow</span></div>
               <div className={s.line} style={{ animationDelay: '1.4s' }}>21:59:41 · entry #213 · 0x77aa…9c02 → <span className={s.mint}>escrow</span></div>
@@ -117,7 +117,7 @@ export default async function HomePage() {
               <div className={`${s.line} ${s.termFoot}`} style={{ animationDelay: '9s' }}>receipt written ✓ · re-derive anytime</div>
             </div>
           </div>
-          <div className={s.heroCaption}>{CONTRACT_SHORT} · THE DRAW CONTRACT</div>
+          <div className={s.heroCaption}>Illustration — not a real draw. The one settled draw is on /results. {CONTRACT_SHORT} · THE DRAW CONTRACT</div>
         </div>
       </header>
 
@@ -386,9 +386,9 @@ export default async function HomePage() {
             <div className={s.chip3} style={{ right: '4%', left: 'auto', top: '14%', width: '8%', height: '20%' }} />
             <div className={s.chip2} style={{ right: '10%', top: 'auto', bottom: '14%', width: '6%', height: '16%' }} />
             <div style={{ flex: 1, position: 'relative' }}>
-              <div className={s.nextKicker}><span className={s.dotGold} />Next competition · being prepared</div>
-              <div className={s.nextTitle}>When it opens, every ticket is on the chain <em className={s.em}>from the first entry.</em></div>
-              <div style={{ fontSize: 14, color: 'var(--v3-soft)' }}>Watch this space — or be the one who runs it.</div>
+              <div className={s.nextKicker}><span className={s.dotGold} />No competition is open today</div>
+              <div className={s.nextTitle}>When one opens, every ticket is on the chain <em className={s.em}>from the first entry.</em></div>
+              <div style={{ fontSize: 14, color: 'var(--v3-soft)' }}>Organisers can apply below.</div>
             </div>
             <a className={s.btn} href="#organisers" style={{ flexShrink: 0 }}>Create your competition</a>
           </div>
@@ -412,8 +412,9 @@ export default async function HomePage() {
         <p className={s.kicker}>The organiser&rsquo;s return</p>
         <h2 className={s.h2} style={{ marginBottom: 12 }}>Transparency isn&rsquo;t a cost. <em className={s.em}>It&rsquo;s the pitch.</em></h2>
         <p className={s.body} style={{ color: 'var(--v3-soft)', margin: '0 auto 36px', maxWidth: '64ch' }}>
-          Every guarantee the contract makes to your entrants comes back to you as something
-          easier to sell, easier to defend, and easier to repeat.
+          What we expect: every guarantee the contract makes to your entrants comes back to you as
+          something easier to sell, easier to defend, and easier to repeat. One organiser has run
+          on this — us, so far.
         </p>
         <div className={s.cards4}>
           <div className={s.bCard}>
@@ -434,7 +435,7 @@ export default async function HomePage() {
           <div className={s.bCard}>
             <div className={s.bIcon}><span className={s.mono} style={{ fontSize: 10, letterSpacing: '0.05em', color: 'var(--v3-mint)' }}>8.24</span></div>
             <div className={s.bTitle}>Compliance you can show</div>
-            <p className={s.bText}>Rule 8.24 of the UK&rsquo;s CAP Code — the advertising rules for prize promotions — asks for verifiably random. You link the on-chain record instead of writing assurances — evidence, not paperwork.</p>
+            <p className={s.bText}>Rule 8.24 of the UK&rsquo;s CAP Code asks for verifiably random draws; an on-chain record is evidence you can link. Compliance is the organiser&rsquo;s, and we are not counsel.</p>
           </div>
         </div>
       </section>
@@ -473,7 +474,7 @@ export default async function HomePage() {
           </div>
           <div className={s.feeCard}>
             <svg width="34" height="34" viewBox="0 0 34 34" fill="none" style={{ flexShrink: 0 }} aria-hidden="true"><circle cx="17" cy="17" r="14" stroke="var(--v3-green)" strokeWidth="1.5" /><path d="M11 17l4 4 8-8" stroke="var(--v3-green)" strokeWidth="1.5" fill="none" /></svg>
-            <div className={s.feeText}>Every organiser is a named, registered entity — checked by hand, admitted on chain. Built for CAP Code rule 8.24: verifiably random, re-derivable by anyone.</div>
+            <div className={s.feeText}>Organisers are named, registered entities, checked by hand before they are admitted on chain. So far: one — us. Built for CAP Code rule 8.24: verifiably random, re-derivable by anyone.</div>
           </div>
         </div>
       </section>
