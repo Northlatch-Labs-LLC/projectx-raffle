@@ -38,7 +38,7 @@ ProtocolX (${SITE_ORIGIN}) runs verifiable prize competitions:
 - The minimum is measured on PAID tickets only. Free entries carry full weight in the draw but do not count toward it. If the paid minimum is not met at close, every entrant who paid can claim a full refund from the contract on their own transaction
 - A free promotional entry carries exactly the weight of a paid ticket, enforced by the contract
 ${feeLine}
-- The deployed contract is source-verified on chain and reviewed in house. No third-party audit has been completed
+- The deployed contract is digest-verified against its published source and reviewed in house. No third-party audit has been completed
 - Organisers remain the promoters and are responsible for compliance with local prize-competition, sweepstakes and lottery rules, which vary by jurisdiction
 
 ## Pages
@@ -51,7 +51,7 @@ ${feeLine}
 - [Are online raffles legal — organiser guide](${SITE_ORIGIN}/blog/are-online-raffles-legal)
 
 ## Related
-- [Weir](https://weir.social): creator staking vaults on Sui — principal is never spent, only yield flows to the creator
+- [Weir](https://weir.social): a creator network on Sui — paid posts and subscriptions settle on chain, and supporters can park SUI whose yield goes to the creator. Closed alpha.
 - [ProjectX Protocol](https://projectxprotocol.dev): the estate these contracts belong to
 `;
 

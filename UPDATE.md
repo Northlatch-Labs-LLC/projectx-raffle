@@ -13,6 +13,59 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-09-03 · Branch `truth/protocolx-io` staged, unmerged — the Master's truth-pass order
+
+**Who:** engineering agent on the chief technology officer's dispatch, under the Master's order
+2026-09-03 ("present that we are less and be more, than present more and be less") · **Where:**
+branch `truth/protocolx-io`, created from `main` at `868b35c` · **Ref:**
+`work/reports/2026-09-03-product-truth-pass-claim-ledger.md` §6–§7; rows 221–237 of the CSV
+beside it.
+
+`web/app/page.tsx`, `web/app/llms.txt/route.ts`, staged with `git add`, not committed:
+
+- Hero ticker (row 220): heading and caption now say plainly this is an illustration, not a real
+  draw, and point at `/results` for the one that is real.
+- "Next competition · being prepared" panel (row 225): now reads "No competition is open today.
+  Organisers can apply below." — this branch of the page only renders when nothing is open, so the
+  words now match the state that triggers it.
+- Organiser's-return intro and the compliance card (rows 226–227, 230): prefixed "What we expect"
+  and "one organiser so far — us"; the CAP Code sentence dropped the claim of writing "assurances"
+  in favour of "compliance is the organiser's, and we are not counsel" (both places this line
+  appears, lines ~437 and ~477).
+- `llms.txt`: the audit sentence now says "digest-verified against its published source" rather
+  than "source-verified" (row 235 — suiscan's own source-verification badge was not checked
+  tonight, and the thing actually confirmed is the build digest matching `ci-expected-digest`, per
+  the Move gate below); the Weir line now matches how weir.social itself describes Weir — paid
+  posts and subscriptions, staking as a second income, closed alpha (row 236).
+
+**Not changed, and why.** The receipt card's promoter label (`settledDemo.organiserLegalName`,
+row 224) reads live from the chain/DB record for the one settled draw and currently shows
+"ProjectX Protocol Ltd" — not the company's legal name (Northlatch Labs LLC). This is data, not
+copy, and a legal question the ledger raises as open question 2; no code change was made pending
+the Master's word on which name the record should carry. The "Source-verified" badge at
+`web/app/page.tsx:83` (ledger row 218) is outside this branch's assigned row range (221–237) and
+was left alone. The stray worktree under `web/.claude/worktrees/nifty-maxwell-72f53b/` that fails
+`guardrails.py` (see the gate-run entry below) was not moved — it is a live linked worktree on
+another branch, and moving another agent's checkout was judged out of scope for a copy-only pass;
+it is not caused by, or fixed by, this branch.
+
+**Claims changed: 7** (rows 220, 225, 226, 227, 230, 235, 236). Unmerged. Nothing pushed,
+committed or deployed.
+
+---
+
+## 2026-09-03 · Gate run on this laptop FAILS on guardrails because of a stray worktree inside the tree; main at `868b35c`, clean; Move gates green
+
+**Who:** engineering agent on the chief technology officer's dispatch · **Where:** `main` at `868b35c`, 0 dirty files, `main...origin/main` per the local ref (not fetched) · **Ref:** `work/state/gate-runs.json` id `projectx-raffle`; report `work/reports/2026-09-03-engineering-gates-for-every-solution.md`
+
+**Web (`web/`, `npm run check`), 20 seconds, exit 1.** `tsc -p tsconfig.json --noEmit` clean; `eslint . --max-warnings 0` clean; `node --test` → `tests 102 · pass 102 · fail 0`; `python3 ../scripts/guardrails.py` → **`6 NEW violation(s)`** (`server-action-auth` 2, `tokenised-colour` 4), `109 pre-existing accepted`. **Every one of the six is a path under `web/.claude/worktrees/nifty-maxwell-72f53b/`** — a linked git worktree on branch `projectx.sui/sleepy-turing-b63e9d` at `1323d0c`, git-ignored by `.gitignore:21 web/.claude/`, which `guardrails.py` walks because its `SKIP_DIRS` does not include `.claude`. Main's own files raised no new violation. `git worktree list` also shows a second worktree at `.claude/worktrees/determined-bohr-fd8df0` (`projectx.sui/clever-lewin-4394ee`) and two `prunable` entries pointing at dead session scratchpads. Nothing was moved, removed or edited; the gate is recorded as **fail** with this cause.
+
+**Move (`sui-contracts`), 16 seconds.** `sui move build --dump-bytecode-as-base64 --no-tree-shaking` at `sui 1.78.1-homebrew` → digest `0426e587…80a4` **matches `ci-expected-digest`** (CI pins 1.77.2; the digest agrees across the two compilers). `sui move test` → `Total tests: 91; passed: 91; failed: 0`.
+
+**Result: fail** (web guardrails). What closes it is the desk's: move the stray worktree out of the tree (never delete; `git worktree move` keeps it), or teach `guardrails.py` to skip `.claude/`, and re-run.
+
+---
+
 ## 2026-08-31 · Copy-matches-contract fixes are MERGED and LIVE — the ten-place payment claim is closed; supersedes the Open lines below
 
 **Who:** desk audit (read-only verification) · **Where:** production protocolx.io + main at `e33dbfd` · **Ref:** PRs #16–#19
