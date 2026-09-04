@@ -13,6 +13,8 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-09-03 · MERGED, PUSHED, DEPLOYED. Main is `f11aa5a` (merge of `truth/protocolx-io`): the home page and llms.txt state the record as it is — one settled draw ever (the proving run), no competition open, the promoter as the contract records it; no price or fee figure changed; AMOE and disclaimer untouched. Web typecheck, lint and 102 tests exit 0 before the merge. Pushed to GitHub. Deployed from this laptop by `vercel pull` / `vercel build --prod` / `vercel deploy --prebuilt --prod` with the project's identifiers in the environment (Vercel project `projectx-raffle`, root directory `web`), aliased to https://protocolx.io; live llms.txt read afterwards carries the corrected text. Deploy recorded in the estate ledger. The one-merge-a-week rhythm was broken tonight on the owner's explicit word to ship everything that was ready. Supersedes the "staged, unmerged" entry below.
+
 ## 2026-09-03 · Branch `truth/protocolx-io` staged, unmerged — the Master's truth-pass order
 
 **Who:** engineering agent on the chief technology officer's dispatch, under the Master's order
