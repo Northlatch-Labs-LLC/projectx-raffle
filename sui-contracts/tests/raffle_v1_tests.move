@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BUSL-1.1
 // Copyright (c) 2026 Northlatch Labs LLC
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 /// The invariants the raffle guarantees.
 ///
 /// Each of these is something that would be theft, a stranded entrant, or a rigged draw if it

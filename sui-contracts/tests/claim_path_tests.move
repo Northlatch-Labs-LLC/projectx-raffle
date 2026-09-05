@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BUSL-1.1
 // Copyright (c) 2026 Northlatch Labs LLC
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 /// Tests for the survivors of the August 2026 mutation run.
 ///
 /// The harness deleted each of these guards in turn and the suite stayed green — so the guards

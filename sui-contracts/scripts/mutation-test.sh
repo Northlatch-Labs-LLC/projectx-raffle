@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Built-by: @projectx.sui /|\ · Co-authored by: Claude
+# Built-by: @projectx.sui · Co-authored by: Claude
 #
 # Mutation testing harness for projectx_raffle. DRAFT — modeled on
 # weir/sui-contracts/scripts/mutation-test.sh.

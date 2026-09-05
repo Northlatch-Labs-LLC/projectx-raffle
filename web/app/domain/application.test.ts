@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 /**
  * Admission is the control that makes "only legally registered raffle businesses" a rule rather
  * than an intention. Each test below corresponds to a fact an approver relies on, and each

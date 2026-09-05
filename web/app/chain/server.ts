@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 import 'server-only';
 import { SuiClient, SuiHTTPTransport } from '@mysten/sui/client';
 import { RPC } from './deployments';

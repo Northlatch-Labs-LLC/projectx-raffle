@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 /**
  * The onboarding gate is the thing that makes "the organiser is the operator" true rather than
  * merely written down. Each test below corresponds to a warranty in the Organiser Terms that

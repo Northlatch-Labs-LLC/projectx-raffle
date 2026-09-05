@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BUSL-1.1
 // Copyright (c) 2026 Northlatch Labs LLC
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 /// The version gates, and both sides of every clock boundary.
 ///
 /// Version gates: every lifecycle entry point asserts `version == VERSION`, but the public API

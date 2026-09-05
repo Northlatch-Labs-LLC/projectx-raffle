@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BUSL-1.1
 // Copyright (c) 2026 Northlatch Labs LLC
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 /// The fenwick tree beyond hand-worked sizes.
 ///
 /// The unit suite proves the tree at dozens of slots with hand-worked numbers; a mainnet raffle

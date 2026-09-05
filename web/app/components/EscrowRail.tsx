@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 /**
  * The escrow rail: Buyer → CONTRACT → Organiser / Refund, the one drawing that answers "who holds
  * the money" without a sentence.

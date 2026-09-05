@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BUSL-1.1
 // Copyright (c) 2026 Northlatch Labs LLC
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 /// A prize competition: sell tickets, seal the entrant list, select one ticket, pay out.
 ///
 /// The organiser holds the `OperatorCap`, the prize, the customer relationship and the licence.

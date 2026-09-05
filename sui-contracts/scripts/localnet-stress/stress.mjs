@@ -1,4 +1,4 @@
-// Built-by: @projectx.sui /|\ · Co-authored-by: Claude
+// Built-by: @projectx.sui · Co-authored-by: Claude
 //
 // The raffle lifecycle at scale, against a real (local) network: publish → platform setup →
 // create a raffle sized to the entrant count → every entrant buys with a real transaction →
