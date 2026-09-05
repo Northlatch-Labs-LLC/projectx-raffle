@@ -13,6 +13,10 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-09-05 · The `/|\` glyph removed from every file header; main is `70ec847`, pushed
+
+On the owner's ruling of 2026-09-05 the three-character glyph after `@projectx.sui` in every `Built-by` header line is gone; the attribution stays. Scraped copies of these files rendered it as runs of escaped backslashes. One sed over every tracked text file, only header lines changed, `git grep` for the glyph returns nothing tracked. Landed on main by fast-forward from `chore/drop-the-mark` and pushed to GitHub; no deploy, because no rendered byte changed. The commit trailer is now `Built-by: @projectx.sui` then `Co-authored-by: Kaela <kaela@projectxprotocol.dev>`.
+
 ## 2026-09-03 · MERGED, PUSHED, DEPLOYED. Main is `f11aa5a` (merge of `truth/protocolx-io`): the home page and llms.txt state the record as it is — one settled draw ever (the proving run), no competition open, the promoter as the contract records it; no price or fee figure changed; AMOE and disclaimer untouched. Web typecheck, lint and 102 tests exit 0 before the merge. Pushed to GitHub. Deployed from this laptop by `vercel pull` / `vercel build --prod` / `vercel deploy --prebuilt --prod` with the project's identifiers in the environment (Vercel project `projectx-raffle`, root directory `web`), aliased to https://protocolx.io; live llms.txt read afterwards carries the corrected text. Deploy recorded in the estate ledger. The one-merge-a-week rhythm was broken tonight on the owner's explicit word to ship everything that was ready. Supersedes the "staged, unmerged" entry below.
 
 ## 2026-09-03 · Branch `truth/protocolx-io` staged, unmerged — the Master's truth-pass order
