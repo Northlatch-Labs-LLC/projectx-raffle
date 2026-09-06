@@ -44,6 +44,12 @@ WEB_ROOTS = [
 
 SKIP_DIRS = {"node_modules", ".next", "build", "dist", ".git", "coverage"}
 
+# A linked git worktree checked out under .claude/worktrees/<name> (session scratch space) carries
+# its own copy of the tree at some other commit — not what's on this branch. Walking into one means
+# a rule fires on code nobody is shipping from here. Matched by adjacency, not membership in
+# SKIP_DIRS, so a plain top-level ".claude" directory (settings, agent config) is still walked.
+SKIP_SUBPATH = (".claude", "worktrees")
+
 
 @dataclass
 class Violation:
@@ -62,6 +68,15 @@ class Rule:
     allow: dict[str, str] = field(default_factory=dict)
 
 
+def _skip(parts: tuple[str, ...]) -> bool:
+    if SKIP_DIRS & set(parts):
+        return True
+    for i in range(len(parts) - 1):
+        if parts[i:i + 2] == SKIP_SUBPATH:
+            return True
+    return False
+
+
 def sources(exts: tuple[str, ...]) -> list[Path]:
     out: list[Path] = []
     for root in WEB_ROOTS:
@@ -71,7 +86,7 @@ def sources(exts: tuple[str, ...]) -> list[Path]:
         for p in base.rglob("*"):
             if p.is_dir() or p.suffix not in exts:
                 continue
-            if SKIP_DIRS & set(p.parts):
+            if _skip(p.parts):
                 continue
             out.append(p)
     return out
