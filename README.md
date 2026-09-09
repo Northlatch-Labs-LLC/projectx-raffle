@@ -2,6 +2,8 @@
 
 Verifiable prize competitions on Sui. Serves **protocolx.io**.
 
+Built and operated by **Northlatch Labs LLC**. Private repository.
+
 Entries are recorded on chain as they are bought. When sales close the entrant list is sealed by
 a timestamped transaction, the winning number comes from Sui's own randomness, and anyone can
 re-derive the result afterwards from the digest.
@@ -52,3 +54,19 @@ so an organiser who disappears cannot strand the entrants' money.
 Competition creation is admission-gated: apply, an admin approves, the wallet is allowed on chain,
 and only then can that address create. The contract refuses an unadmitted address regardless of
 what any interface shows.
+
+## Licence
+
+Copyright © 2026 Northlatch Labs LLC. All rights reserved.
+
+Licensed in two tiers; the root `LICENSE` states which applies where.
+
+- **Move packages** — `sui-contracts/`, `probe/` and `comp-probe/` are each under the Business
+  Source License 1.1, with the full parameters in the `LICENSE` file inside each package.
+- **Everything else** — proprietary. No licence is granted.
+
+For licensing enquiries, contact Northlatch Labs LLC.
+
+---
+
+**Northlatch Labs LLC** — [weir.social](https://weir.social) · [protocolx.io](https://protocolx.io)
