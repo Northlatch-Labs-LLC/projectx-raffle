@@ -13,6 +13,49 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-09-17 · `giveaway_v1` added to the raffle package: free-to-enter draws, sponsored or deposit-backed. Branch `design/v4-commercial-surface`, not merged
+
+A second module beside `raffle_v1`, in the same package, for the product that the raffle contract
+structurally cannot be: a promotion where nobody pays for anything. It is unpublished — this
+entry records that it exists, builds and is tested, not that it is on chain.
+
+**The invariant it is built around.** Every coin that enters `deposits` leaves to the address that
+placed it, and to no other address, in every reachable state. No fee on a deposit, no operator
+claim, no sweep, no forfeiture, no expiry. One function takes anything out of that balance and it
+pays the sender. That is what makes a deposit a returnable stake rather than consideration, and
+the contract is the evidence for the claim; a contract that could keep the money would be no
+evidence at all.
+
+**Two shapes, one module.** `deposit_amount == 0` is the sponsored shape: the entrant signs
+`take_free_seat` and pays nothing, including gas, when the organiser sponsors the transaction.
+With zkLogin that is a Google sign-in and no wallet, no seed phrase, no exchange — which is the
+objection that has been in the way of every consumer-facing version of this product. Non-zero is
+the deposit shape, which exists because an entry that costs an honest entrant nothing costs a
+sybil nothing too; a returnable deposit does not make addresses scarce, it makes holding them
+expensive for exactly the window that matters.
+
+**What was decided, and why it is the way it is.** One seat per address, hard, with no top-up and
+no second seat. No Fenwick tree — every seat weighs one, so the draw is a uniform selection over
+the seats taken and a prefix-sum structure would be maintained to answer a question nobody asks.
+The deposit unlocks at the seal and not before, because a withdrawal path open during entry hands
+the sybil their capital back and leaves the deterrent as theatre; the seal is permissionless and
+time-based, so nobody can hold the money locked by refusing to call it. `cancel` is refused once
+the list is sealed, so an organiser cannot read the entrant list and then decline to run it. A
+giveaway nobody entered seals to `CANCELLED` rather than `CLOSED`, because `CLOSED` has no other
+exit and an escrowed prize would be stranded there. An optional on-chain prize sits in a dynamic
+field, fundable only while open and claimable only by the drawn winner, returnable to the
+organiser only out of `CANCELLED`.
+
+**Inherited, deliberately.** Admission and the pause switch come from the raffle platform: a
+giveaway may only be created by an address already vetted to create raffles. One allowlist, one
+admin object. Nothing else crosses — this module holds no treasury and charges no fee, so it
+never needs the platform cap and takes the platform immutably.
+
+**Verified.** `sui move build` clean, `sui move build --lint` reports nothing, `sui move test`
+135 passed / 0 failed (44 of them new). Both draw entry points are `entry` and not `public`, for
+the composition reason set out at the top of `raffle_v1`. Toolchain is the mainnet CLI 1.79.1,
+run locally; no part of this was reasoned about without compiling it.
+
 ## 2026-09-05 · The `/|\` glyph removed from every file header; main is `70ec847`, pushed
 
 On the owner's ruling of 2026-09-05 the three-character glyph after `@projectx.sui` in every `Built-by` header line is gone; the attribution stays. Scraped copies of these files rendered it as runs of escaped backslashes. One sed over every tracked text file, only header lines changed, `git grep` for the glyph returns nothing tracked. Landed on main by fast-forward from `chore/drop-the-mark` and pushed to GitHub; no deploy, because no rendered byte changed. The commit trailer is now `Built-by: @projectx.sui` then `Co-authored-by: Kaela <kaela@projectxprotocol.dev>`.
