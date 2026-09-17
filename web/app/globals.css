@@ -74,61 +74,71 @@
    * :root block is what makes `bg-background-950` and `text-primary-500`
    * resolve — in v4, a utility exists because a --color-* token exists.
    *
-   * Two palettes coexist deliberately and temporarily. px-* dresses the
-   * chain-connected pages; these dress the commercial pages. They converge in a
-   * later pass, once the new surface is the one being judged.
+   * The two palettes have converged (17 September 2026), which is what the
+   * previous version of this comment said would happen once the new surface was
+   * the one being judged. The generator's oklch approximations are gone; every
+   * value below is a Brand Assets v1 colour — the same Draw Vault night, Vault
+   * Mint and Seal Gold the --px-* tokens carry — so one colour has one
+   * definition across the whole site rather than two that nearly agree.
+   *
+   * The light values live at the foot of this file, beside the --px-* light set,
+   * because a theme should be legible in one place. Without them the commercial
+   * surface was dark-only: a visitor who chose light on /rules and then clicked
+   * Pricing got a dark page and no way back, since this surface's nav carries no
+   * theme toggle.
    */
-  /* background */
-  --color-background-50: oklch(0.16 0.008 250);
-  --color-background-100: oklch(0.19 0.008 250);
-  --color-background-200: oklch(0.23 0.010 250);
-  --color-background-300: oklch(0.28 0.012 250);
-  --color-background-400: oklch(0.34 0.012 250);
-  --color-background-500: oklch(0.42 0.012 250);
-  --color-background-600: oklch(0.52 0.010 250);
-  --color-background-700: oklch(0.62 0.010 250);
-  --color-background-800: oklch(0.74 0.008 250);
-  --color-background-900: oklch(0.86 0.006 250);
-  --color-background-950: oklch(0.12 0.008 250);
+  /* background — the Draw Vault night. 950 is the page ground; 50 upward is the
+     raised ramp, which is why the scale reads inverted against the ground. */
+  --color-background-50: #06202b;
+  --color-background-100: #082430;
+  --color-background-200: #0d3341;
+  --color-background-300: #123f50;
+  --color-background-400: #1a4d5f;
+  --color-background-500: #2b6373;
+  --color-background-600: #4a7f8b;
+  --color-background-700: #6b9aa4;
+  --color-background-800: #99bcc2;
+  --color-background-900: #cbdee0;
+  --color-background-950: #04161d;
 
   /* foreground */
-  --color-foreground-50: oklch(0.16 0.006 250);
-  --color-foreground-100: oklch(0.24 0.006 250);
-  --color-foreground-200: oklch(0.34 0.006 250);
-  --color-foreground-300: oklch(0.46 0.006 250);
-  --color-foreground-400: oklch(0.58 0.006 250);
-  --color-foreground-500: oklch(0.68 0.006 250);
-  --color-foreground-600: oklch(0.76 0.006 250);
-  --color-foreground-700: oklch(0.83 0.006 250);
-  --color-foreground-800: oklch(0.89 0.006 90);
-  --color-foreground-900: oklch(0.94 0.010 90);
-  --color-foreground-950: oklch(0.98 0.012 90);
+  --color-foreground-50: #0b2229;
+  --color-foreground-100: #16333c;
+  --color-foreground-200: #2c4c55;
+  --color-foreground-300: #4a6a72;
+  --color-foreground-400: #6b8a91;
+  --color-foreground-500: #9fb8bd;
+  --color-foreground-600: #a9c2c7;
+  --color-foreground-700: #b9cdd1;
+  --color-foreground-800: #c8d9dc;
+  --color-foreground-900: #dceaec;
+  --color-foreground-950: #e8f1f2;
 
-  /* primary */
-  --color-primary-50: oklch(0.96 0.02 200);
-  --color-primary-100: oklch(0.92 0.04 200);
-  --color-primary-200: oklch(0.85 0.07 200);
-  --color-primary-300: oklch(0.78 0.10 200);
-  --color-primary-400: oklch(0.72 0.12 200);
-  --color-primary-500: oklch(0.68 0.13 200);
-  --color-primary-600: oklch(0.60 0.13 200);
-  --color-primary-700: oklch(0.50 0.11 200);
-  --color-primary-800: oklch(0.40 0.08 200);
-  --color-primary-900: oklch(0.30 0.06 200);
-  --color-primary-950: oklch(0.22 0.04 200);
+  /* primary — Vault Mint */
+  --color-primary-50: #eafbf8;
+  --color-primary-100: #d3f7f1;
+  --color-primary-200: #c4f8f1;
+  --color-primary-300: #a8f3e9;
+  --color-primary-400: #8bede2;
+  --color-primary-500: #6be8d8;
+  --color-primary-600: #4ccfbe;
+  --color-primary-700: #34a898;
+  --color-primary-800: #247b70;
+  --color-primary-900: #19574f;
+  --color-primary-950: #0f3a35;
 
-  /* accent */
-  --color-accent-50: oklch(0.97 0.02 90);
-  --color-accent-100: oklch(0.94 0.04 90);
-  --color-accent-200: oklch(0.90 0.07 90);
-  --color-accent-300: oklch(0.85 0.10 90);
-  --color-accent-400: oklch(0.82 0.12 90);
-  --color-accent-500: oklch(0.80 0.13 90);
-  --color-accent-600: oklch(0.72 0.12 90);
-  --color-accent-700: oklch(0.60 0.10 90);
-  --color-accent-800: oklch(0.46 0.08 90);
-  --color-accent-900: oklch(0.34 0.06 90);
-  --color-accent-950: oklch(0.24 0.04 90);
+  /* accent — Seal Gold */
+  --color-accent-50: #fdf6e7;
+  --color-accent-100: #faebc9;
+  --color-accent-200: #f6e6c4;
+  --color-accent-300: #f2dcab;
+  --color-accent-400: #eed093;
+  --color-accent-500: #e8c476;
+  --color-accent-600: #d0a951;
+  --color-accent-700: #a9873d;
+  --color-accent-800: #7d642c;
+  --color-accent-900: #5a481f;
+  --color-accent-950: #3d3015;
 
   /* secondary */
   --color-secondary-50: oklch(0.96 0.008 250);
@@ -2536,4 +2546,41 @@ body:has(.v4-root) {
 .v4-root h3,
 .v4-root p {
   margin: 0;
+}
+
+/*
+ * The commercial surface in daylight.
+ *
+ * `@theme` above carries the night values, because dark is this site's default and the pre-paint
+ * script in layout.tsx resolves to it. These override the tokens the commercial pages actually
+ * use, and they are the same daylight anchors the --px-* light set uses, so the two surfaces
+ * agree in both worlds rather than only in one.
+ *
+ * The accents invert on purpose. Vault Mint at #6be8d8 is 1.6:1 on a white panel and unreadable
+ * as text; the brand's own light colourway is #087263, which clears AA. The 200-400 steps are
+ * text weights here, not tints, so they darken as they ascend rather than lightening.
+ */
+:root[data-theme='light'] {
+  --color-background-50: #ffffff;
+  --color-background-100: #ffffff;
+  --color-background-200: #cfe1e0;
+  --color-background-300: #bcd5d3;
+  --color-background-950: #eef5f5;
+
+  --color-foreground-500: #4d6d74;
+  --color-foreground-600: #40606a;
+  --color-foreground-700: #33525a;
+  --color-foreground-800: #274850;
+  --color-foreground-900: #0c2a33;
+  --color-foreground-950: #06222b;
+
+  --color-primary-200: #05564c;
+  --color-primary-300: #066458;
+  --color-primary-400: #06655a;
+  --color-primary-500: #087263;
+
+  --color-accent-200: #5a3c0c;
+  --color-accent-300: #6b470e;
+  --color-accent-400: #7d5311;
+  --color-accent-500: #8f5f14;
 }

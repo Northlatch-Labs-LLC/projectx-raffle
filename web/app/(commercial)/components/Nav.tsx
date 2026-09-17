@@ -19,6 +19,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { ThemeToggle } from '../../components/ThemeToggle';
 
 const LINKS = [
   { href: '/giveaways', label: 'Giveaways' },
@@ -76,6 +77,9 @@ export default function Nav() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
+          {/* The surface reads the theme either way; without this it could not set one, and a
+              visitor who arrived here first had no way out of the default. */}
+          <ThemeToggle />
           <Link
             href="/for-organisers"
             className="text-sm text-foreground-700 hover:text-foreground-950 whitespace-nowrap"
@@ -114,6 +118,7 @@ export default function Nav() {
           <Link href="/for-organisers" className="block text-sm text-foreground-700">
             For organisers
           </Link>
+          <div className="pt-1"><ThemeToggle /></div>
           <Link
             href="/organiser/apply"
             className="inline-block text-sm rounded-md bg-primary-500 text-background-950 px-4 py-2 font-medium"
