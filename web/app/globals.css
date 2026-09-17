@@ -63,6 +63,85 @@
   --shadow-px-panel: none;
   --shadow-px-lift: none;
   --shadow-px-neon: none;
+
+  /*
+   * ProtocolX commercial surface, v4 tokens.
+   *
+   * These are the design system the marketing pages use, translated from the
+   * Readdy source (Tailwind v3 + `tailwind.config.ts` + `oklch(var(--x) / <alpha-value>)`)
+   * into v4's `@theme`, which is where this app declares tokens. The values are
+   * unchanged; only the spelling moved. Declaring them here rather than in a
+   * :root block is what makes `bg-background-950` and `text-primary-500`
+   * resolve — in v4, a utility exists because a --color-* token exists.
+   *
+   * Two palettes coexist deliberately and temporarily. px-* dresses the
+   * chain-connected pages; these dress the commercial pages. They converge in a
+   * later pass, once the new surface is the one being judged.
+   */
+  /* background */
+  --color-background-50: oklch(0.16 0.008 250);
+  --color-background-100: oklch(0.19 0.008 250);
+  --color-background-200: oklch(0.23 0.010 250);
+  --color-background-300: oklch(0.28 0.012 250);
+  --color-background-400: oklch(0.34 0.012 250);
+  --color-background-500: oklch(0.42 0.012 250);
+  --color-background-600: oklch(0.52 0.010 250);
+  --color-background-700: oklch(0.62 0.010 250);
+  --color-background-800: oklch(0.74 0.008 250);
+  --color-background-900: oklch(0.86 0.006 250);
+  --color-background-950: oklch(0.12 0.008 250);
+
+  /* foreground */
+  --color-foreground-50: oklch(0.16 0.006 250);
+  --color-foreground-100: oklch(0.24 0.006 250);
+  --color-foreground-200: oklch(0.34 0.006 250);
+  --color-foreground-300: oklch(0.46 0.006 250);
+  --color-foreground-400: oklch(0.58 0.006 250);
+  --color-foreground-500: oklch(0.68 0.006 250);
+  --color-foreground-600: oklch(0.76 0.006 250);
+  --color-foreground-700: oklch(0.83 0.006 250);
+  --color-foreground-800: oklch(0.89 0.006 90);
+  --color-foreground-900: oklch(0.94 0.010 90);
+  --color-foreground-950: oklch(0.98 0.012 90);
+
+  /* primary */
+  --color-primary-50: oklch(0.96 0.02 200);
+  --color-primary-100: oklch(0.92 0.04 200);
+  --color-primary-200: oklch(0.85 0.07 200);
+  --color-primary-300: oklch(0.78 0.10 200);
+  --color-primary-400: oklch(0.72 0.12 200);
+  --color-primary-500: oklch(0.68 0.13 200);
+  --color-primary-600: oklch(0.60 0.13 200);
+  --color-primary-700: oklch(0.50 0.11 200);
+  --color-primary-800: oklch(0.40 0.08 200);
+  --color-primary-900: oklch(0.30 0.06 200);
+  --color-primary-950: oklch(0.22 0.04 200);
+
+  /* accent */
+  --color-accent-50: oklch(0.97 0.02 90);
+  --color-accent-100: oklch(0.94 0.04 90);
+  --color-accent-200: oklch(0.90 0.07 90);
+  --color-accent-300: oklch(0.85 0.10 90);
+  --color-accent-400: oklch(0.82 0.12 90);
+  --color-accent-500: oklch(0.80 0.13 90);
+  --color-accent-600: oklch(0.72 0.12 90);
+  --color-accent-700: oklch(0.60 0.10 90);
+  --color-accent-800: oklch(0.46 0.08 90);
+  --color-accent-900: oklch(0.34 0.06 90);
+  --color-accent-950: oklch(0.24 0.04 90);
+
+  /* secondary */
+  --color-secondary-50: oklch(0.96 0.008 250);
+  --color-secondary-100: oklch(0.90 0.010 250);
+  --color-secondary-200: oklch(0.82 0.012 250);
+  --color-secondary-300: oklch(0.72 0.014 250);
+  --color-secondary-400: oklch(0.62 0.016 250);
+  --color-secondary-500: oklch(0.54 0.018 250);
+  --color-secondary-600: oklch(0.46 0.018 250);
+  --color-secondary-700: oklch(0.38 0.016 250);
+  --color-secondary-800: oklch(0.30 0.014 250);
+  --color-secondary-900: oklch(0.24 0.012 250);
+  --color-secondary-950: oklch(0.18 0.010 250);
 }
 
 /*
@@ -2384,4 +2463,37 @@ table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
   --px-field: #ffffff;
   --px-art-well: rgba(6, 34, 43, 0.05);
   --px-art-core: #ffffff;
+}
+
+
+/* ---- Commercial surface helpers, from the Readdy source ---------------- */
+
+/* A backdrop, not a decoration: 56px grid at low contrast so large dark areas
+   have a scale reference instead of reading as a void. */
+.px-grid {
+  background-image:
+    linear-gradient(var(--color-background-200) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-background-200) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: -1px -1px;
+  opacity: 0.35;
+}
+
+.px-hairline { border-color: var(--color-background-200); }
+
+.serif-display {
+  font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Anti-spam honeypot — visually gone, still reachable to a bot that fills
+   every field. Not `display:none`, which some bots skip. */
+.px-hp {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
