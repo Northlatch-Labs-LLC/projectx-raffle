@@ -13,6 +13,35 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-09-17 · The live contract is one commit behind this repository: the draw-horizon ceiling was never published
+
+Established with `sui client verify-source` against mainnet, not inferred. The finding:
+
+- HEAD's `raffle_v1` does **not** match the package at `published-at`.
+- The source as of `0263652^` — the commit before "Add on-chain draw-horizon ceiling to raffle
+  creation" — verifies exactly, and the tool fetched toolchain 1.77.2 to do it, so this is a real
+  source difference and not a compiler-version artefact.
+
+So `0263652` is in this repository and is not on chain. **The live contract does not enforce
+`MAX_DRAW_HORIZON_MS`.** A raffle created with a typo'd draw year would be accepted by the live
+package and would strand its escrow in CLOSED, which is the exact failure that commit was written
+to prevent.
+
+Present exposure is bounded but not zero. The organiser console enforces the same ceiling in
+TypeScript (`app/domain/raffle.ts`, `app/organiser/page.tsx`), so nobody creating a raffle through
+the interface can set one. The gap is a direct call to the contract, and creation is allowlisted,
+so it takes a vetted organiser calling the package directly. That is a small set of people, and it
+is not nobody.
+
+Consequence for the giveaway module: an upgrade publishes the whole package, so the first upgrade
+that ships `giveaway_v1` also ships the draw-horizon ceiling. That is the right outcome and it
+must be a decision rather than a rider — it is recorded here so that whoever runs the upgrade
+knows both modules are in it.
+
+Standing gap this exposes: nothing in the check suite compares local Move source against the live
+package, so source and chain can diverge silently and did. `sui client verify-source` is the check
+that would have caught it on the day.
+
 ## 2026-09-17 · `giveaway_v1` added to the raffle package: free-to-enter draws, sponsored or deposit-backed. Branch `design/v4-commercial-surface`, not merged
 
 A second module beside `raffle_v1`, in the same package, for the product that the raffle contract
