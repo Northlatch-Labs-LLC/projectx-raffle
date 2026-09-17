@@ -83,7 +83,7 @@ export default async function V4Home() {
   }
 
   return (
-    <div className="min-h-screen bg-background-950 text-foreground-900 flex flex-col">
+    <div className="v4-root min-h-screen bg-background-950 text-foreground-900 flex flex-col">
       <Nav />
       <main className="flex-1 pt-16">
         {/* HERO */}

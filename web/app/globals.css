@@ -2497,3 +2497,43 @@ table.cmp td:last-child { color: var(--px-text); font-weight: 500; }
   height: 1px;
   overflow: hidden;
 }
+
+/* ---- Commercial surface: opt out of the app shell ----------------------
+ *
+ * The chain-connected pages live inside an app shell that constrains them:
+ * `body` carries 1.25rem side padding and `main` is capped at 60rem and
+ * centred. That is right for a competition page, which is a document. It is
+ * wrong for a marketing page designed full-bleed at max-w-7xl (80rem), which
+ * ends up squeezed into 960px with gutters — visibly narrower than the window
+ * on any wide display.
+ *
+ * Rather than widen the shell for everyone, the commercial surface opts out of
+ * it. `:has()` on body is the only way to undo a padding set on an ancestor
+ * from inside a subtree, and it is supported everywhere this app runs.
+ *
+ * The link reset is here for the same reason preflight is absent: this
+ * stylesheet writes its own base, and Tailwind-authored markup assumes the
+ * reset exists. Without it every <a> in the new pages carries the user agent's
+ * underline, including the buttons.
+ */
+
+body:has(.v4-root) {
+  padding: 0;
+}
+
+.v4-root main {
+  max-width: none;
+  margin: 0;
+  padding-top: 0;
+}
+
+.v4-root a {
+  text-decoration: none;
+}
+
+.v4-root h1,
+.v4-root h2,
+.v4-root h3,
+.v4-root p {
+  margin: 0;
+}
