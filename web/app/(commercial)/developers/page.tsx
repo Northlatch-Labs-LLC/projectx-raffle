@@ -1,7 +1,14 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
-// Ported from the Readdy commercial design. Shell lives in app/v4/layout.tsx.
+// Ported from the Readdy commercial design. Shell lives in app/(commercial)/layout.tsx.
+import type { Metadata } from 'next';
 import PageHeader from '../components/PageHeader';
+
+export const metadata: Metadata = {
+  title: "For developers",
+  description:
+    "A draw is a transaction and verification is a shell command. Every input is on chain and every step is reproducible, so trusting a ProtocolX draw does not mean trusting ProtocolX.",
+};
 
 export default function Developers() {
   return (

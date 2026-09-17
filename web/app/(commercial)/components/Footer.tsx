@@ -15,10 +15,11 @@ const COLUMNS = [
   {
     title: 'Product',
     links: [
-      { href: '/v4/giveaways', label: 'Giveaways' },
-      { href: '/v4/competitions', label: 'Competitions' },
-      { href: '/v4/pricing', label: 'Pricing' },
-      { href: '/v4/how-it-works', label: 'How it works' },
+      { href: '/giveaways', label: 'Giveaways' },
+      { href: '/for-organisers', label: 'For organisers' },
+      { href: '/pricing', label: 'Pricing' },
+      { href: '/how-it-works', label: 'How it works' },
+      { href: '/developers', label: 'For developers' },
     ],
   },
   {
@@ -32,8 +33,8 @@ const COLUMNS = [
   {
     title: 'Company',
     links: [
-      { href: '/v4/about', label: 'About' },
-      { href: '/v4/contact', label: 'Contact' },
+      { href: '/about', label: 'About' },
+      { href: '/contact', label: 'Contact' },
       { href: '/organiser/apply', label: 'Apply to run draws' },
     ],
   },
@@ -54,7 +55,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-6 gap-10">
           <div className="md:col-span-2">
-            <Link href="/v4" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2">
               <span className="w-7 h-7 flex items-center justify-center rounded-md bg-primary-500 text-background-950 font-semibold text-sm">
                 ×
               </span>

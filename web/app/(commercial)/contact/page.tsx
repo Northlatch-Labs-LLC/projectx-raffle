@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
-// Ported from the Readdy commercial design. Shell lives in app/v4/layout.tsx.
+// Ported from the Readdy commercial design. Shell lives in app/(commercial)/layout.tsx.
 'use client';
 
 import { useState, FormEvent } from "react";

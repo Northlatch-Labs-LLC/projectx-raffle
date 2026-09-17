@@ -1,10 +1,17 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
-// Ported from the Readdy commercial design. Shell lives in app/v4/layout.tsx.
+// Ported from the Readdy commercial design. Shell lives in app/(commercial)/layout.tsx.
+import type { Metadata } from 'next';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 
-export default function Competitions() {
+export const metadata: Metadata = {
+  title: "Verifiable draws for prize competition operators",
+  description:
+    "Paid entry, escrowed float, a chain-picked winner. Entrant money sits in a contract the organiser cannot touch, and a free entry route is weighted at exactly parity with a paid ticket.",
+};
+
+export default function ForOrganisers() {
   return (
     <>
       <PageHeader

@@ -1,8 +1,15 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
-// Ported from the Readdy commercial design. Shell lives in app/v4/layout.tsx.
+// Ported from the Readdy commercial design. Shell lives in app/(commercial)/layout.tsx.
+import type { Metadata } from 'next';
 import CtaBand from '../components/CtaBand';
 import PageHeader from '../components/PageHeader';
+
+export const metadata: Metadata = {
+  title: "Giveaways",
+  description:
+    "Free-to-enter draws your entrants can check themselves. Sign in with Google, no wallet and no crypto: the organiser sponsors the gas, or the entrant places a deposit and withdraws it in full after the draw.",
+};
 
 export default function Giveaways() {
   return (

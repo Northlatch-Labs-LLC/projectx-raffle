@@ -57,6 +57,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // to be indexed. This is the one that is meant to be found.
     { url: `${SITE}/for-organisers`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE}/rules`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    // The commercial surface, promoted off /v4 on 17 September 2026. `/giveaways` sits high
+    // because it is the product a business arriving cold is most likely to be looking for.
+    { url: `${SITE}/giveaways`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE}/how-it-works`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE}/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE}/developers`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     // Editorial pages — linked from the footer's Reading column.
     { url: `${SITE}/blog/are-online-raffles-legal`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${SITE}/blog/provably-fair-raffles`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },

@@ -1,8 +1,15 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
-// Ported from the Readdy commercial design. Shell lives in app/v4/layout.tsx.
+// Ported from the Readdy commercial design. Shell lives in app/(commercial)/layout.tsx.
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import PageHeader from '../components/PageHeader';
+
+export const metadata: Metadata = {
+  title: "Pricing",
+  description:
+    "One rate, locked at creation. No listing fees and no subscriptions, and a competition already running keeps the rate it was created with.",
+};
 
 export default function Pricing() {
   return (
@@ -54,7 +61,7 @@ export default function Pricing() {
             </div>
             <div className="flex md:justify-end items-center">
               <Link
-                href="/v4/contact"
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary-500 text-background-950 hover:bg-primary-400 whitespace-nowrap cursor-pointer"
               >
                 Talk to us

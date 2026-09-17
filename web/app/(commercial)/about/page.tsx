@@ -1,8 +1,15 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
-// Ported from the Readdy commercial design. Shell lives in app/v4/layout.tsx.
+// Ported from the Readdy commercial design. Shell lives in app/(commercial)/layout.tsx.
+import type { Metadata } from 'next';
 import PageHeader from '../components/PageHeader';
 import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "ProtocolX builds the settlement layer for competitions and giveaways: one contract, on Sui mainnet, whose draws anyone can re-derive.",
+};
 
 export default function About() {
   return (
@@ -50,7 +57,7 @@ export default function About() {
           <h3 className="serif-display text-3xl md:text-5xl text-foreground-950">Have a promotion coming up?</h3>
           <div className="mt-8">
             <Link
-              href="/v4/contact"
+              href="/contact"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary-500 text-background-950 hover:bg-primary-400 whitespace-nowrap cursor-pointer"
             >
               Talk to us

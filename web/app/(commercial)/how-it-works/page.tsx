@@ -1,8 +1,15 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
-// Ported from the Readdy commercial design. Shell lives in app/v4/layout.tsx.
+// Ported from the Readdy commercial design. Shell lives in app/(commercial)/layout.tsx.
+import type { Metadata } from 'next';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
+
+export const metadata: Metadata = {
+  title: "How it works",
+  description:
+    "From creating a draw to the receipt: the contract escrows entries, seals the entrant list in one transaction and draws the winning number in another, so the order can be checked by anyone.",
+};
 
 const steps = [
   {

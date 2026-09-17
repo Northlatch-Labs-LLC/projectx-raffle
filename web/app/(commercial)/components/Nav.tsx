@@ -3,15 +3,17 @@
 'use client';
 
 /**
- * Commercial-surface navigation, ported from the Readdy design.
+ * Sitewide navigation.
  *
- * Two changes from the source, both forced by the move off react-router:
- * `NavLink`'s render-prop `isActive` becomes `usePathname()`, and `<Link to=>`
- * becomes `<Link href=>`. The scroll listener is unchanged.
+ * The four tabs are the four things a visitor can be here for, and two of them
+ * are products while two are questions. `Competitions` points at the live
+ * catalogue rather than at an essay about competitions: somebody who clicks the
+ * word wants to see the draws. The organiser's argument for the paid product
+ * lives behind `For organisers`, which is what that page is.
  *
- * `startsWith` rather than equality for the active test, so /giveaways/foo
- * still lights the Giveaways tab. `/` is excluded from that or it would match
- * every route.
+ * `startsWith` rather than equality for the active test, so /giveaways/foo still
+ * lights the Giveaways tab. `/` is excluded from that or it would match every
+ * route.
  */
 
 import Link from 'next/link';
@@ -19,10 +21,10 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const LINKS = [
-  { href: '/v4/giveaways', label: 'Giveaways' },
-  { href: '/v4/competitions', label: 'Competitions' },
-  { href: '/v4/how-it-works', label: 'How it works' },
-  { href: '/v4/pricing', label: 'Pricing' },
+  { href: '/giveaways', label: 'Giveaways' },
+  { href: '/competitions', label: 'Competitions' },
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/pricing', label: 'Pricing' },
 ] as const;
 
 export default function Nav() {
@@ -40,7 +42,7 @@ export default function Nav() {
   useEffect(() => setOpen(false), [pathname]);
 
   const isActive = (href: string) =>
-    href === '/v4' ? pathname === '/v4' : pathname.startsWith(href);
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
   return (
     <header
@@ -51,7 +53,7 @@ export default function Nav() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10 h-16 flex items-center justify-between">
-        <Link href="/v4" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <span className="w-7 h-7 flex items-center justify-center rounded-md bg-primary-500 text-background-950 font-semibold text-sm">
             ×
           </span>
@@ -74,8 +76,11 @@ export default function Nav() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <Link href="/competitions" className="text-sm text-foreground-700 hover:text-foreground-950 whitespace-nowrap">
-            Live draws
+          <Link
+            href="/for-organisers"
+            className="text-sm text-foreground-700 hover:text-foreground-950 whitespace-nowrap"
+          >
+            For organisers
           </Link>
           <Link
             href="/organiser/apply"
@@ -106,7 +111,9 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
-          <Link href="/competitions" className="block text-sm text-foreground-700">Live draws</Link>
+          <Link href="/for-organisers" className="block text-sm text-foreground-700">
+            For organisers
+          </Link>
           <Link
             href="/organiser/apply"
             className="inline-block text-sm rounded-md bg-primary-500 text-background-950 px-4 py-2 font-medium"

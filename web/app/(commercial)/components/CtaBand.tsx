@@ -16,13 +16,13 @@ export default function CtaBand() {
         </h3>
         <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
           <Link
-            href="/v4/contact"
+            href="/contact"
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary-500 text-background-950 hover:bg-primary-400 whitespace-nowrap cursor-pointer"
           >
             Talk to us
           </Link>
           <Link
-            href="/v4/how-it-works"
+            href="/how-it-works"
             className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-background-200 text-foreground-900 hover:bg-background-100 whitespace-nowrap cursor-pointer"
           >
             How it works
