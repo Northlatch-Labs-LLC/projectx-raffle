@@ -42,7 +42,8 @@
   },
   "overrides": {
     "@mysten/sui": "$@mysten/sui",
-    "google-auth-library": "$google-auth-library"
+    "google-auth-library": "$google-auth-library",
+    "postcss": "^8.5.23"
   },
   "engines": {
     "node": ">=20.3.0"
