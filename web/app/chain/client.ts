@@ -55,6 +55,16 @@ export interface ChainRaffle {
 
 export class RaffleNotFound extends Error {}
 
+/**
+ * Sui addresses compare modulo padding: the chain prints 64 hex digits, a wallet may report
+ * fewer, and a comparison that trusted the strings would miss real matches. Both sides are
+ * normalised to the padded lowercase form before comparing.
+ */
+function sameAddress(a: string, b: string): boolean {
+  const norm = (x: string) => x.replace(/^0x/i, "").toLowerCase().padStart(64, "0");
+  return norm(a) === norm(b);
+}
+
 function asNumber(v: unknown): number {
   const n = Number(v);
   if (!Number.isFinite(n))
@@ -131,29 +141,42 @@ export async function readRaffle(
   };
 }
 
-/** Tickets this address already holds, from the contract's own reader. */
+/**
+ * Tickets this address holds in one raffle, folded from the contract's own entry events.
+ *
+ * It used to call the contract's `tickets_of` view through `devInspect`. The chain bridge cannot
+ * reproduce devInspect's return-value shape, and it does not have to: `record_entry` emits a
+ * `TicketsBought` event for every mutation of the entrant table — paid or free — so the sum of
+ * a wallet's events is exactly what `tickets_of` would return. Same public record
+ * `readParticipants` rebuilds the entrant list from.
+ *
+ * Bounded at the same 20 pages. The 99,616-call scar again.
+ */
 export async function ticketsOwnedBy(
   client: SuiClient,
-  d: Deployment,
   raffleId: string,
   who: string,
 ): Promise<number> {
-  const tx = new Transaction();
-  tx.moveCall({
-    target: `${d.packageId}::raffle_v1::tickets_of`,
-    typeArguments: [d.coinType],
-    arguments: [tx.object(raffleId), tx.pure.address(who)],
-  });
-  const r = await client.devInspectTransactionBlock({
-    sender: who,
-    transactionBlock: tx,
-  });
-  const bytes = r.results?.[0]?.returnValues?.[0]?.[0];
-  if (!bytes) return 0;
-  // u64, little-endian.
-  return Number(
-    new DataView(new Uint8Array(bytes).buffer).getBigUint64(0, true),
-  );
+  let total = 0;
+  let cursor: { txDigest: string; eventSeq: string } | null = null;
+  for (let page = 0; page < 20; page += 1) {
+    const res = await client.queryEvents({
+      query: { MoveEventType: `${ORIGINAL_PACKAGE_ID}::raffle_v1::TicketsBought` },
+      cursor,
+      limit: 50,
+      order: "ascending",
+    });
+    for (const ev of res.data) {
+      const j = ev.parsedJson as Record<string, unknown> | undefined;
+      if (!j) continue;
+      if (String(j.raffle) !== raffleId) continue;
+      if (!sameAddress(String(j.entrant ?? ""), who)) continue;
+      total += Number(j.tickets ?? 0);
+    }
+    if (!res.hasNextPage || !res.nextCursor) break;
+    cursor = res.nextCursor as { txDigest: string; eventSeq: string };
+  }
+  return total;
 }
 
 /**
@@ -269,16 +292,16 @@ export async function readPlatform(client: SuiClient, platformId: string) {
 }
 
 /**
- * Whether an address may create a competition.
+ * Whether an address may create a competition, read from the Platform's own dynamic fields.
  *
- * Read through `devInspect` rather than by reaching into the Platform's dynamic fields directly:
- * the allowlist is stored as dynamic fields, and asking the contract's own view function means the
- * interface and the chain can never disagree about who is admitted. If the rule changes, this
- * follows it.
+ * The allowlist is stored as dynamic fields on the Platform — `Allowed { organiser }` keys, written
+ * by `allow_organiser` and removed by `revoke_organiser`. Enumerating them is the same state the
+ * contract's `is_organiser_allowed` view reads, without needing `devInspect`, which the chain
+ * bridge cannot reproduce.
  *
- * **Fails closed.** Any error — unreachable node, malformed reply — returns `false`. The cost of a
- * false negative is an admitted organiser briefly told to wait; the cost of a false positive is
- * someone filling in a whole competition and losing it at signing.
+ * **Fails closed.** Any error — unreachable node, malformed reply, an unreadable Platform — returns
+ * `false`. The cost of a false negative is an admitted organiser briefly told to wait; the cost of a
+ * false positive is someone filling in a whole competition and losing it at signing.
  */
 export async function isOrganiserAllowed(
   client: SuiClient,
@@ -286,20 +309,20 @@ export async function isOrganiserAllowed(
   organiser: string,
 ): Promise<boolean> {
   try {
-    const tx = new Transaction();
-    tx.moveCall({
-      target: `${d.packageId}::raffle_v1::is_organiser_allowed`,
-      arguments: [tx.object(d.platformId), tx.pure.address(organiser)],
-    });
-    const res = await client.devInspectTransactionBlock({
-      sender: organiser,
-      transactionBlock: tx,
-    });
-    if (res.effects?.status?.status !== "success") return false;
-    const bytes = res.results?.[0]?.returnValues?.[0]?.[0];
-    // A Move `bool` is one byte; anything else means the shape moved and we do not guess.
-    if (!bytes || bytes.length !== 1) return false;
-    return bytes[0] === 1;
+    let cursor: string | null | undefined = null;
+    // Bounded: the allowlist is small by construction (admission is a hand check), and the page
+    // loop cannot run away.
+    for (let page = 0; page < 20; page += 1) {
+      const res = await client.getDynamicFields({ parentId: d.platformId, cursor });
+      for (const f of res.data) {
+        if (!f.name?.type?.includes("::Allowed")) continue;
+        const who = (f.name.value as { organiser?: string } | undefined)?.organiser;
+        if (typeof who === "string" && sameAddress(who, organiser)) return true;
+      }
+      if (!res.hasNextPage) break;
+      cursor = res.nextCursor;
+    }
+    return false;
   } catch {
     return false;
   }
@@ -344,8 +367,9 @@ export async function delistedRaffleIds(
 }
 
 /**
- * Whether ProjectX lists one specific raffle. Used on the competition page, where a single lookup
- * is cheaper than fetching the whole delisted set.
+ * Whether ProjectX lists one specific raffle — the Platform's dynamic fields again, read for one
+ * key rather than the whole set. Used on the competition page, where that is cheaper than
+ * fetching all delistings.
  *
  * Fails **open** for the same reason as `delistedRaffleIds`: an unreachable node must never cause
  * a live competition to be labelled as withdrawn.
@@ -356,19 +380,18 @@ export async function isRaffleListed(
   raffleId: string,
 ): Promise<boolean> {
   try {
-    const tx = new Transaction();
-    tx.moveCall({
-      target: `${d.packageId}::raffle_v1::is_raffle_listed`,
-      arguments: [tx.object(d.platformId), tx.pure.id(raffleId)],
-    });
-    const res = await client.devInspectTransactionBlock({
-      sender: "0x0000000000000000000000000000000000000000000000000000000000000000",
-      transactionBlock: tx,
-    });
-    if (res.effects?.status?.status !== "success") return true;
-    const bytes = res.results?.[0]?.returnValues?.[0]?.[0];
-    if (!bytes || bytes.length !== 1) return true;
-    return bytes[0] === 1;
+    let cursor: string | null | undefined = null;
+    for (let page = 0; page < 20; page += 1) {
+      const res = await client.getDynamicFields({ parentId: d.platformId, cursor });
+      for (const f of res.data) {
+        if (!f.name?.type?.includes("::Delisted")) continue;
+        const raffle = (f.name.value as { raffle?: string } | undefined)?.raffle;
+        if (typeof raffle === "string" && sameAddress(raffle, raffleId)) return false;
+      }
+      if (!res.hasNextPage) break;
+      cursor = res.nextCursor;
+    }
+    return true;
   } catch {
     return true;
   }

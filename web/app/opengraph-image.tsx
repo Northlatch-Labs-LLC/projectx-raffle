@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
 import { ImageResponse } from 'next/og';
-import { DEPLOYMENT, RPC } from './chain/deployments';
+import { DEPLOYMENT, RPC_ABSOLUTE } from './chain/deployments';
 
 export const alt = 'ProtocolX — the draw that runs in public';
 export const size = { width: 1200, height: 630 };
@@ -21,7 +21,7 @@ export const contentType = 'image/png';
  *  the contract doesn't back. A failed read drops the figure, not the honesty. */
 async function readFeePercent(): Promise<string | null> {
   try {
-    const res = await fetch(RPC, {
+    const res = await fetch(RPC_ABSOLUTE, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

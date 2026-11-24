@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
 import { ImageResponse } from 'next/og';
-import { DEPLOYMENT, RPC, STATE } from '../../chain/deployments';
+import { DEPLOYMENT, RPC_ABSOLUTE, STATE } from '../../chain/deployments';
 import { SITE_HOST } from '../../site';
 
 export const alt = 'A ProtocolX competition';
@@ -34,7 +34,7 @@ function optionNumber(v: unknown): number | null {
 
 async function readRaffle(id: string): Promise<Fields | null> {
   try {
-    const res = await fetch(RPC, {
+    const res = await fetch(RPC_ABSOLUTE, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

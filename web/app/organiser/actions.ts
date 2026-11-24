@@ -10,7 +10,7 @@ import {
   currentTermsHash,
 } from '../lib/onboarding-repo';
 import type { OnboardingInput, FieldErrors } from '../domain/onboarding';
-import { ORIGINAL_PACKAGE_ID, RPC } from '../chain/deployments';
+import { ORIGINAL_PACKAGE_ID, RPC_ABSOLUTE } from '../chain/deployments';
 import { authenticateOnboarding, authenticateRaffleCreation } from '../lib/admin-auth';
 import type { WalletCredential } from '../lib/admin-challenge';
 
@@ -31,15 +31,18 @@ import type { WalletCredential } from '../lib/admin-challenge';
 /**
  * A client with a bounded timeout, matching the review queue's.
  *
- * The default transport waits indefinitely, and `linkCompetition` performs its chain read on a
- * public endpoint — an unbounded one would let a stalled fullnode hold the request open.
+ * It speaks JSON-RPC to this app's own bridge (`app/api/rpc`, the absolute URL so Node's fetch
+ * can parse it), which answers from Sui's official GraphQL endpoint — the endpoint decision
+ * recorded in `chain/deployments.ts`. The bound still belongs on the fetch: the default transport
+ * waits indefinitely, and `linkCompetition` performs its chain read inside an authenticated
+ * server action, where a stalled endpoint would hold the request open.
  */
 const RPC_TIMEOUT_MS = 10_000;
 
 function client(): SuiClient {
   return new SuiClient({
     transport: new SuiHTTPTransport({
-      url: RPC,
+      url: RPC_ABSOLUTE,
       // The transport exposes no `timeout` option, so the bound goes on the fetch it performs.
       // `AbortSignal.any` preserves the caller's own signal rather than replacing it.
       fetch: (input, init) => {

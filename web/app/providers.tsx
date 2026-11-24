@@ -11,17 +11,15 @@ import { RPC } from './chain/deployments';
 /**
  * ⚠️ Not `getFullnodeUrl(...)`, and not an oversight.
  *
- * Sui Foundation fullnodes disabled JSON-RPC in July 2026 and decommission it fully in
- * mid-October. Every method this app needs answers "Method not found" on fullnode.mainnet.sui.io
- * — verified by hand. dapp-kit 0.18 types `SuiClientProvider` to a JSON-RPC `SuiClient`, so the
- * client cannot simply be swapped for `SuiGrpcClient`; the endpoint has to be a host that still
- * speaks JSON-RPC. These are the same mirrors the V1 daemon and the token launcher use, so this
- * project has one endpoint decision rather than three that drift apart.
+ * The browser's client speaks JSON-RPC to this app's own bridge route (`app/api/rpc`), which
+ * answers from Sui's official GraphQL endpoint. Sui Foundation disabled JSON-RPC on its public
+ * fullnodes in July 2026, and by November 2026 every public mirror had died or deprecated with
+ * them — the full history sits in `chain/deployments.ts`, where the constant is defined. The
+ * translation lives in one place so this project keeps one endpoint decision rather than three
+ * that drift apart.
  *
- * ⚠️ These mirrors have been observed serving stale data: during the testnet deployment one
- * returned a coin the official fullnode no longer held, which cost two failed publishes. Reads
- * here are for display; anything that must be right is settled by the contract when the
- * transaction executes.
+ * ⚠️ These reads are for display; anything that must be right is settled by the contract when
+ * the transaction executes. That was true of every mirror before this one, too.
  */
 const { networkConfig } = createNetworkConfig({
   mainnet: { url: RPC },

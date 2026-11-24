@@ -4,7 +4,7 @@
 
 import { SuiClient, SuiHTTPTransport } from '@mysten/sui/client';
 
-import { ORIGINAL_PACKAGE_ID, RPC } from '../chain/deployments';
+import { ORIGINAL_PACKAGE_ID, RPC_ABSOLUTE } from '../chain/deployments';
 import { authenticateAdmin, type AdminCredential } from '../lib/admin-auth';
 import {
   listApplications,
@@ -34,18 +34,19 @@ import {
 /**
  * A client with a bounded timeout.
  *
- * The default transport waits indefinitely. Every action here performs a chain read *inside* the
- * authentication path, so a stalled fullnode would hang the reviewer's request rather than
- * refusing it — and every loop that talks to a network must be bounded. Ten
- * seconds is far longer than a healthy `getOwnedObjects` and far shorter than a reviewer's
- * patience.
+ * It speaks JSON-RPC to this app's own bridge (`app/api/rpc`, the absolute URL so Node's fetch
+ * can parse it), which answers from Sui's official GraphQL endpoint — the endpoint decision
+ * recorded in `chain/deployments.ts`. The default transport waits indefinitely; every action here
+ * performs a chain read *inside* the authentication path, so a stalled endpoint would hang the
+ * reviewer's request rather than refusing it. Ten seconds is far longer than a healthy
+ * `getOwnedObjects` and far shorter than a reviewer's patience.
  */
 const RPC_TIMEOUT_MS = 10_000;
 
 function client(): SuiClient {
   return new SuiClient({
     transport: new SuiHTTPTransport({
-      url: RPC,
+      url: RPC_ABSOLUTE,
       // The transport exposes no `timeout` option, so the bound goes where it actually belongs:
       // the fetch it performs. `AbortSignal.any` preserves the caller's own signal rather than
       // replacing it, so a cancelled request stays cancelled instead of waiting out the timeout.

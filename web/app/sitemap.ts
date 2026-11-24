@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
 import type { MetadataRoute } from 'next';
-import { ORIGINAL_PACKAGE_ID, RPC } from './chain/deployments';
+import { ORIGINAL_PACKAGE_ID, RPC_ABSOLUTE } from './chain/deployments';
 import { SITE_ORIGIN } from './site';
 
 const SITE = SITE_ORIGIN;
@@ -18,7 +18,7 @@ export const revalidate = 3600;
  */
 async function raffleIds(): Promise<string[]> {
   try {
-    const res = await fetch(RPC, {
+    const res = await fetch(RPC_ABSOLUTE, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

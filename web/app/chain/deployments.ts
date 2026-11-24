@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Northlatch Labs LLC. All rights reserved.
 // Built-by: @projectx.sui · Co-authored-by: Claude
 import type { FreeEntryRoute, SkillQuestion } from '../domain/raffle';
+import { SITE_HOST } from '../site';
 
 /**
  * Where the contract lives, and the things it deliberately does not store.
@@ -164,8 +165,35 @@ export function presentationFor(raffleId: string): RafflePresentation {
   return RESOLVED[raffleId] ?? RESOLVED_DEFAULT;
 }
 
-/** RPC that still answers. Sui Foundation fullnodes disabled JSON-RPC in July 2026. */
-export const RPC = 'https://rpc-mainnet.suiscan.xyz';
+/**
+ * The chain endpoint.
+ *
+ * It points at this app's own bridge route (`app/api/rpc`): the browser's dapp-kit client and the
+ * og-image/sitemap reads all speak JSON-RPC to it, and it answers from Sui's official GraphQL
+ * endpoint. The history that put a translation layer here:
+ *
+ * - Sui Foundation disabled JSON-RPC on its public fullnodes in July 2026, and the app moved to a
+ *   mirror (the commit that set `rpc-mainnet.suiscan.xyz` recorded exactly that).
+ * - In November 2026 that mirror died — and a hand check of every public JSON-RPC host we could
+ *   name (Foundation, publicnode, Blast, BlockPI, OmniTech, 1RPC, drpc, Tatum, OnFinality, nodies,
+ *   grove, chainstack, Ankr) found the whole free-mirror generation dead, deprecating or
+ *   keywalled. The mirror age is over; GraphQL is what Sui maintains.
+ * - So the endpoint became ours: a route we deploy, test and monitor, translating to the one
+ *   officially maintained read surface. A third-party mirror cannot break this site again.
+ *
+ * Server code does not come through here (a server render fetching its own deployment would be a
+ * function depending on its own availability, over a relative URL Node's fetch cannot parse) —
+ * `chain/server.ts` calls the bridge in process. This constant is the *browser's* endpoint, plus
+ * the absolute URL for the few server files that make raw JSON-RPC POSTs.
+ */
+export const RPC = '/api/rpc';
+
+/**
+ * The same endpoint as an absolute URL, for server-side `fetch(RPC_ABSOLUTE)` calls (og images,
+ * the sitemap). Derived from the canonical site origin rather than duplicated as a literal, so
+ * the two cannot drift the way the 8 August chain-identifier strings did.
+ */
+export const RPC_ABSOLUTE = `https://${SITE_HOST}/api/rpc`;
 
 /**
  * The only place this application names a chain.

@@ -125,7 +125,7 @@ export default function CompetitionPage() {
       // tickets this wallet is offered.
       setOwned(
         account
-          ? await ticketsOwnedBy(client, deployment, featured.raffleId, account.address).catch(() => 0)
+          ? await ticketsOwnedBy(client, featured.raffleId, account.address).catch(() => 0)
           : 0,
       );
     } catch (e) {
