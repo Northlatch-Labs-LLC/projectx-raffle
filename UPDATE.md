@@ -13,6 +13,14 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-12-03 · Production-parity correction: the 2026-11-24 bridge IS deployed; Next security bump merged
+
+Corrects the entry below. That entry's closing line — "Not yet deployed — the production deploy is the next act" — was overtaken by events: on 2026-12-03 the live site at https://protocolx.io was verified (lead probes + independent live audit, mission 2026-12-03-protocolx-inventory-and-uk-campaign) to serve the bridge code: the `/api/rpc` constant is present in the served layout chunk, the dead `rpc-mainnet.suiscan.xyz` mirror appears nowhere in the served bundles, and `/`, `/competitions`, `/results` return 200 with server-rendered chain figures (Draw No. 1 settled, winner 0x2ba9…77e4, "No competition is open today"). Deploy stamp `dpl_FaStc5j5ZZgDAkLQFdtVx3vyA6C9`. When the production deploy happened, and by whose hand, is not recorded here — this entry corrects the state claim without inventing the missing history; the deploy act itself remains undocumented, and that gap is noted rather than filled.
+
+Also merged today on main: `203d1a2` — dependabot's next 15.5.27 → 15.5.29 security bump (G-04 of the pre-send work order in the mission folder), fresh-install verified: `npm ci` → next 15.5.29 confirmed installed, `npm run check` green (typecheck exit 0, 107/107 tests, guardrails "no new violations (109 accepted)"). Pushed to GitHub (357fbdc..203d1a2). Not yet deployed — the same parity rule now applies to this bump until a production deploy carries it; this entry states that plainly so the record never again says "not deployed" about code that is, or "deployed" about code that isn't.
+
+Companion fix in the verification repo (protocolx-verify): branch `fix/engine-checksums-recount` (c9cde73) re-records the `engine/evidence/evidence_bundle.py` sha256 that 77298d0 changed on 2026-09-16 without re-recording; `sha256sum -c engine/CHECKSUMS` passes 21/21 and the engine-drift gate passes again.
+
 ## 2026-11-24 · The chain endpoint became this app's own bridge; every public Sui JSON-RPC mirror is dead
 
 `rpc-mainnet.suiscan.xyz` — the mirror this app hardcoded in July 2026 when Sui Foundation disabled JSON-RPC on its public fullnodes — began answering 404 for every method, and every live figure on the site failed in the server-rendered HTML. A hand check on 24 Nov 2026 found the whole free-mirror generation dead or deprecating: Foundation (deprecation notice), publicnode ("deprecated, use gRPC"), Blast ("no longer available"), BlockPI, OmniTech, 1RPC, drpc, Tatum, OnFinality, nodies, grove, chainstack (dead, DNS-gone or erroring), Ankr (keywalled). The mirror age is over; the one officially maintained, keyless read surface left is Sui GraphQL.
