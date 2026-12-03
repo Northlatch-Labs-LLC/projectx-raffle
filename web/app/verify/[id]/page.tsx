@@ -194,10 +194,10 @@ export async function generateMetadata({
 
   const title = `${raffle.spec.title} — draw verification`;
   const description = orderHolds
-    ? `Run by ${raffle.spec.organiserLegalName}. The entrant list was sealed at ${stamp(sealedAt)}, and the winning number` +
+    ? `Run by ${raffle.spec.organiserLegalName}, the name recorded on the contract at creation; the platform is built and operated by Northlatch Labs LLC. The entrant list was sealed at ${stamp(sealedAt)}, and the winning number` +
       `${winningTicket ? ` #${winningTicket}` : ''} was drawn ${gapPhrase(drawnAt - sealedAt)} in a separate transaction` +
       `${inDraw ? `, from ${inDraw} tickets in the draw` : ''}. Both transactions are public on Sui mainnet.`
-    : `Run by ${raffle.spec.organiserLegalName}. This competition is ${stateName(raffle.state)} and has not been drawn, so there is no result to verify yet. ${proof.steps.length} transactions so far, each one public on Sui mainnet.`;
+    : `Run by ${raffle.spec.organiserLegalName}, the name recorded on the contract at creation; the platform is built and operated by Northlatch Labs LLC. This competition is ${stateName(raffle.state)} and has not been drawn, so there is no result to verify yet. ${proof.steps.length} transactions so far, each one public on Sui mainnet.`;
 
   return {
     title,
@@ -286,7 +286,9 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
           <p className="eyebrow">Public verification</p>
           <h1>{raffle.spec.title}</h1>
           <p className="lede">
-            Run by {raffle.spec.organiserLegalName}. Everything below was read from Sui mainnet —
+            Run by {raffle.spec.organiserLegalName} — the name recorded on the contract when this
+            competition was created. The platform is built and operated by Northlatch Labs LLC.
+            Everything below was read from Sui mainnet —
             not from our records. Every line links to the transaction that proves it. To
             re-derive a result means to run the same calculation the contract ran and get the
             same winner — that is what this page lets you do.

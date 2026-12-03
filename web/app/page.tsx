@@ -311,7 +311,7 @@ export default async function HomePage() {
               </div>
               <div className={s.receiptRows}>
                 <div className={s.rRow}><span>Competition</span><span className={`${s.rVal} ${s.clamp2}`} title={settledDemo.title}>{settledDemo.title}</span></div>
-                <div className={s.rRow}><span>Promoter</span><span className={`${s.rVal} ${s.clamp1}`} title={settledDemo.organiserLegalName}>{settledDemo.organiserLegalName}</span></div>
+                <div className={s.rRow}><span>Promoter</span><span className={`${s.rVal} ${s.clamp1}`} title={`${settledDemo.organiserLegalName} — the name recorded on the contract at creation; the platform is built and operated by Northlatch Labs LLC`}>{settledDemo.organiserLegalName}</span></div>
                 <div className={s.rRow}><span>Entries</span><span className={`${s.rVal} ${s.mono}`}>{settledDemo.sold.toLocaleString()} · fixed at close</span></div>
                 {settledDemo.winner && (
                   <div className={s.rRow}><span>Winner</span><span className={`${s.rVal} ${s.mono} ${s.gold}`}>{settledDemo.winner.slice(0, 8)}…{settledDemo.winner.slice(-4)}</span></div>
