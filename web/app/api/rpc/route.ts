@@ -14,8 +14,16 @@
  * any HTTP-level client can tell "the chain is unreachable" from "the chain said no".
  */
 import { handleRpc, isUpstreamFailure } from '../../chain/bridge';
+import { clientKey, rateLimit } from '../../lib/rpc-rate-limit';
 
 export async function POST(req: Request): Promise<Response> {
+  const verdict = rateLimit(clientKey(req));
+  if (!verdict.allowed) {
+    return Response.json(
+      { jsonrpc: '2.0', id: null, error: { code: -32029, message: 'rate limited' } },
+      { status: 429, headers: { 'Retry-After': String(verdict.retryAfterSeconds), 'Cache-Control': 'no-store' } },
+    );
+  }
   let body: unknown;
   try {
     body = await req.json();
