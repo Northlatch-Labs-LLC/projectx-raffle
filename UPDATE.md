@@ -13,6 +13,10 @@ Law: `operations/company/UPDATE-FILE-LAW.md`.
 
 ---
 
+## 2026-12-03 (2) · G-01 closed the honest way: the promoter name stays chain-truth, the pages now say what it is
+
+The mission's compliance pass flagged that the only settled draw discloses "ProjectX Protocol Ltd" as promoter while the operator is Northlatch Labs LLC. On-chain read (via the production RPC relay, `sui_multiGetObjects` on the raffle object) confirms `organiser_legal_name` = "ProjectX Protocol Ltd" — free text set at `create_raffle` time (raffle_v1.move:213/342), and the contract exposes no setter for it. The verify page's promise is that everything shown is read from the chain; overwriting the display would break exactly what the product sells. Operator ruling 2026-12-03 ("fix G1 to D8"): keep the chain value, say what it is. `4d0c53b` — verify lede + og/twitter descriptions and the home receipt card now state: the recorded name at creation; the platform built and operated by Northlatch Labs LLC. Supersedes the open question 2 carried since 2026-09-03 (UPDATE.md:73-74): the record keeps the name, the pages own the relationship.
+
 ## 2026-12-03 · Production-parity correction: the 2026-11-24 bridge IS deployed; Next security bump merged
 
 Corrects the entry below. That entry's closing line — "Not yet deployed — the production deploy is the next act" — was overtaken by events: on 2026-12-03 the live site at https://protocolx.io was verified (lead probes + independent live audit, mission 2026-12-03-protocolx-inventory-and-uk-campaign) to serve the bridge code: the `/api/rpc` constant is present in the served layout chunk, the dead `rpc-mainnet.suiscan.xyz` mirror appears nowhere in the served bundles, and `/`, `/competitions`, `/results` return 200 with server-rendered chain figures (Draw No. 1 settled, winner 0x2ba9…77e4, "No competition is open today"). Deploy stamp `dpl_FaStc5j5ZZgDAkLQFdtVx3vyA6C9`. When the production deploy happened, and by whose hand, is not recorded here — this entry corrects the state claim without inventing the missing history; the deploy act itself remains undocumented, and that gap is noted rather than filled.
