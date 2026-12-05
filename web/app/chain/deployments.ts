@@ -19,6 +19,25 @@ import { SITE_HOST } from '../site';
 
 export interface Deployment {
   readonly packageId: string;
+  /**
+   * The digest of the current package object, as the chain itself serves it.
+   *
+   * A package id says *which* object to call; the digest is the chain's fingerprint of *what
+   * that object is* — change one bytecode byte in an upgrade and the id moves with it, but the
+   * digest is what a sceptic can re-read off the object today and compare against. Without it,
+   * "the contract" on a public page points at an id with no stated content, and a reader
+   * holding a copy of the bytecode has nothing to check it against (finding #57: the verify
+   * page published the ids and no digest).
+   *
+   * Not the tx digest of the upgrade, and not a local build digest — the object digest, read
+   * back off mainnet. Where it came from is stated in `digestSource`, so the page can say so
+   * honestly instead of implying a stronger provenance than it has.
+   */
+  readonly packageDigest: string;
+  /** How `packageDigest` was obtained. `chain-capture`: read from the live object on mainnet. */
+  readonly digestSource: 'chain-capture';
+  /** UTC date `packageDigest` was captured, e.g. `2026-11-26`. Stated beside it on the page. */
+  readonly digestCaptured: string;
   readonly platformId: string;
   /** The payment coin. Decimals and symbol are the coin's, not a preference. */
   readonly coinType: string;
@@ -71,12 +90,20 @@ export interface RafflePresentation {
  * for any non-zero amount while `platform_treasury` reported zero. And `cancel_before_close` is
  * `cancel` with the clock consulted; `cancel` is public and could not take a `&Clock` without
  * breaking organiser integrations, so point organiser tooling at the new one.
+ *
+ * The digests above are the upgrade *transactions*. The deployed package object's own digest is
+ * `DEPLOYMENT.packageDigest`, captured from a live mainnet read on 26 Nov 2026 — that is the
+ * number a reader can re-check against the object at the id below, today, without trusting this
+ * file. The verify page prints it, reads the object live, and says so when the two disagree.
  */
 export const ORIGINAL_PACKAGE_ID =
   '0x44a9e92e005b9375750045304268ea57e86f8a16a68dfac41f593d771cf40a6a';
 
 export const DEPLOYMENT: Deployment = {
   packageId: '0xb475146208b53d16c3498c9757d623386c17fc197df544386ed496a74e79f8ee',
+  packageDigest: '2Wmw3Aaup3ingY2epgqG1Ro4nBU3yribDMCabNe3HXYo',
+  digestSource: 'chain-capture',
+  digestCaptured: '2026-11-26',
   platformId: '0x34acee63ae42f4d1e644375703ea65c041c6469e8921c55a5c44abb899ba5a09',
   coinType: '0x2::sui::SUI',
   decimals: 9,

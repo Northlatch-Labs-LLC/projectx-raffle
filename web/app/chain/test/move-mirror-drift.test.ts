@@ -85,6 +85,20 @@ test('package IDs are valid 66-character hex strings', () => {
   assert.equal(ORIGINAL_PACKAGE_ID.length, 66);
 });
 
+test('deployments.ts and the contract-side record agree on the deployed package', () => {
+  // `sui-contracts/deployments/mainnet.json` is the contract side's own record of what is on
+  // chain; `deployments.ts` is the web side's. They describe one deployment, so they are held
+  // to agreement here — the same shape of drift the .move tests above close, one file over.
+  const record = JSON.parse(
+    readFileSync(join(import.meta.dirname, '../../../../sui-contracts/deployments/mainnet.json'), 'utf8'),
+  ) as Record<string, unknown>;
+  assert.equal(DEPLOYMENT.packageId, record.currentPackageId, 'current package id');
+  assert.equal(ORIGINAL_PACKAGE_ID, record.originalPackageId, 'creation-era package id');
+  assert.equal(DEPLOYMENT.packageDigest, record.currentPackageDigest, 'current package digest');
+  assert.equal(DEPLOYMENT.digestSource, record.currentPackageDigestSource, 'digest provenance');
+  assert.equal(DEPLOYMENT.digestCaptured, record.currentPackageDigestCapturedAt, 'digest capture date');
+});
+
 test('state constants match the contract', () => {
   assert.equal(STATE.OPEN, moveState('OPEN'));
   assert.equal(STATE.CLOSED, moveState('CLOSED'));

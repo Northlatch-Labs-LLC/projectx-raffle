@@ -155,6 +155,7 @@ async function gql<T = Record<string, unknown>>(
 
 const OBJECT_FIELDS = `
   address
+  digest
   version
   owner { __typename ... on AddressOwner { address { address } } }
   asMoveObject { contents { type { repr } json } }
@@ -199,6 +200,8 @@ interface ObjectOptions {
 interface JsonRpcObjectData {
   objectId: string;
   version: string;
+  /** Every object carries one, packages included — JSON-RPC always served it. */
+  digest?: string;
   owner?: unknown;
   type?: string;
   content?: unknown;
@@ -213,11 +216,16 @@ function objectDataFrom(
     | { contents?: { type?: { repr?: string }; json?: unknown } }
     | null;
   const contents = moveObj?.contents;
-  if (!contents?.type?.repr) return null;
+  // Base fields first, Move contents only when they exist: a Move *package* has no
+  // asMoveObject (its payload is modules, not fields), and returning null for one — as the
+  // first cut of this mapping did — made sui_getObject answer "objectNotFound" for the very
+  // package the whole app is built on. The verify page now reads the live digest off that
+  // object, so a package must come back as a found object with its identity and digest.
   const data: JsonRpcObjectData = {
     objectId: node.address as string,
     version: String(node.version),
   };
+  if (typeof node.digest === 'string' && node.digest) data.digest = node.digest;
   if (options?.showOwner && node.owner != null) {
     const o = node.owner as { __typename: string; address?: { address?: string } | string };
     const ownerAddress = typeof o.address === 'object' && o.address !== null ? o.address.address : o.address;
@@ -226,13 +234,15 @@ function objectDataFrom(
         ? { AddressOwner: ownerAddress }
         : o.__typename;
   }
-  if (options?.showType) data.type = contents.type.repr;
-  if (options?.showContent) {
-    data.content = {
-      dataType: 'moveObject',
-      type: contents.type.repr,
-      fields: nestDynamicWrappers(contents.json ?? {}),
-    };
+  if (contents?.type?.repr) {
+    if (options?.showType) data.type = contents.type.repr;
+    if (options?.showContent) {
+      data.content = {
+        dataType: 'moveObject',
+        type: contents.type.repr,
+        fields: nestDynamicWrappers(contents.json ?? {}),
+      };
+    }
   }
   return data;
 }

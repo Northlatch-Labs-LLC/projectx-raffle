@@ -42,7 +42,12 @@ WEB_ROOTS = [
     "web",
 ]
 
-SKIP_DIRS = {"node_modules", ".next", "build", "dist", ".git", "coverage"}
+# `.vercel` is `vercel build`/pull-preview output — a compiled copy of what `.next` already is,
+# left behind on the machine that ran it. Everything the rules exist to catch lives in source;
+# walking a generated bundle re-reports shipped minified CSS as NEW debt forever. (Seen live:
+# the 5 Dec 2026 gate run failed on one "literal colour" inside
+# web/.vercel/output/static/_next/static/css/*.css — dapp-kit's box-sizing reset, minified.)
+SKIP_DIRS = {"node_modules", ".next", "build", "dist", ".git", "coverage", ".vercel"}
 
 # A linked git worktree checked out under .claude/worktrees/<name> (session scratch space) carries
 # its own copy of the tree at some other commit — not what's on this branch. Walking into one means

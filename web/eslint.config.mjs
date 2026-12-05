@@ -12,7 +12,12 @@ const config = [
     // next-env.d.ts is Next-generated and gains a triple-slash routes reference once a dev
     // server or build has run — lint on a machine that ran one would fail while CI's fresh
     // checkout passed. Generated files are not ours to lint.
-    ignores: ['node_modules/**', '.next/**', 'tsconfig.tsbuildinfo', 'next-env.d.ts'],
+    //
+    // `.vercel` is the same story one step later: `vercel build` (or a pull-preview) leaves a
+    // compiled output tree on the machine that ran it — minified bundles, generated launchers
+    // full of `require()` — and linting it fails the local gate exactly the way next-env.d.ts
+    // did, for exactly the same reason. CI's fresh checkout does not have it.
+    ignores: ['node_modules/**', '.next/**', '.vercel/**', 'tsconfig.tsbuildinfo', 'next-env.d.ts'],
   },
   {
     rules: {
