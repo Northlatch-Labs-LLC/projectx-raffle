@@ -16,6 +16,7 @@ import {
 } from '../../chain/client';
 import { serverSuiClient } from '../../chain/server';
 import { ORIGINAL_PACKAGE_ID, DEPLOYMENT, presentationFor } from '../../chain/deployments';
+import { fetchLivePackageDigest, comparePackageDigest } from '../../chain/package-digest';
 import { formatMinor } from '../../domain/raffle';
 
 /**
@@ -262,6 +263,11 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
   }
 
   const { raffle, proof } = result;
+  // The live check on the contract itself (finding #57): re-read the deployed package and hold
+  // it against the digest this site publishes. Failure is null, never a throw — an outage costs
+  // a digest line, not this page.
+  const liveDigest = await fetchLivePackageDigest(revalidate);
+  const digestCheck = comparePackageDigest(DEPLOYMENT.packageDigest, liveDigest?.digest ?? null);
   const D = DEPLOYMENT.decimals;
   const S = DEPLOYMENT.symbol;
   const sealedAt = proof.sealed?.atMs ?? 0;
@@ -393,6 +399,12 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
           </ol>
         </section>
 
+        {/* Finding #57: the contract pointers on this panel are now (a) the id calls actually
+            go to, (b) the id the contract was first published at, and (c) the chain's digest of
+            the deployed package, recorded and then re-read live. The tx digests elsewhere on the
+            page prove what happened in this competition; this digest is about what the contract
+            *is*. No "audited" language: the provenance stated is exactly what happened — a
+            chain read on a date. */}
         <section className="panel guarantee">
           <p className="label">Check it without us</p>
           <h2>Nothing on this page depends on ProtocolX being honest.</h2>
@@ -405,10 +417,53 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
             <a className="digest" href={OBJ(raffleId)} target="_blank" rel="noreferrer">
               <code>This competition · {short(raffleId)}</code>
             </a>
+            <a className="digest" href={OBJ(DEPLOYMENT.packageId)} target="_blank" rel="noreferrer">
+              <code>The contract today · {short(DEPLOYMENT.packageId)}</code>
+            </a>
             <a className="digest" href={OBJ(ORIGINAL_PACKAGE_ID)} target="_blank" rel="noreferrer">
-              <code>The contract · {short(ORIGINAL_PACKAGE_ID)}</code>
+              <code>The contract at creation · {short(ORIGINAL_PACKAGE_ID)}</code>
             </a>
           </div>
+          <p className="muted">
+            Everything you can do on this site runs on <b>the contract today</b> — the second
+            link. The creation-era id stays valid forever: it is where the contract&rsquo;s types
+            live, so every event in the history above keeps its name. The chain&rsquo;s own
+            fingerprint of the deployed package — its digest, recorded from a live chain read on{' '}
+            {DEPLOYMENT.digestCaptured} (UTC) — is{' '}
+            <code>{DEPLOYMENT.packageDigest}</code>.
+          </p>
+          {digestCheck.status === 'match' && (
+            <p className="muted">
+              This page just re-read the object at that id from the chain: digest{' '}
+              <code>{digestCheck.live}</code> at version {liveDigest?.version} — the same digest
+              published above. The bytes the contract is made of are the bytes this site says it
+              recorded.
+            </p>
+          )}
+          {digestCheck.status === 'drift' && (
+            <>
+              <p className="verdict-line">
+                <b>Warning.</b> Deployed package digest does not match the published digest.
+              </p>
+              <p className="muted">
+                This page recorded <code>{digestCheck.recorded}</code> for{' '}
+                <code>{DEPLOYMENT.packageId}</code>, and the chain answered{' '}
+                <code>{digestCheck.live}</code> when it read the same object just now. Either the
+                package has been upgraded and this page&rsquo;s record has not caught up, or the
+                object at that id is not what this site says it is. Check it on the block
+                explorer before trusting this page&rsquo;s statements about the contract; the
+                competition figures above are read live either way.
+              </p>
+            </>
+          )}
+          {digestCheck.status === 'unreadable' && (
+            <p className="muted">
+              The chain did not answer when this page re-read the live digest, so today&rsquo;s
+              object could not be compared against the record. This is a failed read, not a
+              match — the recorded digest above dates from {DEPLOYMENT.digestCaptured}, and this
+              page will re-check it as soon as the network responds.
+            </p>
+          )}
         </section>
       </main>
       <V3Footer lastSettlement={null} />
