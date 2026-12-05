@@ -17,6 +17,17 @@
  * site to an unlocatable visitor would also refuse them the free-entry route, and free entry is
  * the thing that must never be gated.
  *
+ * This file is a shim, not a decider. Every judgement — which headers count, what is a country,
+ * what the list says, what an unknown location may do — lives in `app/lib/jurisdiction.ts`,
+ * where it can be tested without an edge runtime (finding #55: the decision used to live here,
+ * and nothing could assert on it). What remains is lifting the request into the pure module's
+ * input and materialising its decision as a NextResponse.
+ *
+ * The geo facts are read from exactly the two Vercel headers, which the edge derives from the
+ * connection and overwrites on every request. Client-supplied geo headers (`cf-ipcountry` and
+ * friends) were read alongside them until #55 and are gone deliberately — a visitor could send
+ * one and choose their own jurisdiction.
+ *
  * The list is `content/excluded-jurisdictions.md` — the same document the vault enforces and both
  * sites publish, held byte-identical by a test.
  *
@@ -25,62 +36,34 @@
  * whoever happens to be loading the page.
  */
 import { NextResponse, type NextRequest } from 'next/server';
-import { exclusionFor } from './app/lib/excluded-jurisdictions';
-
-/** Paths that must render from anywhere, including a sanctioned location. */
-const ALWAYS_ALLOWED = ['/legal', '/rules', '/verify', '/_next', '/favicon.ico', '/icon'];
-
-/** Server routes that take money. None exist yet — entry is wallet-signed — so this is a guard
- *  for the day one is added, not a description of today. Prefix-matched. */
-const PAID_ACTION_PATHS = ['/api/enter', '/api/buy', '/api/tickets'];
-
-const COUNTRY_HEADERS = ['cf-ipcountry', 'x-vercel-ip-country'] as const;
-const REGION_HEADERS = ['cf-region-code', 'x-vercel-ip-country-region'] as const;
-const UNKNOWN_COUNTRY = new Set(['XX', 'T1', '']);
-
-const STRICT = (
-  process.env.GEO_ENFORCEMENT ?? (process.env.NODE_ENV === 'production' ? 'strict' : 'permissive')
-) !== 'permissive';
-
-function firstHeader(request: NextRequest, names: readonly string[]) {
-  for (const name of names) {
-    const raw = request.headers.get(name);
-    if (raw) {
-      const value = raw.trim().toUpperCase();
-      if (value) return { value, source: name };
-    }
-  }
-  return null;
-}
+import {
+  readVercelGeo,
+  resolveJurisdiction,
+  isAlwaysAllowedPath,
+  isPaidActionPath,
+} from './app/lib/jurisdiction';
 
 export function middleware(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
-  if (ALWAYS_ALLOWED.some((p) => pathname.startsWith(p))) return NextResponse.next();
+  if (isAlwaysAllowedPath(pathname)) return NextResponse.next();
 
-  const countryHit = firstHeader(request, COUNTRY_HEADERS);
-  const regionHit = firstHeader(request, REGION_HEADERS);
-  const country = countryHit && !UNKNOWN_COUNTRY.has(countryHit.value) ? countryHit.value : null;
-  const region = regionHit?.value ?? null;
+  const decision = resolveJurisdiction(readVercelGeo(request.headers));
 
-  const scope = country ? exclusionFor(country, region) : STRICT ? 'paid' : null;
-
-  if (scope === 'all') {
+  if (decision.scope === 'all') {
     const url = request.nextUrl.clone();
     url.pathname = '/restricted';
-    url.searchParams.set('country', country ?? '');
+    url.searchParams.set('country', decision.country ?? '');
     // 307: a block must not be cached and follow a traveller out of the region.
     return NextResponse.redirect(url, 307);
   }
 
-  const paidBlocked = scope === 'paid';
-
-  if (paidBlocked && PAID_ACTION_PATHS.some((p) => pathname.startsWith(p))) {
+  if (decision.paidBlocked && isPaidActionPath(pathname)) {
     console.info(
       JSON.stringify({
         event: 'paid_entry_blocked',
         at: new Date().toISOString(),
-        country,
-        region,
+        country: decision.country,
+        region: decision.region,
         path: pathname,
       }),
     );
@@ -90,7 +73,7 @@ export function middleware(request: NextRequest): NextResponse {
         message:
           'Paid entry is not available in your location. Free entry routes remain available. ' +
           'See /legal/excluded-jurisdictions.',
-        country,
+        country: decision.country,
       },
       { status: 403 },
     );
@@ -98,12 +81,12 @@ export function middleware(request: NextRequest): NextResponse {
 
   // On the request, so a Server Component can render the buy control disabled in the first HTML.
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-projectx-paid-blocked', paidBlocked ? '1' : '0');
-  if (country) requestHeaders.set('x-projectx-geo', country);
+  requestHeaders.set('x-projectx-paid-blocked', decision.paidBlocked ? '1' : '0');
+  if (decision.country) requestHeaders.set('x-projectx-geo', decision.country);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
-  response.headers.set('x-projectx-paid-blocked', paidBlocked ? '1' : '0');
-  if (country) response.headers.set('x-projectx-geo', country);
+  response.headers.set('x-projectx-paid-blocked', decision.paidBlocked ? '1' : '0');
+  if (decision.country) response.headers.set('x-projectx-geo', decision.country);
   return response;
 }
 
